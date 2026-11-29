@@ -25,8 +25,10 @@ W11    Cả 3 nộp kết quả thí nghiệm ─────────► G8 
 | Gate | Hạn | Người giao | Giao cái gì | Người chờ | Người chờ làm gì trong lúc đợi |
 |---|---|---|---|---|---|
 | **G0** | Cuối W2 | Cả 3 | Kiến trúc, schema nháp, ước lượng dung lượng, kế hoạch thí nghiệm | Cả 3 | — (làm song song) |
-| **G1** | Cuối W3 | **Huy** | Cụm K8s ≥ 2 node + MinIO, bucket `raw/`, `warehouse/`, access key | **Độ** | Viết downloader, test ghi ra ổ cứng local |
-| **G2** | Cuối W4 | **Huy** | Spark chạy trên K8s đọc/ghi được MinIO, Iceberg catalog hoạt động | **Độ** | Viết + test parser bằng Spark local trên vài file `.json.gz` |
+| **G1** ✅ | Cuối W3 | **Huy** | Cụm K8s ≥ 2 node + MinIO, bucket `raw/`, `warehouse/`, access key | **Độ** | Viết downloader, test ghi ra ổ cứng local |
+| **G2** ✅ | Cuối W4 | **Huy** | Spark chạy trên K8s đọc/ghi được MinIO, Iceberg catalog hoạt động | **Độ** | Viết + test parser bằng Spark local trên vài file `.json.gz` |
+
+> **G1, G2 đã mở.** Mỗi người tự dựng cụm trên máy mình bằng `bash infra/scripts/deploy.sh`. Hướng dẫn: [HANDOFF-Do.md](HANDOFF-Do.md).
 | **G3** | Giữa W5 | **Độ** | Bảng curated (`events`, `push_events`, …) với ~1 tuần dữ liệu + tài liệu schema v1 | **Hoàng** | Viết query bằng Spark/DuckDB local trên file Parquet mẫu do Độ gửi |
 | **G4** | Cuối W5 | **Huy** | Trino truy vấn được Iceberg catalog | **Hoàng** | Chạy query bằng Spark SQL |
 | **G5** | Cuối W6 | **Huy** | Superset kết nối Trino | **Hoàng** | Hoàn thiện query, chưa cần dashboard |

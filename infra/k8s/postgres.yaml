@@ -1,0 +1,62 @@
+# PostgreSQL backing the Iceberg JDBC catalog (table metadata pointers).
+# Spark and Trino both connect to the same catalog, so tables written by Spark are queryable from Trino.
+# Credentials come from Secret "postgres-creds" (created by scripts/deploy.sh).
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: bdsp
+  labels: {app: postgres}
+spec:
+  selector: {app: postgres}
+  ports:
+    - {name: pg, port: 5432, targetPort: 5432}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: bdsp
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      nodeSelector:
+        bdsp/role: storage
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_DB
+              value: iceberg
+            - name: POSTGRES_USER
+              valueFrom: {secretKeyRef: {name: postgres-creds, key: user}}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: postgres-creds, key: password}}
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - {containerPort: 5432, name: pg}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d iceberg"]
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 5Gi

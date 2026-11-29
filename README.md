@@ -24,6 +24,22 @@ GH Archive (.json.gz theo giờ)
 
 Triển khai trên **Kubernetes** (k3s nhiều node hoặc cloud). Không dùng Docker Compose một máy.
 
+## Bắt đầu nhanh
+
+```bash
+bash infra/scripts/deploy.sh                                   # dựng cụm kind + MinIO + Postgres + Spark + Iceberg
+bash infra/scripts/check-g1.sh && bash infra/scripts/check-g2.sh
+bash infra/scripts/submit-job.sh spark-jobs/examples/hello_lake.py
+```
+
+Hướng dẫn chi tiết (cài đặt Windows, viết job, đưa file vào MinIO): [docs/HANDOFF-Do.md](docs/HANDOFF-Do.md) · [infra/README.md](infra/README.md)
+
+| Gate | Trạng thái |
+|---|---|
+| G1: K8s + MinIO | ✅ |
+| G2: Spark on K8s + Iceberg | ✅ |
+| G3–G8 | ⏳ xem [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+
 ## Phân công
 
 | Thành viên | Branch | Vai trò | Hướng dẫn chi tiết |
