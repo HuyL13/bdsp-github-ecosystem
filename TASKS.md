@@ -26,22 +26,23 @@ Gắn với tiêu chí chấm: *Data-engineering architecture (15%)*, *Scalabili
 ## Checklist theo tuần
 
 ### W1–W2: Khảo sát và thiết kế
-- [ ] Kiểm kê máy của nhóm (CPU, RAM, disk, mạng). Mục tiêu tổng ≥ 32–48 GB RAM, ≥ 200 GB disk.
-- [ ] **Quyết định**: k3s trên máy nhóm hay VM cloud (GCP/Azure student credit). Chốt trước cuối W2.
-- [ ] Vẽ sơ đồ kiến trúc (draw.io/Excalidraw) → `docs/architecture.png`.
-- [ ] Ước lượng tài nguyên cho từng thành phần (MinIO, Spark driver/executor, Trino, Superset, Postgres).
+- [x] Kiểm kê máy của nhóm (CPU, RAM, disk, mạng). → `docs/infra/decisions.md` (còn thiếu máy Độ, Hoàng) Mục tiêu tổng ≥ 32–48 GB RAM, ≥ 200 GB disk.
+- [x] **Quyết định**: kind trên máy Huy để dev (W3–W9); k3s nhiều máy hoặc VM cloud để chạy thí nghiệm (W10–W11). Lý do: `docs/infra/decisions.md`.
+- [ ] Chốt máy chạy thí nghiệm: hỏi Độ, Hoàng máy có tham gia cụm k3s được không, nếu không thì xin student credit cloud (trước W8).
+- [x] Vẽ sơ đồ kiến trúc → `docs/architecture.md` (Mermaid)
+- [x] Ước lượng tài nguyên cho từng thành phần (MinIO, Spark driver/executor, Trino, Superset, Postgres).
 
-### W3: Cụm K8s + MinIO → mở **G1**
-- [ ] Cài k3s (1 server + ≥ 1 agent) hoặc cụm cloud. Lưu script cài vào `infra/cluster/`.
-- [ ] Cài MinIO bằng Helm (`infra/minio/values.yaml`), tạo bucket `raw`, `warehouse`.
-- [ ] Tạo K8s Secret cho MinIO key, gửi cách dùng cho Độ.
-- [ ] Báo nhóm: **G1 mở**.
+### W3: Cụm K8s + MinIO → mở **G1** ✅ (`bash infra/scripts/check-g1.sh` PASS)
+- [x] Cụm kind 1 control-plane + 3 worker (`infra/cluster/kind-config.yaml`); hướng dẫn k3s nhiều máy ở `infra/cluster/k3s.md`
+- [x] MinIO (`infra/k8s/minio.yaml`), bucket `raw`, `warehouse`, `spark-logs`
+- [x] K8s Secret cho MinIO/Postgres (sinh ngẫu nhiên lúc deploy); cách lấy: `bash infra/scripts/port-forward.sh --creds`
+- [ ] Báo nhóm: **G1 mở** (gửi Độ link `infra/README.md`).
 
-### W4: Spark + Iceberg → mở **G2**
-- [ ] Cài Spark Operator (hoặc `spark-submit --master k8s://`). Build image Spark có sẵn jar Iceberg + hadoop-aws.
-- [ ] Cài Postgres + Iceberg JDBC catalog (hoặc Nessie).
-- [ ] Chạy job mẫu: đọc 1 file từ `raw/`, ghi 1 bảng Iceberg vào `warehouse/`.
-- [ ] Viết `infra/README.md`: cách submit job lên cụm.
+### W4: Spark + Iceberg → mở **G2** ✅ (`bash infra/scripts/check-g2.sh` PASS)
+- [x] Spark Operator 2.5.2 + image `bdsp/spark:3.5.7-iceberg1.10.0` (Iceberg, hadoop-aws, Postgres JDBC)
+- [x] Postgres + Iceberg JDBC catalog (`infra/k8s/postgres.yaml`)
+- [x] Job mẫu `infra/spark/jobs/smoke_iceberg.py`: S3A + Iceberg OK
+- [x] `infra/README.md`: cách viết và submit job lên cụm
 - [ ] Báo nhóm: **G2 mở**.
 
 ### W5–W6: Trino + Superset → mở **G4**, **G5**
