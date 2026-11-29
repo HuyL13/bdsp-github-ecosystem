@@ -22,7 +22,7 @@
 
 ## 2. Quyết định: kind cho phát triển, k3s nhiều máy (hoặc cloud) cho thí nghiệm
 
-- **W3–W9: `kind` trên máy Huy.** Có ngay một cụm K8s thật 4 node, không phụ thuộc mạng giữa các máy. Đủ cho Độ và Hoàng phát triển trên dữ liệu vừa phải.
+- **W3–W9: mỗi thành viên tự dựng `kind` trên máy mình** bằng cùng `infra/scripts/deploy.sh`. Ai cũng có ngay một cụm K8s thật 4 node, không phụ thuộc mạng giữa các máy, và chứng minh được hệ thống dựng lại được (reproducible). Code dùng chung qua Git, dữ liệu dev mỗi máy tự nạp. Hướng dẫn: `docs/HANDOFF-Do.md`.
 - **W10–W11 (thí nghiệm): k3s trên ≥ 3 máy thật hoặc VM cloud.** Mọi node kind chạy chung một máy nên cùng tranh CPU/disk. Kết quả scale-out 1 → 2 → 4 worker trên kind sẽ **bị méo**, cần cụm thật để đo cho đúng.
 - Toàn bộ manifest dùng chung cho cả hai (chỉ khác bước nạp image, xem `infra/cluster/k3s.md`).
 

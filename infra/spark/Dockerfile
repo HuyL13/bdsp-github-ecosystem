@@ -21,8 +21,11 @@ ADD --chmod=644 ${MAVEN}/com/amazonaws/aws-java-sdk-bundle/${AWS_SDK_V1_VERSION}
 ADD --chmod=644 ${MAVEN}/org/postgresql/postgresql/${PG_JDBC_VERSION}/postgresql-${PG_JDBC_VERSION}.jar /opt/spark/jars/
 
 # Shared session helper + jobs
+#   infra/spark/jobs/  -> /opt/bdsp/jobs/        (platform smoke tests, Huy)
+#   spark-jobs/        -> /opt/bdsp/spark-jobs/  (curate jobs of Độ, analytics jobs of Hoàng)
 COPY infra/spark/lib/ /opt/bdsp/lib/
 COPY infra/spark/jobs/ /opt/bdsp/jobs/
+COPY spark-jobs/ /opt/bdsp/spark-jobs/
 
 RUN cp /opt/bdsp/lib/bdsp_spark.py "$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')/" \
  && chmod -R a+rX /opt/bdsp

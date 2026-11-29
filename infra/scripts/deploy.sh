@@ -7,6 +7,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
+# shellcheck source=_env.sh
+source infra/scripts/_env.sh
+preflight
 
 CLUSTER_NAME="${CLUSTER_NAME:-bdsp}"
 NS=bdsp

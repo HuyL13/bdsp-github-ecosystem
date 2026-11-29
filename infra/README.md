@@ -55,13 +55,15 @@ export ICEBERG_JDBC_USER=iceberg  ICEBERG_JDBC_PASSWORD=...
    raw = spark.read.json("s3a://raw/gharchive/2024/01/01/")       # file thô qua S3A
    raw.writeTo("lake.curated.events").append()                     # bảng Iceberg trong catalog `lake`
    ```
-2. Đặt file vào `infra/spark/jobs/` (hoặc thư mục job của bạn và sửa `COPY` trong Dockerfile).
-3. Build lại image và nạp vào cụm:
+2. Đặt file vào `spark-jobs/curate/` (Độ) hoặc `spark-jobs/analytics/` (Hoàng). Mẫu: `spark-jobs/examples/hello_lake.py`.
+3. Gửi lên cụm, **không cần build lại image** (thư mục job được đưa vào qua ConfigMap, mất vài giây):
    ```bash
-   docker build -t bdsp/spark:3.5.7-iceberg1.10.0 -f infra/spark/Dockerfile .
-   kind load docker-image bdsp/spark:3.5.7-iceberg1.10.0 --name bdsp
+   bash infra/scripts/submit-job.sh spark-jobs/curate/parse_events.py -- --date 2024-01-01
+   bash infra/scripts/submit-job.sh spark-jobs/curate/parse_events.py --executors 4 --executor-memory 3g
+   bash infra/scripts/submit-job.sh spark-jobs/curate/parse_events.py --dry-run   # xem YAML sinh ra
    ```
-4. Copy `spark/apps/smoke-iceberg.yaml`, đổi `metadata.name`, `mainApplicationFile`, số executor/memory, rồi `kubectl apply -f`.
+   Script chờ job xong và in log driver.
+4. Chỉ build lại image (`bash infra/scripts/deploy.sh`) khi thêm jar hoặc thư viện Python vào Dockerfile.
 5. Theo dõi:
    ```bash
    kubectl -n bdsp get sparkapplications
