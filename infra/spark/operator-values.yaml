@@ -1,0 +1,16 @@
+# Helm values for the Kubeflow Spark Operator (chart: spark-operator/spark-operator).
+# The operator watches namespace "bdsp" and turns SparkApplication objects into driver/executor pods.
+controller:
+  replicas: 1
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+webhook:
+  enable: true
+spark:
+  jobNamespaces:
+    - bdsp
+  serviceAccount:
+    create: true
+    name: spark
+  rbac:
+    create: true

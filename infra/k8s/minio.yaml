@@ -1,0 +1,73 @@
+# MinIO object storage (S3-compatible). Single-node for development.
+# Credentials come from Secret "minio-creds" (created by scripts/deploy.sh, never committed).
+# Image: bitnamilegacy/minio — the official minio/minio community images were removed from Docker Hub/Quay
+# in 2025; see docs/infra/decisions.md for the risk and alternatives.
+apiVersion: v1
+kind: Service
+metadata:
+  name: minio
+  namespace: bdsp
+  labels: {app: minio}
+spec:
+  selector: {app: minio}
+  ports:
+    - {name: s3, port: 9000, targetPort: 9000}
+    - {name: console, port: 9001, targetPort: 9001}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: minio
+  namespace: bdsp
+spec:
+  serviceName: minio
+  replicas: 1
+  selector:
+    matchLabels: {app: minio}
+  template:
+    metadata:
+      labels: {app: minio}
+    spec:
+      nodeSelector:
+        bdsp/role: storage
+      securityContext:
+        fsGroup: 1001
+        runAsUser: 1001
+      containers:
+        - name: minio
+          image: bitnamilegacy/minio:2025.7.23
+          env:
+            - name: MINIO_ROOT_USER
+              valueFrom: {secretKeyRef: {name: minio-creds, key: root-user}}
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom: {secretKeyRef: {name: minio-creds, key: root-password}}
+            - name: MINIO_DEFAULT_BUCKETS
+              value: "raw,warehouse,spark-logs"
+            - name: MINIO_API_PORT_NUMBER
+              value: "9000"
+            - name: MINIO_CONSOLE_PORT_NUMBER
+              value: "9001"
+          ports:
+            - {containerPort: 9000, name: s3}
+            - {containerPort: 9001, name: console}
+          volumeMounts:
+            - {name: data, mountPath: /bitnami/minio/data}
+          readinessProbe:
+            httpGet: {path: /minio/health/ready, port: 9000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /minio/health/live, port: 9000}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 2Gi}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 100Gi
