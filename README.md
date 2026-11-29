@@ -1,0 +1,69 @@
+# Mining the Global Open-Source Software Ecosystem
+
+**Big Data Storage and Processing — Capstone Project 3 (2026)**
+School of ICT, Hanoi University of Science and Technology
+
+Thành viên: **Huy** · **Độ** · **Hoàng**
+
+## Câu hỏi nghiên cứu
+
+> Làm thế nào để một nền tảng dữ liệu có khả năng mở rộng mô tả được sự tiến hoá của hệ sinh thái mã nguồn mở
+> và phát hiện các repository/cộng đồng có hoạt động thay đổi nhanh?
+
+## Kiến trúc
+
+```
+GH Archive (.json.gz theo giờ)
+   → Downloader (K8s CronJob / Airflow)
+   → MinIO  raw/  (giữ nguyên file gốc, immutable)
+   → Spark on K8s (parse JSON, làm sạch)
+   → Iceberg tables (events + bảng riêng theo loại event)
+   → Trino (SQL serving)
+   → Superset (dashboard)
+```
+
+Triển khai trên **Kubernetes** (k3s nhiều node hoặc cloud). Không dùng Docker Compose một máy.
+
+## Phân công
+
+| Thành viên | Branch | Vai trò | Hướng dẫn chi tiết |
+|---|---|---|---|
+| Huy | `Huy` | Platform & Reliability: K8s, MinIO, Spark, Trino, Superset, scale-out, fault tolerance | `TASKS.md` trên branch `Huy` |
+| Độ | `Do` | Ingestion & Data Modeling: downloader, parse JSON, schema, Iceberg, storage-format, partition | `TASKS.md` trên branch `Do` |
+| Hoàng | `Hoang` | Analytics & Serving: query, metric cộng đồng, dashboard, data scale, execution plan | `TASKS.md` trên branch `Hoang` |
+
+**Thứ tự phụ thuộc giữa các thành viên (ai chờ ai):** xem [docs/WORKFLOW.md](docs/WORKFLOW.md).
+
+## Cấu trúc repo (dự kiến)
+
+```
+infra/          # Helm values, manifests K8s (Huy)
+ingestion/      # downloader, CronJob (Độ)
+spark-jobs/     # job parse/curate (Độ), job analytics (Hoàng)
+sql/            # query Trino (Hoàng)
+dashboard/      # export Superset (Hoàng)
+experiments/    # script + log + kết quả thô của mọi thí nghiệm
+docs/           # schema, đặc tả, báo cáo, sơ đồ kiến trúc
+```
+
+## Quy ước làm việc
+
+- `main` luôn chạy được. Mỗi người làm trên branch của mình (hoặc nhánh con `Huy/xxx`), merge vào `main` qua **Pull Request**, cần ít nhất 1 người khác review.
+- Mọi thí nghiệm lưu script + log + kết quả vào `experiments/<tên-thí-nghiệm>/` để tái lập được.
+- Không commit credentials (MinIO keys, kubeconfig). Dùng K8s Secret và file `.env` đã có trong `.gitignore`.
+- Họp 15 phút mỗi tuần: mỗi người báo đã xong gì, đang chặn ở đâu, cần gì từ người khác.
+
+## Mốc 12 tuần (theo đề)
+
+| Tuần | Mốc |
+|---|---|
+| W1 | Chốt đề, câu hỏi nghiên cứu, khảo sát dataset |
+| W2 | Kiến trúc, data model, ước lượng dung lượng, kế hoạch thí nghiệm |
+| W3–4 | Môi trường phân tán, ingestion, raw storage |
+| W5 | Làm sạch, schema, curated storage |
+| W6–7 | Xử lý phân tán |
+| W8 | Truy vấn phân tích, serving layer |
+| W9 | Dashboard, tích hợp end-to-end |
+| W10 | Thí nghiệm scalability |
+| W11 | Thí nghiệm fault tolerance và hiệu năng |
+| W12 | Phân tích cuối, báo cáo, demo, thuyết trình |

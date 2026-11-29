@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.env
+kubeconfig*
+*credentials*
+
+# Data (never commit datasets)
+data/
+*.json.gz
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Spark / IDE
+spark-warehouse/
+metastore_db/
+derby.log
+.idea/
+.vscode/
