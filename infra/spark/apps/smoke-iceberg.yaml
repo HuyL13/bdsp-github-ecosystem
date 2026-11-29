@@ -1,0 +1,38 @@
+# G2 smoke test. Run: kubectl apply -f infra/spark/apps/smoke-iceberg.yaml
+# Copy this file as the template for every new job (change name + mainApplicationFile + resources).
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: g2-smoke-iceberg
+  namespace: bdsp
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: bdsp/spark:3.5.7-iceberg1.10.0
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/bdsp/jobs/smoke_iceberg.py
+  sparkVersion: "3.5.7"
+  restartPolicy:
+    type: Never
+  sparkConf:
+    # Credentials from K8s Secrets -> env vars read by bdsp_spark.get_spark()
+    spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID: minio-creds:root-user
+    spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY: minio-creds:root-password
+    spark.kubernetes.driver.secretKeyRef.ICEBERG_JDBC_USER: postgres-creds:user
+    spark.kubernetes.driver.secretKeyRef.ICEBERG_JDBC_PASSWORD: postgres-creds:password
+    spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID: minio-creds:root-user
+    spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY: minio-creds:root-password
+    spark.kubernetes.executor.secretKeyRef.ICEBERG_JDBC_USER: postgres-creds:user
+    spark.kubernetes.executor.secretKeyRef.ICEBERG_JDBC_PASSWORD: postgres-creds:password
+    spark.kubernetes.node.selector.bdsp/role: compute
+  driver:
+    cores: 1
+    memory: 1g
+    serviceAccount: spark
+    labels: {app: spark, job: g2-smoke-iceberg}
+  executor:
+    instances: 2
+    cores: 1
+    memory: 2g
+    labels: {app: spark, job: g2-smoke-iceberg}
