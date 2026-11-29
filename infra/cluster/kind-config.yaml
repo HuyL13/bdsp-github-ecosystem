@@ -1,0 +1,18 @@
+# Local multi-node Kubernetes cluster for development (kind = Kubernetes IN Docker).
+# 1 control-plane + 3 workers. Each node is a real kubelet; pods are scheduled across workers,
+# so executor/worker failure experiments behave like on a real cluster.
+# For the final multi-machine deployment use k3s (see k3s.md) — the manifests in infra/k8s are identical.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: bdsp
+nodes:
+  - role: control-plane
+  - role: worker
+    labels:
+      bdsp/role: storage
+  - role: worker
+    labels:
+      bdsp/role: compute
+  - role: worker
+    labels:
+      bdsp/role: compute
