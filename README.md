@@ -38,7 +38,8 @@ Hướng dẫn chi tiết (cài đặt Windows, viết job, đưa file vào MinI
 |---|---|
 | G1: K8s + MinIO | ✅ |
 | G2: Spark on K8s + Iceberg | ✅ |
-| G3–G8 | ⏳ xem [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| G3: bảng curated `lake.curated.*` (tuần 2024-01-10..16) | ✅ [docs/HANDOFF-G3.md](docs/HANDOFF-G3.md) |
+| G4–G8 | ⏳ xem [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 
 ## Phân công
 

@@ -77,5 +77,6 @@ export ICEBERG_JDBC_USER=iceberg  ICEBERG_JDBC_PASSWORD=...
 - **Hai đường vào MinIO**: `s3a://` (Hadoop S3A, đọc file thô) và Iceberg `S3FileIO` (đọc/ghi bảng).
 - **AQE bật sẵn**, timezone `UTC`.
 - Tài nguyên mặc định cho job: driver 1 core / 1 GB, executor 2 × (1 core / 2 GB). Tăng dần khi chạy dữ liệu thật.
+- **Máy 16 GB RAM: tối đa 2 executor × 2 GB.** Với VM Docker 12 GB, 4 executor làm hết RAM (`SystemOOM`), kernel kill `coredns`/`postgres` và job chết vì lỗi DNS/JDBC.
 
 Lý do chọn từng công nghệ và rủi ro: xem [`docs/infra/decisions.md`](../docs/infra/decisions.md).

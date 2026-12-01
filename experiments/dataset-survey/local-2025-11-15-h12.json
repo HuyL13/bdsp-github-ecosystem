@@ -1,0 +1,117 @@
+{
+ "hours": [
+  {
+   "file": "2025-11-15-12.json.gz",
+   "gz_bytes": 32222309,
+   "raw_bytes": 182944879,
+   "events": 157410
+  }
+ ],
+ "total": {
+  "gz_bytes": 32222309,
+  "raw_bytes": 182944879,
+  "events": 157410
+ },
+ "bad_lines": 0,
+ "compression_ratio": 5.68,
+ "types": {
+  "PushEvent": 121585,
+  "CreateEvent": 9669,
+  "PullRequestEvent": 7835,
+  "WatchEvent": 3519,
+  "IssueCommentEvent": 3426,
+  "DeleteEvent": 3204,
+  "IssuesEvent": 3142,
+  "PullRequestReviewCommentEvent": 1527,
+  "PullRequestReviewEvent": 1392,
+  "ForkEvent": 840,
+  "ReleaseEvent": 521,
+  "MemberEvent": 345,
+  "CommitCommentEvent": 188,
+  "GollumEvent": 100,
+  "PublicEvent": 84,
+  "DiscussionEvent": 33
+ },
+ "payload_keys": {
+  "PullRequestEvent": {
+   "action": 7835,
+   "number": 7835,
+   "pull_request": 7835,
+   "label": 3545,
+   "labels": 3545,
+   "assignee": 344,
+   "assignees": 344
+  },
+  "IssueCommentEvent": {
+   "action": 3426,
+   "issue": 3426,
+   "comment": 3426
+  },
+  "PushEvent": {
+   "repository_id": 121585,
+   "push_id": 121585,
+   "ref": 121585,
+   "head": 121585,
+   "before": 121585
+  },
+  "PullRequestReviewEvent": {
+   "review": 1392,
+   "pull_request": 1392,
+   "action": 1392
+  },
+  "PullRequestReviewCommentEvent": {
+   "action": 1527,
+   "comment": 1527,
+   "pull_request": 1527
+  },
+  "IssuesEvent": {
+   "action": 3142,
+   "issue": 3142,
+   "label": 1179,
+   "labels": 1179,
+   "assignee": 227,
+   "assignees": 227
+  },
+  "WatchEvent": {
+   "action": 3519
+  },
+  "CreateEvent": {
+   "ref": 9669,
+   "ref_type": 9669,
+   "full_ref": 9669,
+   "master_branch": 9669,
+   "description": 9669,
+   "pusher_type": 9669
+  },
+  "DeleteEvent": {
+   "ref": 3204,
+   "ref_type": 3204,
+   "full_ref": 3204,
+   "pusher_type": 3204
+  },
+  "ForkEvent": {
+   "action": 840,
+   "forkee": 840
+  },
+  "MemberEvent": {
+   "member": 345,
+   "action": 345
+  },
+  "CommitCommentEvent": {
+   "action": 188,
+   "comment": 188
+  },
+  "GollumEvent": {
+   "pages": 100
+  },
+  "ReleaseEvent": {
+   "action": 521,
+   "release": 521
+  },
+  "DiscussionEvent": {
+   "action": 33,
+   "discussion": 33
+  },
+  "PublicEvent": {}
+ }
+}
