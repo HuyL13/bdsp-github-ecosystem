@@ -90,7 +90,7 @@ Rồi dùng `boto3` / `mc` / console web với endpoint `http://localhost:9000`.
 | Bucket | `raw`, `warehouse`, `spark-logs` |
 | Catalog Iceberg | `lake` (JDBC trên Postgres, warehouse `s3://warehouse/`) |
 | Image Spark | `bdsp/spark:3.5.7-iceberg1.10.0` (Spark 3.5.7, Python 3.10, Iceberg 1.10.0) |
-| Tài nguyên mặc định | driver 1 GB, executor 2 × (1 core, 2 GB) |
+| Tài nguyên mặc định | driver 1 GB, executor 2 × (1 core, 2 GB). Máy 16 GB không tăng quá 2 executor |
 | Node | `bdsp/role=storage` (MinIO, Postgres), `bdsp/role=compute` (Spark) |
 
 ## 6. Lưu ý
