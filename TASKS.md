@@ -3,6 +3,16 @@
 > Branch: `Huy` · Thư mục chính: `infra/`, `experiments/scale-out/`, `experiments/fault-tolerance/`
 > Xem thứ tự phụ thuộc chung: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
+## 👉 Việc cần làm tiếp (cập nhật 01/12/2026)
+
+**Đã xong:** G1, G2, G4, G5; Prometheus/Grafana; script scale-out và fault tolerance (đã chạy thử trên kind, 1 ngày dữ liệu).
+
+- [ ] Nhắn Hoàng: G4, G5 đã mở, xem `docs/HANDOFF-Hoang.md`.
+- [ ] Nhắn Độ: `git pull`, chạy lại `deploy.sh` (catalog chuyển sang schema V1).
+- [ ] **Chốt cụm thí nghiệm** (k3s trên ≥ 3 máy hoặc 3 VM cloud, node lưu trữ ≥ 200 GB đĩa) trước khi Độ nạp đủ dữ liệu (G6). Hướng dẫn: `infra/cluster/k3s.md`.
+- [ ] Dựng cụm đó, chạy `deploy.sh` với `USE_EXISTING_CLUSTER=1` và đưa image lên registry.
+- [ ] Nhận query benchmark của Hoàng (G7) rồi chạy thí nghiệm chính thức (W10, W11).
+
 ## Vai trò
 
 Dựng và vận hành toàn bộ hạ tầng phân tán. Chịu trách nhiệm thí nghiệm **scale-out** và **fault tolerance**.
@@ -45,16 +55,16 @@ Gắn với tiêu chí chấm: *Data-engineering architecture (15%)*, *Scalabili
 - [x] `infra/README.md`: cách viết và submit job lên cụm
 - [ ] Báo nhóm: **G2 mở**.
 
-### W5–W6: Trino + Superset → mở **G4**, **G5**
-- [ ] Cài Trino (Helm), cấu hình Iceberg connector trỏ cùng catalog.
-- [ ] Cài Superset, thêm datasource Trino.
-- [ ] Cài Prometheus + Grafana (kube-prometheus-stack) để đo CPU/RAM/network.
+### W5–W6: Trino + Superset → mở **G4**, **G5** ✅
+- [x] Cài Trino (Helm), cấu hình Iceberg connector trỏ cùng catalog.
+- [x] Cài Superset, thêm datasource Trino.
+- [x] Cài Prometheus + Grafana (kube-prometheus-stack) để đo CPU/RAM/network.
 
 ### W7–W9: Ổn định và tích hợp
 - [ ] Tuning Spark (số executor, memory, `spark.sql.shuffle.partitions`, bật AQE).
-- [ ] Script `make deploy` / `deploy.sh` dựng lại toàn bộ hệ thống từ đầu.
+- [x] Script `make deploy` / `deploy.sh` dựng lại toàn bộ hệ thống từ đầu.
 - [ ] Chạy thử end-to-end cùng Độ và Hoàng.
-- [ ] Chuẩn bị script đo: ghi runtime, lấy metric từ Spark History Server + Prometheus.
+- [x] Chuẩn bị script đo: ghi runtime, lấy metric từ Spark History Server + Prometheus.
 
 ### W10: Thí nghiệm scale-out (cần **G7** từ Hoàng)
 - [ ] Chạy query benchmark với **1 → 2 → 4 executor/worker**, mỗi cấu hình ≥ 3 lần.

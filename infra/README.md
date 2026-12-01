@@ -9,6 +9,9 @@ Dựng toàn bộ hạ tầng bằng **một lệnh**, chạy được trên c�
 | PostgreSQL | Iceberg JDBC catalog (Spark và Trino dùng chung) | `k8s/postgres.yaml` |
 | Spark 3.5.7 + Iceberg 1.10.0 | Image dùng cho mọi job | `spark/Dockerfile`, `spark/lib/bdsp_spark.py` |
 | Spark Operator 2.5.2 | Chạy job bằng YAML `SparkApplication` | `spark/operator-values.yaml`, `spark/apps/` |
+| Trino 484 (chart 1.45.0) | SQL serving trên catalog `lake` | `trino/values.yaml` |
+| Superset 5.0.0 | Dashboard, nối Trino | `superset/` |
+| Prometheus + Grafana (chart 94.3.0) | Đo CPU/RAM/network khi chạy thí nghiệm | `monitoring/values.yaml` |
 
 Node được gắn nhãn `bdsp/role=storage` (MinIO, Postgres) và `bdsp/role=compute` (Spark driver/executor), để thí nghiệm kill worker không làm chết luôn storage.
 
@@ -29,6 +32,22 @@ bash infra/scripts/check-g2.sh    # Gate G2: job Spark trên K8s đọc S3A + gh
 Script chạy lại nhiều lần không hỏng (idempotent). Mật khẩu MinIO/Postgres được **sinh ngẫu nhiên** lúc deploy và lưu trong K8s Secret, không nằm trong Git.
 
 Xoá cụm: `bash infra/scripts/teardown.sh`.
+
+## Serving, giám sát, thí nghiệm
+
+```bash
+bash infra/scripts/deploy-serving.sh      # Trino + Superset
+bash infra/scripts/check-g4.sh            # Gate G4: Trino liệt kê và quét được bảng Iceberg
+bash infra/scripts/check-g5.sh            # Gate G5: Superset đăng nhập được, query qua Trino
+bash infra/scripts/deploy-monitoring.sh   # Prometheus + Grafana (tuỳ chọn)
+bash infra/scripts/ui.sh                  # port-forward mọi UI, in mật khẩu
+bash infra/scripts/trino-sql.sh "SELECT 1"
+bash infra/scripts/serving.sh stop|start  # tắt/bật Trino + Superset để lấy RAM
+```
+
+Thí nghiệm scale-out và fault tolerance: [`experiments/README.md`](../experiments/README.md).
+
+> Máy 16 GB không chạy thoải mái cả serving, giám sát và job Spark lớn cùng lúc. Khi nạp dữ liệu hoặc đo hiệu năng, dùng `serving.sh stop`.
 
 ## Dùng từ máy cá nhân (cho Độ, Hoàng)
 
@@ -73,7 +92,7 @@ export ICEBERG_JDBC_USER=iceberg  ICEBERG_JDBC_PASSWORD=...
 
 ## Ghi chú cấu hình
 
-- **Catalog Iceberg** tên `lake`, warehouse `s3://warehouse/`, metadata trong Postgres DB `iceberg`. Trino (G4) sẽ trỏ vào cùng catalog này.
+- **Catalog Iceberg** tên `lake`, warehouse `s3://warehouse/`, metadata trong Postgres DB `iceberg`. Trino trỏ vào cùng catalog này; cả hai dùng **schema JDBC V1** (với V0, Trino không liệt kê được bảng). Catalog tạo trước đó được tự nâng cấp ở lần chạy job Spark đầu tiên sau khi build lại image (`deploy.sh`).
 - **Hai đường vào MinIO**: `s3a://` (Hadoop S3A, đọc file thô) và Iceberg `S3FileIO` (đọc/ghi bảng).
 - **AQE bật sẵn**, timezone `UTC`.
 - Tài nguyên mặc định cho job: driver 1 core / 1 GB, executor 2 × (1 core / 2 GB). Tăng dần khi chạy dữ liệu thật.
