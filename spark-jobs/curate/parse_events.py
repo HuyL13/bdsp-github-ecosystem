@@ -55,11 +55,13 @@ def tables():
     pr, iss, cm, rv = p.pull_request, p.issue, p.comment, p.review
 
     names = lambda labels: F.transform(labels, lambda x: x["name"])  # noqa: E731
+    # F.size(NULL) is -1 with ANSI mode off, so guard it: missing array -> NULL
+    length = lambda arr: F.when(arr.isNotNull(), F.size(arr))  # noqa: E731
     return {
         "push_events": ("PushEvent", {
             "push_id": p.push_id, "ref": p.ref, "head": p.head, "before": p.before,
             # `size` disappeared from the API in 10/2025; fall back to the commits array
-            "commit_count": F.coalesce(p.size, F.size(p.commits)), "distinct_commit_count": p.distinct_size}),
+            "commit_count": F.coalesce(p.size, length(p.commits)), "distinct_commit_count": p.distinct_size}),
         "pull_request_events": ("PullRequestEvent", {
             "action": p.action, "number": p.number, "pr_id": pr.id, "state": pr.state, "title": pr.title,
             "author_id": pr.user.id, "author_login": pr.user.login, "author_association": pr.author_association,
@@ -94,7 +96,7 @@ def tables():
         "release_events": ("ReleaseEvent", {
             "action": p.action, "release_id": p.release.id, "tag_name": p.release.tag_name, "name": p.release["name"],  # .name is a Column method
             "draft": p.release.draft, "prerelease": p.release.prerelease, "published_at": p.release.published_at,
-            "asset_count": F.size(p.release.assets)}),
+            "asset_count": length(p.release.assets)}),
     }
 
 

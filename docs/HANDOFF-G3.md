@@ -9,7 +9,7 @@
 > - `events`: mọi event (id, type, created_at, event_date, actor_*, repo_*, org_*, public, payload_json)
 > - Bảng riêng theo loại: `push_events`, `pull_request_events`, `issues_events`, `issue_comment_events`, `pull_request_review_events`, `pull_request_review_comment_events`, `fork_events`, `create_events`, `delete_events`, `release_events`
 > - Gắn sao không có bảng riêng: `events WHERE type = 'WatchEvent'`
-> - Partition `days(created_at)`, nên lọc theo `created_at`/`event_date` sẽ được pruning. Khoá `id` duy nhất, join bảng riêng với `events` qua `id`.
+> - Partition `days(created_at)`, nên lọc theo `created_at` để được partition pruning. Khoá `id` duy nhất, join bảng riêng với `events` qua `id`.
 >
 > Tài liệu: schema và query mẫu ở `docs/schema/event-schema.md`, data quality (NULL theo cột, phân bố theo type/giờ) ở `docs/data-quality.md`, phạm vi dữ liệu ở `docs/schema/dataset-scope.md`.
 >

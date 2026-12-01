@@ -7,7 +7,7 @@ Quy tắc chuyển đổi chi tiết: [raw-to-curated.md](raw-to-curated.md). Ph
 
 - Mọi thời gian là `TIMESTAMP` UTC (`spark.sql.session.timeZone=UTC`).
 - Mọi bảng event được partition bằng **`days(created_at)`** (layout A, hidden partitioning của Iceberg):
-  lọc `WHERE created_at >= ...` hoặc `WHERE event_date = ...` đều được pruning.
+  lọc theo `created_at` (ví dụ `WHERE created_at >= TIMESTAMP '2024-01-10'`) thì được **partition pruning**. `event_date` không phải cột partition: lọc theo nó chỉ bỏ qua được file nhờ thống kê min/max, nên thí nghiệm partition phải lọc theo `created_at`.
 - `id` là khoá, **duy nhất** trong mỗi bảng (khử trùng khi nạp).
 - Mọi bảng riêng theo loại có chung 7 cột đầu, nối với `events` qua `id` (cùng `event_date`):
 
@@ -28,7 +28,7 @@ Quy tắc chuyển đổi chi tiết: [raw-to-curated.md](raw-to-curated.md). Ph
 | `created_at`, `event_date` | TIMESTAMP, DATE | |
 | `actor_id`, `actor_login` | BIGINT, STRING | |
 | `repo_id`, `repo_name` | BIGINT, STRING | |
-| `org_id`, `org_login` | BIGINT, STRING | NULL nếu repo không thuộc organization (~70%) |
+| `org_id`, `org_login` | BIGINT, STRING | NULL nếu repo không thuộc organization (~77%) |
 | `public` | BOOLEAN | |
 | `payload_json` | STRING | Payload gốc, **chỉ** cho loại không có bảng riêng (`MemberEvent`, `GollumEvent`, `CommitCommentEvent`, `DiscussionEvent`, loại mới). Đọc bằng `get_json_object` / `json_extract_scalar` |
 
