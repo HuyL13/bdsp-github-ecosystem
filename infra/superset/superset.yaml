@@ -1,0 +1,92 @@
+# Superset (dashboard). Metadata DB = database `superset` in the project Postgres.
+# Secret superset-creds (secret-key, admin-password) is created by scripts/deploy-serving.sh.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: superset-config
+  namespace: bdsp
+data:
+  superset_config.py: |
+    import os
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+    SQLALCHEMY_DATABASE_URI = (
+        f"postgresql+psycopg2://{os.environ['PG_USER']}:{os.environ['PG_PASSWORD']}"
+        "@postgres.bdsp.svc.cluster.local:5432/superset"
+    )
+    SQLLAB_TIMEOUT = 300
+    SUPERSET_WEBSERVER_TIMEOUT = 300
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: superset
+  namespace: bdsp
+spec:
+  selector: {app: superset}
+  ports:
+    - {name: http, port: 8088, targetPort: 8088}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: superset
+  namespace: bdsp
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: superset}
+  template:
+    metadata:
+      labels: {app: superset}
+    spec:
+      nodeSelector:
+        bdsp/role: compute
+      # otherwise K8s injects SUPERSET_PORT=tcp://... and gunicorn fails to parse it
+      enableServiceLinks: false
+      initContainers:
+        # idempotent: migrate metadata DB, create admin, register the Trino datasource
+        - name: init
+          image: bdsp/superset:5.0.0
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -e
+              superset db upgrade
+              superset fab create-admin --username admin --firstname BDSP --lastname Admin \
+                --email admin@example.com --password "$ADMIN_PASSWORD" || true
+              superset init
+              superset set-database-uri -d lake -u "trino://superset@trino.bdsp.svc.cluster.local:8080/lake"
+          env: &env
+            - {name: SUPERSET_CONFIG_PATH, value: /etc/superset/superset_config.py}
+            - name: SUPERSET_SECRET_KEY
+              valueFrom: {secretKeyRef: {name: superset-creds, key: secret-key}}
+            - name: ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: superset-creds, key: admin-password}}
+            - name: PG_USER
+              valueFrom: {secretKeyRef: {name: postgres-creds, key: user}}
+            - name: PG_PASSWORD
+              valueFrom: {secretKeyRef: {name: postgres-creds, key: password}}
+          volumeMounts: &mounts
+            - {name: config, mountPath: /etc/superset}
+          resources:
+            requests: {memory: 512Mi}
+            limits: {memory: 1536Mi}
+      containers:
+        - name: superset
+          image: bdsp/superset:5.0.0
+          env: *env
+          volumeMounts: *mounts
+          ports:
+            - {containerPort: 8088, name: http}
+          readinessProbe:
+            httpGet: {path: /health, port: 8088}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1536Mi}
+      volumes:
+        - name: config
+          configMap: {name: superset-config}

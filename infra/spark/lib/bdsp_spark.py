@@ -48,6 +48,8 @@ def get_spark(app_name: str, catalog: str = "lake") -> SparkSession:
         .config(f"{cat}.jdbc.user", pg_user)
         .config(f"{cat}.jdbc.password", pg_password)
         .config(f"{cat}.warehouse", warehouse)
+        # V1 adds view support to the catalog tables (auto-migrates a V0 database); Trino needs it to list tables
+        .config(f"{cat}.jdbc.schema-version", "V1")
         .config(f"{cat}.io-impl", "org.apache.iceberg.aws.s3.S3FileIO")
         .config(f"{cat}.s3.endpoint", s3_endpoint)
         .config(f"{cat}.s3.path-style-access", "true")
