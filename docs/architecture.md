@@ -51,5 +51,6 @@ flowchart LR
 |---|---|---|
 | G1 | K8s 4 node + MinIO | ✅ chạy trên kind |
 | G2 | Spark Operator + Iceberg JDBC catalog | ✅ chạy trên kind |
-| G4 | Trino | ⏳ W5 |
-| G5 | Superset | ⏳ W6 |
+| G3 | Bảng curated `lake.curated.*` | ✅ |
+| G4 | Trino | ✅ chạy trên kind |
+| G5 | Superset | ✅ chạy trên kind |

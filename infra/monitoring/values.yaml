@@ -1,0 +1,24 @@
+# kube-prometheus-stack trimmed for a laptop: Prometheus + Grafana + node/kube-state metrics, no Alertmanager.
+fullnameOverride: monitoring
+alertmanager: {enabled: false}
+defaultRules: {create: false}
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeEtcd: {enabled: false}
+kubeProxy: {enabled: false}
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 10s        # jobs last minutes; the 30s default is too coarse
+    retention: 15d
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+      limits: {memory: 1Gi}
+grafana:
+  admin:
+    existingSecret: grafana-creds
+    userKey: admin-user
+    passwordKey: admin-password
+  defaultDashboardsTimezone: utc
+  resources:
+    requests: {memory: 128Mi}
+    limits: {memory: 512Mi}

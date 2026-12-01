@@ -42,6 +42,10 @@
 | Chạy job | Spark Operator | Job là YAML khai báo, dễ tái lập, dễ chỉnh số executor cho thí nghiệm scale-out | `spark-submit` thủ công |
 | Truy cập S3 | S3A (file thô) + Iceberg S3FileIO (bảng) | S3A cần để đọc `.json.gz`; S3FileIO là IO khuyến nghị của Iceberg | Chỉ dùng S3A |
 
+| SQL serving | Trino 484 | Đọc thẳng Iceberg qua cùng JDBC catalog, không phải copy dữ liệu; có `EXPLAIN ANALYZE` cho thí nghiệm partition | ClickHouse (phải nạp lại dữ liệu vào kho riêng) |
+| Dashboard | Superset 5.0.0 | Nối Trino sẵn, SQL Lab cho phân tích | Grafana (thiên về time-series; chỉ dùng cho giám sát) |
+| Giám sát | kube-prometheus-stack | Metric CPU/RAM/network theo pod, scrape 10 s | Chỉ dùng Spark UI (không có metric tài nguyên node) |
+
 ## 4. Rủi ro đã biết
 
 | Rủi ro | Ảnh hưởng | Xử lý |
