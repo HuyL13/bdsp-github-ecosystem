@@ -38,6 +38,8 @@ kind dùng `kind load`; k3s cần registry. Hai cách:
 
 ## 5. Deploy
 
+> **Dung lượng MinIO:** toàn bộ phạm vi dữ liệu cần khoảng 105 GB (`docs/schema/dataset-scope.md`). Trên cụm thí nghiệm, **trước lần deploy đầu tiên** sửa `storage: 100Gi` thành `200Gi` trong `infra/k8s/minio.yaml` (StatefulSet không cho đổi `volumeClaimTemplates` sau khi tạo). StorageClass `local-path` không tự giới hạn dung lượng, nên node lưu trữ phải thật sự còn ≥ 200 GB đĩa trống.
+
 ```bash
 export KUBECONFIG=~/k3s.yaml           # copy từ /etc/rancher/k3s/k3s.yaml, sửa IP server
 USE_EXISTING_CLUSTER=1 bash infra/scripts/deploy.sh

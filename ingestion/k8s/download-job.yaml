@@ -1,0 +1,41 @@
+# Downloads GH Archive hours START..END into s3://raw/gharchive/ (MinIO). Rendered by ingestion/run-download.sh.
+# The script comes from ConfigMap "downloader" (= ingestion/downloader.py), so no custom image is needed.
+# Re-running is safe: files already in MinIO with the same MD5 are skipped.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${NAME}
+  namespace: bdsp
+  labels: {app: downloader}
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels: {app: downloader}
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        bdsp/role: compute
+      containers:
+        - name: downloader
+          image: python:3.11-slim
+          command: ["sh", "-c"]
+          args:
+            - pip install -q --no-cache-dir boto3 &&
+              python /app/downloader.py --start ${START} --end ${END} --dest s3://raw/gharchive
+              --workers ${WORKERS} --log /tmp/manifest.jsonl
+          env:
+            - {name: S3_ENDPOINT, value: "http://minio.bdsp.svc.cluster.local:9000"}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: {secretKeyRef: {name: minio-creds, key: root-user}}
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: minio-creds, key: root-password}}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: app, mountPath: /app}
+      volumes:
+        - name: app
+          configMap: {name: downloader}

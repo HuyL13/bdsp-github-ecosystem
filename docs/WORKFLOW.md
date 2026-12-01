@@ -29,7 +29,7 @@ W11    Cả 3 nộp kết quả thí nghiệm ─────────► G8 
 | **G2** ✅ | Cuối W4 | **Huy** | Spark chạy trên K8s đọc/ghi được MinIO, Iceberg catalog hoạt động | **Độ** | Viết + test parser bằng Spark local trên vài file `.json.gz` |
 
 > **G1, G2 đã mở.** Mỗi người tự dựng cụm trên máy mình bằng `bash infra/scripts/deploy.sh`. Hướng dẫn: [HANDOFF-Do.md](HANDOFF-Do.md).
-| **G3** | Giữa W5 | **Độ** | Bảng curated (`events`, `push_events`, …) với ~1 tuần dữ liệu + tài liệu schema v1 | **Hoàng** | Viết query bằng Spark/DuckDB local trên file Parquet mẫu do Độ gửi |
+| **G3** ✅ | Giữa W5 | **Độ** | Bảng curated (`events`, `push_events`, …) với ~1 tuần dữ liệu + tài liệu schema v1 | **Hoàng** | Viết query bằng Spark/DuckDB local trên file Parquet mẫu do Độ gửi |
 | **G4** | Cuối W5 | **Huy** | Trino truy vấn được Iceberg catalog | **Hoàng** | Chạy query bằng Spark SQL |
 | **G5** | Cuối W6 | **Huy** | Superset kết nối Trino | **Hoàng** | Hoàn thiện query, chưa cần dashboard |
 | **G6** | Cuối W7 | **Độ** | Toàn bộ dữ liệu trong Iceberg, 2 layout partition, các mốc 10M/50M/100M+ event | **Hoàng**, **Độ** | Hoàng chạy analytics trên dữ liệu đang có |

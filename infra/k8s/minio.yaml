@@ -60,6 +60,9 @@ spec:
             httpGet: {path: /minio/health/live, port: 9000}
             initialDelaySeconds: 20
             periodSeconds: 10
+            # default 1s timeout x3 killed MinIO under a 4-executor Spark job on kind (health check slow under I/O load)
+            timeoutSeconds: 5
+            failureThreshold: 6
           resources:
             requests: {cpu: 250m, memory: 512Mi}
             limits: {memory: 2Gi}

@@ -1,0 +1,241 @@
+{
+ "hours": [
+  {
+   "file": "2024-01-10-0.json.gz",
+   "gz_bytes": 84967120,
+   "raw_bytes": 617890938,
+   "events": 205987
+  },
+  {
+   "file": "2024-01-10-1.json.gz",
+   "gz_bytes": 79744963,
+   "raw_bytes": 580182738,
+   "events": 209568
+  },
+  {
+   "file": "2024-01-10-2.json.gz",
+   "gz_bytes": 74654209,
+   "raw_bytes": 544784023,
+   "events": 191376
+  },
+  {
+   "file": "2024-01-10-3.json.gz",
+   "gz_bytes": 71029568,
+   "raw_bytes": 517211125,
+   "events": 169584
+  },
+  {
+   "file": "2024-01-10-4.json.gz",
+   "gz_bytes": 65286764,
+   "raw_bytes": 486677642,
+   "events": 139101
+  },
+  {
+   "file": "2024-01-10-5.json.gz",
+   "gz_bytes": 74591008,
+   "raw_bytes": 540914379,
+   "events": 151613
+  },
+  {
+   "file": "2024-01-10-6.json.gz",
+   "gz_bytes": 82642823,
+   "raw_bytes": 608850784,
+   "events": 209671
+  },
+  {
+   "file": "2024-01-10-7.json.gz",
+   "gz_bytes": 88817596,
+   "raw_bytes": 664050478,
+   "events": 213739
+  },
+  {
+   "file": "2024-01-10-8.json.gz",
+   "gz_bytes": 105579808,
+   "raw_bytes": 794329359,
+   "events": 228653
+  },
+  {
+   "file": "2024-01-10-9.json.gz",
+   "gz_bytes": 116896013,
+   "raw_bytes": 888939163,
+   "events": 240018
+  },
+  {
+   "file": "2024-01-10-10.json.gz",
+   "gz_bytes": 113812344,
+   "raw_bytes": 863362529,
+   "events": 233595
+  },
+  {
+   "file": "2024-01-10-11.json.gz",
+   "gz_bytes": 106214518,
+   "raw_bytes": 812328560,
+   "events": 231798
+  },
+  {
+   "file": "2024-01-10-12.json.gz",
+   "gz_bytes": 107583801,
+   "raw_bytes": 826033220,
+   "events": 275250
+  },
+  {
+   "file": "2024-01-10-13.json.gz",
+   "gz_bytes": 117196469,
+   "raw_bytes": 894919918,
+   "events": 262249
+  },
+  {
+   "file": "2024-01-10-14.json.gz",
+   "gz_bytes": 123591642,
+   "raw_bytes": 937586058,
+   "events": 252978
+  },
+  {
+   "file": "2024-01-10-15.json.gz",
+   "gz_bytes": 129630683,
+   "raw_bytes": 979407518,
+   "events": 256473
+  },
+  {
+   "file": "2024-01-10-16.json.gz",
+   "gz_bytes": 129515511,
+   "raw_bytes": 979094365,
+   "events": 230177
+  },
+  {
+   "file": "2024-01-10-17.json.gz",
+   "gz_bytes": 122164433,
+   "raw_bytes": 917058460,
+   "events": 220400
+  },
+  {
+   "file": "2024-01-10-18.json.gz",
+   "gz_bytes": 105718646,
+   "raw_bytes": 803417005,
+   "events": 213364
+  },
+  {
+   "file": "2024-01-10-19.json.gz",
+   "gz_bytes": 101886270,
+   "raw_bytes": 775518579,
+   "events": 190937
+  },
+  {
+   "file": "2024-01-10-20.json.gz",
+   "gz_bytes": 99626135,
+   "raw_bytes": 748817330,
+   "events": 184125
+  },
+  {
+   "file": "2024-01-10-21.json.gz",
+   "gz_bytes": 98854213,
+   "raw_bytes": 736461261,
+   "events": 182593
+  },
+  {
+   "file": "2024-01-10-22.json.gz",
+   "gz_bytes": 92862676,
+   "raw_bytes": 683399258,
+   "events": 184250
+  },
+  {
+   "file": "2024-01-10-23.json.gz",
+   "gz_bytes": 83194948,
+   "raw_bytes": 612510523,
+   "events": 170677
+  }
+ ],
+ "total": {
+  "gz_bytes": 2376062161,
+  "raw_bytes": 17813745213,
+  "events": 5048176
+ },
+ "bad_lines": 0,
+ "compression_ratio": 7.5,
+ "types": {
+  "PushEvent": 3175021,
+  "CreateEvent": 581434,
+  "PullRequestEvent": 328449,
+  "IssueCommentEvent": 216984,
+  "WatchEvent": 205902,
+  "DeleteEvent": 127116,
+  "PullRequestReviewEvent": 122594,
+  "IssuesEvent": 88893,
+  "PullRequestReviewCommentEvent": 75480,
+  "ForkEvent": 50793,
+  "ReleaseEvent": 23924,
+  "PublicEvent": 15905,
+  "CommitCommentEvent": 14934,
+  "MemberEvent": 13661,
+  "GollumEvent": 7086
+ },
+ "payload_keys": {
+  "IssuesEvent": {
+   "action": 88893,
+   "issue": 88893
+  },
+  "PushEvent": {
+   "repository_id": 3175021,
+   "push_id": 3175021,
+   "size": 3175021,
+   "distinct_size": 3175021,
+   "ref": 3175021,
+   "head": 3175021,
+   "before": 3175021,
+   "commits": 3175021
+  },
+  "CreateEvent": {
+   "ref": 581434,
+   "ref_type": 581434,
+   "master_branch": 581434,
+   "description": 581434,
+   "pusher_type": 581434
+  },
+  "PullRequestEvent": {
+   "action": 328449,
+   "number": 328449,
+   "pull_request": 328449
+  },
+  "GollumEvent": {
+   "pages": 7086
+  },
+  "WatchEvent": {
+   "action": 205902
+  },
+  "DeleteEvent": {
+   "ref": 127116,
+   "ref_type": 127116,
+   "pusher_type": 127116
+  },
+  "IssueCommentEvent": {
+   "action": 216982,
+   "issue": 216982,
+   "comment": 216982
+  },
+  "PullRequestReviewCommentEvent": {
+   "action": 75480,
+   "comment": 75480,
+   "pull_request": 75480
+  },
+  "PullRequestReviewEvent": {
+   "action": 122594,
+   "review": 122594,
+   "pull_request": 122594
+  },
+  "ForkEvent": {
+   "forkee": 50793
+  },
+  "ReleaseEvent": {
+   "action": 23924,
+   "release": 23924
+  },
+  "MemberEvent": {
+   "member": 13661,
+   "action": 13661
+  },
+  "PublicEvent": {},
+  "CommitCommentEvent": {
+   "comment": 14934
+  }
+ }
+}
