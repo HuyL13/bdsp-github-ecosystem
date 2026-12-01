@@ -3,6 +3,65 @@
 > Branch: `Do` · Thư mục chính: `ingestion/`, `spark-jobs/curate/`, `docs/schema/`, `experiments/storage-format/`, `experiments/partitioning/`
 > Xem thứ tự phụ thuộc chung: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
+## 👉 Việc cần làm tiếp (cập nhật 01/12/2026)
+
+**Trạng thái:** PR #2 đã merge vào `main`, **G3 đã mở**. Huy chạy thử ngày 2024-01-10 trên cụm: 5.048.176 event, số liệu khớp báo cáo, chạy lại thêm 0 dòng.
+
+### 1. Làm ngay
+- [ ] Lấy code mới:
+  ```bash
+  git checkout Do
+  git pull origin Do
+  bash infra/scripts/deploy.sh      # áp lại cấu hình MinIO, build lại image
+  ```
+- [ ] **Gửi Hoàng tin nhắn "G3 đã mở"**: nội dung soạn sẵn trong [docs/HANDOFF-G3.md](docs/HANDOFF-G3.md).
+- [ ] **Kiểm tra giá trị `-1`** trong dữ liệu đã nạp. Parser cũ ghi `commit_count` / `asset_count` = -1 khi thiếu mảng (đã sửa).
+  Chạy parse lại **không** sửa được dòng cũ vì `MERGE` chỉ thêm dòng mới. Lưu đoạn sau thành `spark-jobs/curate/fix_negative.py`:
+  ```python
+  from bdsp_spark import get_spark
+
+  spark = get_spark("fix-negative")
+  for table, col in [("push_events", "commit_count"), ("release_events", "asset_count")]:
+      t = f"lake.curated.{table}"
+      n = spark.table(t).where(f"{col} < 0").count()
+      print(table, col, "rows < 0:", n)
+      if n:
+          spark.sql(f"UPDATE {t} SET {col} = NULL WHERE {col} < 0")
+          print("fixed, remaining:", spark.table(t).where(f"{col} < 0").count())
+  spark.stop()
+  ```
+  ```bash
+  bash infra/scripts/submit-job.sh spark-jobs/curate/fix_negative.py
+  ```
+  Ghi kết quả vào `docs/data-quality.md`.
+
+### 2. Làm được ngay trên máy mình (dùng tuần G3, chưa cần chờ ai)
+- [ ] **Chốt layout partition B** (mục còn nợ của W2). Đề xuất `days(created_at), type`; phương án khác là `days(created_at), bucket(16, repo_id)`. Ghi lý do chọn vào `docs/schema/event-schema.md`.
+- [ ] Tạo bảng layout B từ tuần G3 (đưa vào một job trong `spark-jobs/curate/`):
+  ```sql
+  CREATE TABLE lake.curated.events_layout_b USING iceberg
+  PARTITIONED BY (days(created_at), type)
+  AS SELECT * FROM lake.curated.events
+  ```
+  Đếm số file và kích thước trung bình mỗi file của 2 layout (bảng metadata `.files`, `.partitions`) để bàn về rủi ro file nhỏ.
+  Khi lọc phải dùng `created_at` (không dùng `event_date`) thì mới có partition pruning.
+- [ ] Viết script tạo **tập con 10M / 50M / 100M event** cắt theo ngày (~2 / ~10 / ~20 ngày). Tuần G3 (33,7M) đủ để thử mốc 10M.
+- [ ] Viết trước script **thí nghiệm storage format** (W8): JSON.gz / Parquet / Iceberg, chạy thử trên 1–2 ngày.
+
+### 3. Đang chờ người khác
+| Cần gì | Từ ai | Dùng cho |
+|---|---|---|
+| Cụm thí nghiệm k3s/cloud (MinIO ~200 GB) | Huy | Nạp đủ 30 ngày (**G6**, cuối W7). Toàn bộ ~105 GB, không vừa laptop |
+| 3–5 query đại diện | Hoàng | Thí nghiệm storage format |
+| Trino (**G4**) | Huy | `EXPLAIN ANALYZE` cho thí nghiệm partition |
+
+> Nhắn Huy chốt cụm thí nghiệm **sớm**: G6 trễ thì W10–W11 của cả nhóm bị dồn.
+> Nếu cụm chưa có kịp, giao Hoàng bản tạm gồm những ngày đã nạp được.
+
+### Lưu ý khi chạy
+- Máy 16 GB: giữ mặc định **2 executor × 2 GB**.
+- Commit trên branch `Do`, xong một phần thì mở PR vào `main`. **Không đưa `TASKS.md` vào `main`** (mỗi branch có file riêng), báo Huy khi merge.
+
 ## Vai trò
 
 Đưa dữ liệu GH Archive từ nguồn vào hệ thống, parse JSON lồng nhau, thiết kế schema và bảng Iceberg.
@@ -55,7 +114,7 @@ Gắn với tiêu chí chấm: *Semi-structured data handling (15%)*, *Storage a
 - [x] Khử trùng theo `id`.
 - [x] **Báo cáo data quality** (tuần G3) (`docs/data-quality.md`): số dòng lỗi, trùng, null theo cột, phân bố theo type/giờ.
 - [x] **Tài liệu event schema v1** (`docs/schema/event-schema.md`).
-- [ ] Báo Hoàng: **G3 mở** (tên bảng, cột, ví dụ query).
+- [ ] Báo Hoàng: **G3 mở** (tên bảng, cột, ví dụ query). → xem mục "Việc cần làm tiếp" ở đầu file
 
 ### W6–W7: Nạp đầy đủ → mở **G6**
 - [ ] Nạp toàn bộ phạm vi dữ liệu đã chốt.
