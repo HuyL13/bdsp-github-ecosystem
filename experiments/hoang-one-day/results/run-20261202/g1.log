@@ -1,0 +1,16 @@
+== Nodes
+NAME                 STATUS   ROLES           AGE     VERSION   ROLE
+bdsp-control-plane   Ready    control-plane   7m24s   v1.37.0
+bdsp-worker          Ready    <none>          7m8s    v1.37.0   storage
+bdsp-worker2         Ready    <none>          7m8s    v1.37.0   compute
+bdsp-worker3         Ready    <none>          7m8s    v1.37.0   compute
+== MinIO pod
+NAME      READY   STATUS    RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+minio-0   1/1     Running   0          6m58s   10.244.1.5   bdsp-worker   <none>           <none>
+== Buckets + object round-trip (from inside the cluster)
+[2026-12-02 04:47:04 UTC]     0B raw/
+[2026-12-02 04:47:04 UTC]     0B spark-logs/
+[2026-12-02 04:47:04 UTC]     0B warehouse/
+ROUNDTRIP_OK
+
+G1 CHECK: PASS

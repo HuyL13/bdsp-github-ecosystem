@@ -1,0 +1,51 @@
+26/12/02 04:57:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/02 04:57:04 INFO SparkContext: Running Spark version 3.5.7
+26/12/02 04:57:04 INFO SparkContext: OS info Linux, 6.18.54.1-microsoft-standard-WSL2, amd64
+26/12/02 04:57:04 INFO SparkContext: Java version 17.0.16
+26/12/02 04:57:04 INFO ResourceUtils: ==============================================================
+26/12/02 04:57:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/02 04:57:04 INFO ResourceUtils: ==============================================================
+26/12/02 04:57:04 INFO SparkContext: Submitted application: parse-events
+26/12/02 04:57:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 04:57:04 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/02 04:57:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 04:57:04 INFO SecurityManager: Changing view acls to: spark
+26/12/02 04:57:04 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 04:57:04 INFO SecurityManager: Changing view acls groups to:
+26/12/02 04:57:04 INFO SecurityManager: Changing modify acls groups to:
+26/12/02 04:57:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/02 04:57:04 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/02 04:57:04 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 04:57:04 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 04:57:04 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/02 04:57:04 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/02 04:57:04 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 04:57:04 INFO DiskBlockManager: Created local directory at /var/data/spark-3776219a-8e15-45c6-8d2f-fadfbc123a2f/blockmgr-73181e48-dfc8-4c5a-a4cd-62c39beaf502
+26/12/02 04:57:04 INFO MemoryStore: MemoryStore started with capacity 413.9 MiB
+26/12/02 04:57:04 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 04:57:04 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/02 04:57:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/02 04:57:05 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/02 04:57:06 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/02 04:57:06 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/02 04:57:06 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/02 04:57:06 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/02 04:57:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/02 04:57:06 INFO NettyBlockTransferService: Server created on parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc 10.244.2.6:7079
+26/12/02 04:57:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 04:57:06 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc, 7079, None)
+26/12/02 04:57:06 INFO BlockManagerMasterEndpoint: Registering block manager parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc:7079 with 413.9 MiB RAM, BlockManagerId(driver, parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc, 7079, None)
+26/12/02 04:57:06 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc, 7079, None)
+26/12/02 04:57:06 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, parse-events-ec90b1a2351cf590-driver-svc.bdsp.svc, 7079, None)
+26/12/02 04:57:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.2.7:38626
+26/12/02 04:57:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.4.5:45642
+26/12/02 04:57:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.2.7:38628) with ID 2,  ResourceProfileId 0
+26/12/02 04:57:09 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.2.7:40623 with 1048.8 MiB RAM, BlockManagerId(2, 10.244.2.7, 40623, None)
+26/12/02 04:57:09 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.4.5:45650) with ID 1,  ResourceProfileId 0
+26/12/02 04:57:09 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/02 04:57:09 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.4.5:35183 with 1048.8 MiB RAM, BlockManagerId(1, 10.244.4.5, 35183, None)
+26/12/02 04:57:13 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/02 05:00:45 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+METRICS {"date": "2024-01-10", "raw_lines": 5048176, "rejected": {}, "valid_unique": 5048176, "duplicates_in_batch": 0, "added": {"events": 5048176, "push_events": 3175021, "pull_request_events": 328449, "issues_events": 88893, "issue_comment_events": 216984, "pull_request_review_events": 122594, "pull_request_review_comment_events": 75480, "fork_events": 50793, "create_events": 581434, "delete_events": 127116, "release_events": 23924}}
+PARSE_EVENTS_OK
+26/12/02 05:01:32 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
