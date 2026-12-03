@@ -4,6 +4,17 @@ Kế hoạch chuẩn: [lan-plan.md](lan-plan.md). Ngày lập: **03/12/2026**.
 Trạng thái ban đầu: **chưa nghiệm thu cụm LAN**; các checkbox bên dưới chưa hoàn thành.
 Mục tiêu chi phí: dùng ba máy sẵn có, Wi-Fi trước, không thuê cloud trả phí.
 
+## Công việc trên GitHub
+
+Kế hoạch đang review trong [PR #4](https://github.com/HuyL13/bdsp-github-ecosystem/pull/4).
+Các issue triển khai độc lập, không tự đóng khi merge PR tài liệu:
+
+| Phụ trách | Issue | Bắt đầu ngay |
+|---|---|---|
+| Huy (`HuyL13`) | [#5 — mạng và k3s L0–L3](https://github.com/HuyL13/bdsp-github-ecosystem/issues/5) | Kiểm kê, version, sửa existing-cluster |
+| Độ (`Hepha4438`) | [#6 — Mac/native executor và G6](https://github.com/HuyL13/bdsp-github-ecosystem/issues/6) | Chip/RAM/disk/guest và image native |
+| Hoàng (`hanog435`) | [#7 — analytics/dashboard/data-scale](https://github.com/HuyL13/bdsp-github-ecosystem/issues/7) | PR #3, workload và analytics local |
+
 ## Thứ tự phối hợp
 
 ```text
