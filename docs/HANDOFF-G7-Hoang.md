@@ -4,20 +4,22 @@
 
 Job: [repo_monthly_benchmark.py](../spark-jobs/analytics/repo_monthly_benchmark.py).
 Trạng thái: **đã chạy thử thành công trên kind máy Hoàng**, sẵn sàng review;
-chưa xác nhận nhóm đã nhận G7, chưa chạy scale-out/fault tolerance chính thức.
+Huy đã review ngày 02/12 và đề xuất dùng làm benchmark G7 chính thức trong
+[PR #3](https://github.com/HuyL13/bdsp-github-ecosystem/pull/3#issuecomment-7342804623).
+Chưa chạy scale-out/fault tolerance chính thức.
 
 Aggregation: theo `repo_id` và tháng UTC của `created_at`, đếm event và
 `countDistinct(actor_id)`. Có shuffle và distinct aggregation; actor là người
 thực hiện event, không khẳng định là tác giả commit. Mặc định giữ bot.
 
 ```bash
-bash infra/scripts/submit-job.sh spark-jobs/analytics/repo_monthly_benchmark.py -- --iterations 3
+bash infra/scripts/submit-job.sh spark-jobs/analytics/repo_monthly_benchmark.py -- --iterations 1
 ```
 
 Giới hạn ngày mẫu (end là mốc loại trừ):
 
 ```bash
-bash infra/scripts/submit-job.sh spark-jobs/analytics/repo_monthly_benchmark.py -- --start 2024-01-10 --end 2024-01-11 --iterations 3
+bash infra/scripts/submit-job.sh spark-jobs/analytics/repo_monthly_benchmark.py -- --start 2024-01-10 --end 2024-01-11 --iterations 1
 ```
 
 Job hỗ trợ `--table`, `--iterations`, `--start`, `--end`, `--exclude-bots`;
@@ -64,6 +66,16 @@ Theo [schema v1](schema/event-schema.md), lọc `created_at` để pruning:
 | [05](../sql/hoang/05_merged_prs.sql) | Lọc lifecycle PR, khử trùng theo repo/pr, aggregation |
 
 Bốn query đầu dùng bảng `events`, query 05 dùng `pull_request_events`.
+SQL hiện nhận ngày qua template; ví dụ chạy query 04 sau review:
+
+```bash
+sql=$(bash sql/hoang/render.sh sql/hoang/04_push_concentration.sql 2024-01-10 2024-01-17)
+bash infra/scripts/trino-sql.sh "$sql"
+```
+
+Query 04 yêu cầu ít nhất ba actor và 20 push; query 03 giữ timestamp giờ đầy đủ.
+[Đối soát](../sql/hoang/00_reconcile.sql) so nhóm repo/tháng cho cả khoảng nhiều tháng.
+Xem [kết quả sửa review](REVIEW-Hoang-2026-12-03.md).
 Đây là SQL Trino; khi chạy thí nghiệm JSON/Parquet qua Spark cần chuyển cú pháp
 và mapping raw/curated nhưng giữ cùng ý nghĩa, cửa sổ dữ liệu và lọc bot.
 Xem [analytics-plan](analytics-plan.md) để biết định nghĩa metric và giới hạn mẫu.

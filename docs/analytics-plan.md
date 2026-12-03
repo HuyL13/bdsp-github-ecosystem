@@ -18,13 +18,17 @@ Ngày này có số tham chiếu 5.048.176 event trong [báo cáo của Độ](d
 | Repo nào có nhiều PR merge? | [05](../sql/hoang/05_merged_prs.sql) | action=closed AND merged; khử trùng repo_id, pr_id |
 
 Metric tự đề xuất: **actors_for_half_pushes**. Với repo có ít nhất 20 PushEvent
-không thuộc login đuôi `[bot]`, đếm push theo actor, sắp giảm dần và tìm số actor
+không thuộc login đuôi `[bot]` và ít nhất ba actor_id khác nhau, đếm push theo actor, sắp giảm dần và tìm số actor
 ít nhất có tổng push đạt 50% tổng repo. Phá hoà bằng actor_id để tái lập.
 Giá trị nhỏ thể hiện hoạt động push tập trung trong cửa sổ quan sát; không chứng
 minh phụ thuộc tri thức, số tác giả commit hoặc bus factor thực của dự án.
 Ngưỡng 20 là lựa chọn phân tích để giảm nhiễu repo quá ít hoạt động.
+Ngưỡng ba actor bổ sung theo review Huy nhằm bỏ nhóm một actor ở top push.
 
 Tất cả query lọc khoảng nửa mở bằng `created_at` để phù hợp partition Iceberg.
+Ngày do [render.sh](../sql/hoang/render.sh) nhận từ tham số; query theo giờ giữ
+timestamp đầy đủ khi khoảng có nhiều ngày. Đối soát Spark dùng số nhóm repo/tháng,
+không dùng distinct repo khi chạy qua nhiều tháng.
 Tên repo dùng hiển thị; khoá nhóm là repo_id. Actor của event không đồng nghĩa
 contributor mã nguồn. Lọc đuôi `[bot]` là heuristic, không loại mọi automation.
 Query PR lọc actor của sự kiện merge/close, không lọc tác giả PR.

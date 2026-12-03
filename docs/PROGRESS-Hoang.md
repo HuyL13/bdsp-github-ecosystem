@@ -1,4 +1,4 @@
-# Tiến độ Hoàng — cập nhật 02/12/2026
+# Tiến độ Hoàng — cập nhật 03/12/2026
 
 ## Phạm vi hoàn thành trong PR này
 
@@ -23,12 +23,14 @@ giờ khớp parser. Bộ kiểm tra kết quả xác nhận cả 15 bước có
 
 | Người | Việc cần làm tiếp |
 |---|---|
-| Huy | Review/nhận benchmark G7; dùng cùng input/snapshot khi đo scale-out/fault; chốt cụm thí nghiệm |
+| Huy | Đã review/đề xuất nhận G7; chờ merge bản sửa, chốt cụm và input/snapshot cho scale-out/fault |
 | Độ | Review năm query để chọn workload storage-format; cung cấp G6 và các tập 10M/50M/100M+ |
 | Hoàng + Độ | Chốt cách lấy liên kết issue → PR; schema hiện chưa có quan hệ trực tiếp để tính conversion |
 | Cả nhóm | Chốt cửa sổ dữ liệu liên tục nếu muốn so sánh với bốn tuần trước; mẫu hiện tại chưa đủ |
 
-Chưa đánh dấu G7 đã được nhóm nhận chỉ vì chạy thành công ở máy Hoàng.
+Huy đã review và đề xuất nhận benchmark G7 chính thức trong PR #3; đang chờ
+merge sau sửa review. [Trạng thái từng ý và kiểm chứng](REVIEW-Hoang-2026-12-03.md).
+Sau khi Huy merge, đồng bộ checkbox trên branch `Hoang`; không đưa TASKS.md vào main.
 Mẫu một ngày không chặn việc viết query, nhưng chưa đủ cho mọi phân tích thời gian.
 
 ## Phần còn lại của Hoàng

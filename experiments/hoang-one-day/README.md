@@ -12,11 +12,17 @@ Cần Git Bash, Docker Desktop, kind và Helm theo hướng dẫn dự án. Từ
 
 ```bash
 bash infra/scripts/deploy.sh
-bash experiments/hoang-one-day/run.sh
+bash experiments/hoang-one-day/run.sh 2024-01-10 2024-01-11
 ```
 
-`run.sh` kiểm tra G1/G2, tải một ngày, parse, kiểm tra chất lượng, chạy benchmark
-ba lần, rồi mới bật Trino/Superset và kiểm tra G4/G5, chạy năm query của Hoàng.
+`run.sh START_DATE END_DATE` nhận khoảng UTC nửa mở `[start, end)`; ngày cuối
+không được tính. Ví dụ cả tuần G3: `2024-01-10 2024-01-17`.
+Script chuyển end thành ngày cuối bao gồm khi gọi downloader/parser của Độ.
+Số tải song song mặc định là 4, đổi qua biến `WORKERS`.
+Script kiểm tra G1/G2, tải/parse khoảng đã chọn, kiểm tra chất lượng, submit benchmark
+**ba SparkApplication riêng, mỗi application một iteration**, rồi bật Trino/Superset
+và kiểm tra G4/G5, chạy năm query của Hoàng. Đây là hành vi mới sau review;
+log ngày 02/12 vẫn ghi ba iteration chung một application.
 Nếu serving đã cài trước đó, script tắt serving trước khi parse.
 Mỗi bước có timeout 30 phút, dừng ở lỗi đầu tiên, lưu log và exit code.
 
@@ -98,7 +104,7 @@ Xem [bàn giao G7 và query cho Độ](../../docs/HANDOFF-G7-Hoang.md).
 Kiểm tra lại kết quả đã lưu trong PowerShell:
 
 ```powershell
-./experiments/hoang-one-day/verify-results.ps1
+./experiments/hoang-one-day/verify-results.ps1 -StartDate 2024-01-10 -EndDate 2024-01-11 -NoWrite
 ```
 
 [verification.json](results/run-20261202/verification.json) xác nhận tổng theo
@@ -117,7 +123,8 @@ giữ nguyên. Bật Docker Desktop, chờ các pod Ready rồi chạy query b�
 
 ```bash
 kubectl -n bdsp get pods
-bash infra/scripts/trino-sql.sh < sql/hoang/01_daily_overview.sql
+sql=$(bash sql/hoang/render.sh sql/hoang/01_daily_overview.sql 2024-01-10 2024-01-11)
+bash infra/scripts/trino-sql.sh "$sql"
 bash infra/scripts/ui.sh
 ```
 
@@ -131,3 +138,50 @@ terminal riêng với `-OutputCsv` và `-StopFile` là đường dẫn tuyệt �
 file đầu ra mới; tạo StopFile hoặc Ctrl+C để dừng. Bộ đo dùng cùng các counter
 Windows như lần thử này, lấy mẫu mỗi 5 giây. Số WSL private không phải số byte
 đã ghi xuống swap/pagefile.
+
+## Sửa theo review Huy ngày 03/12/2026
+
+Tất cả SQL là template `{{START_DATE}}`/`{{END_DATE}}`; render bằng
+[render.sh](../../sql/hoang/render.sh) trước khi gửi Trino. Script kiểm tra ngày ISO
+và khoảng không rỗng. Query 03 nhóm bằng timestamp giờ đầy đủ để không trộn các
+ngày; query 04 chỉ chọn repo có ít nhất 20 push và **ba actor_id khác nhau**.
+Actor ID được dùng thay login để không đếm sai khi đổi tên. Bộ lọc này giảm nhóm
+một actor nhưng không chứng minh các actor còn lại là người thật.
+
+[reference-g3.csv](reference-g3.csv) chép nguyên số theo ngày của Độ từ
+[data-quality.md tại commit c6d8208](https://github.com/HuyL13/bdsp-github-ecosystem/blob/c6d82089704072f0af1fab67f2105303810b786d/docs/data-quality.md#theo-ngày).
+Đây là tham chiếu độc lập với lần chạy trên máy Hoàng, không phải đếm raw bằng
+một parser thứ hai. Verifier so từng ngày: raw/rejected/duplicate/valid, daily SQL,
+hourly SQL và tổng Spark/Trino. Không giả định luôn có 360 nhóm giờ/type hay 50 repo.
+Reconcile đếm nhóm `(repo_id, tháng UTC)`, kể cả repo_id NULL, theo đúng GROUP BY Spark.
+
+Lần chạy mới ghi ngày vào `run-config.json`, dùng:
+
+```powershell
+./experiments/hoang-one-day/verify-results.ps1 -Results ./experiments/hoang-one-day/results/TEN_LAN_CHAY -Reference ./experiments/hoang-one-day/reference-g3.csv
+```
+
+Ngoài tuần G3, truyền CSV tham chiếu độc lập cùng schema, đủ mỗi ngày trong khoảng.
+`valid_unique` phải là số event của từng ngày UTC trong cohort sau khử trùng toàn
+phạm vi; không cộng mù số unique theo từng batch nếu có ID trùng giữa ngày.
+Verifier dừng khi thiếu tham chiếu, không tự lấy số kỳ vọng từ chính log đang kiểm tra.
+Log cũ thiếu metadata phải truyền ngày và chỉ được đối soát repo trong một tháng.
+`-NoWrite` kiểm tra mà không sửa log/kết quả lịch sử.
+
+Kiểm chứng lần sửa: [review-20261203](results/review-20261203/) lưu sáu query
+Trino chạy lại trên dữ liệu hiện có và fixture Trino hai tháng (3 event, 2 repo,
+3 nhóm repo/tháng). Các kiểm tra PowerShell dùng fixture tổng hợp để bắt lỗi
+đếm nhóm, sai tham chiếu, thiếu ngày, actor dưới ngưỡng và iteration giả làm submit.
+Kiểm tra Bash mock tác vụ bên ngoài để xác nhận chuyển ngày cuối và ba lệnh submit.
+**Không chạy lại toàn bộ tải/parse/ba application mới trong lần review này.**
+
+```bash
+bash experiments/hoang-one-day/test-runner.sh
+bash experiments/hoang-one-day/check-review.sh 2024-01-10 2024-01-11 OUTPUT_MOI
+```
+
+```powershell
+./experiments/hoang-one-day/test-verifier.ps1
+```
+
+Xem [trả lời review và bàn giao](../../docs/REVIEW-Hoang-2026-12-03.md) cho trạng thái từng ý.
