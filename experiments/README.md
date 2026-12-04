@@ -1,5 +1,21 @@
 # experiments/
 
+## Đợt thí nghiệm LAN ba máy
+
+Đọc [kế hoạch L0–L5](../docs/infra/lan-plan.md) và [phân công](../docs/infra/lan-tasks.md).
+Chưa có kết quả LAN tại lúc lập kế hoạch. Lưu bằng chứng thực vào
+`experiments/lan/results/<run-id>/` khi chạy; không commit kubeconfig/token/Secrets.
+
+- Chốt commit, cohort/snapshot, UTC/bot filter; tối thiểu ba application độc lập/cấu hình.
+- Ghi hostname/kiến trúc/tài nguyên pod, scan/shuffle/spill và điều kiện Wi-Fi/cache.
+- Baseline 1 → 2 executor; 4 chỉ khi RAM và placement được kiểm chứng. Cụm có hai
+  compute node; bốn executor không phải bốn máy. Đối chiếu rubric gốc trước kết luận.
+- Script fault hiện xóa **executor pod**, không phải kill node. Chỉ tính lần thử
+  khi xác nhận có stage/task đang chạy lúc fault; giữ driver/storage và đối soát kết quả.
+- Tăng quy mô 1 → 2 → 7 → 30 ngày mẫu sau gate, không nhân bản lake cho mỗi mốc.
+
+## Script hiện có
+
 | Thư mục | Chủ | Chạy |
 |---|---|---|
 | `common/` | Huy | job benchmark (**tạm**, thay bằng query của Hoàng ở G7) và hàm dùng chung |
