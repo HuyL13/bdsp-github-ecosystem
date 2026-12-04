@@ -1,0 +1,19 @@
+# Linux guest cho Mac Apple Silicon làm k3s agent (node bdsp-do), xem docs/infra/lan-plan.md.
+# Cần Lima >= 2.x (arm64) + socket_vmnet ở /opt/socket_vmnet + /etc/sudoers.d/lima.
+#   limactl start --name bdsp-do infra/cluster/lima-bdsp-do.yaml
+#   limactl shell bdsp-do ip -4 addr show lima0      # IP LAN dùng cho --node-ip, NIC = lima0
+base: template:ubuntu-24.04
+vmType: vz
+arch: aarch64
+cpus: 4
+memory: 6GiB
+disk: 30GiB
+# Không mount thư mục của Mac vào node cụm.
+mounts: []
+# k3s tự mang containerd riêng; tắt containerd/nerdctl mặc định của Lima.
+containerd:
+  system: false
+  user: false
+networks:
+  # IP thật trên LAN qua Wi-Fi en0 (bridged), máy Huy/Hoàng truy cập trực tiếp được.
+  - lima: bridged
