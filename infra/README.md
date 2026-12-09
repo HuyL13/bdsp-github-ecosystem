@@ -1,6 +1,11 @@
 # infra/ — Nền tảng phân tán (phụ trách: Huy)
 
-Dựng toàn bộ hạ tầng bằng **một lệnh**, chạy được trên cụm `kind` ở máy cá nhân (dev) hoặc cụm k3s/cloud (bản cuối).
+Dựng hạ tầng dev `kind` bằng **một lệnh**. Cụm chung ưu tiên **k3s trên ba máy
+qua LAN/Wi-Fi**, không thuê cloud trả phí; cần hoàn thành phần existing-cluster
+và kiểm chứng mạng/image/placement trước khi chạy đầy đủ.
+
+Đọc [kế hoạch LAN](../docs/infra/lan-plan.md), [phân công](../docs/infra/lan-tasks.md)
+và [hướng dẫn k3s](cluster/k3s.md). Các gate dev đã PASS không thay thế nghiệm thu LAN.
 
 | Thành phần | Vai trò | File |
 |---|---|---|
@@ -16,6 +21,10 @@ Dựng toàn bộ hạ tầng bằng **một lệnh**, chạy được trên c�
 Node được gắn nhãn `bdsp/role=storage` (MinIO, Postgres) và `bdsp/role=compute` (Spark driver/executor), để thí nghiệm kill worker không làm chết luôn storage.
 
 ## Yêu cầu
+
+Các yêu cầu sau dành cho **kind dev**. K3s runtime dùng Linux/containerd; việc
+build image là bước riêng. `preflight` hiện vẫn bắt Docker/kind trên existing
+cluster, cần Huy sửa theo [backlog LAN](../docs/infra/lan-plan.md).
 
 - Docker Desktop (WSL2), cấp ≥ 12 GB RAM cho Docker
 - `kubectl`, `kind`, `helm` (Windows: `winget install Kubernetes.kind Helm.Helm`)
