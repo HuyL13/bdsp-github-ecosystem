@@ -17,12 +17,22 @@ if [[ "$MACHINE_TYPE" == e2-standard-2 ]] && (( total * 2 > 8 )); then
   echo "WARNING: $total nodes x 2 vCPU = $(( total * 2 )) vCPU > 8 (free-trial concurrent limit)." >&2
 fi
 
-log "Cluster + pool 'storage'"
+# `clusters create` always makes a pool called default-pool (it has no flag to name it). Order tested on GKE by Độ
+# (09/12/2026) keeps the vCPU peak <= 8: default-pool 1 node -> + storage -> delete default-pool -> + compute.
+log "Cluster with a temporary default-pool (1 node)"
 # Standard (not Autopilot): we need fixed node counts and node labels for the scale-out experiment.
 run gcloud container clusters create "$CLUSTER_NAME" --project "$GCP_PROJECT" --zone "$GCP_ZONE" \
-  --node-pool "storage" --num-nodes "$STORAGE_NODES" --machine-type "$MACHINE_TYPE" \
-  --disk-type pd-balanced --disk-size "$BOOT_DISK_GB" --node-labels bdsp/role=storage \
+  --num-nodes 1 --machine-type "$MACHINE_TYPE" --disk-type pd-balanced --disk-size "$BOOT_DISK_GB" \
   --release-channel regular --logging=SYSTEM --monitoring=SYSTEM
+
+log "Pool 'storage'"
+run gcloud container node-pools create storage --cluster "$CLUSTER_NAME" --project "$GCP_PROJECT" --zone "$GCP_ZONE" \
+  --num-nodes "$STORAGE_NODES" --machine-type "$MACHINE_TYPE" \
+  --disk-type pd-balanced --disk-size "$BOOT_DISK_GB" --node-labels bdsp/role=storage
+
+log "Remove default-pool (frees its vCPU before the compute pool)"
+run gcloud container node-pools delete default-pool --cluster "$CLUSTER_NAME" --project "$GCP_PROJECT" \
+  --zone "$GCP_ZONE" --quiet
 
 log "Pool 'compute' (manual size; no autoscaler so experiments are repeatable)"
 run gcloud container node-pools create compute --cluster "$CLUSTER_NAME" --project "$GCP_PROJECT" --zone "$GCP_ZONE" \
