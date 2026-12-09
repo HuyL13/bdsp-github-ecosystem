@@ -1,0 +1,136 @@
+# kubectl describe node (Name, Labels bdsp/role, Capacity, Allocatable)
+Name:               gke-bdsp-compute-3180e86a-p6rh
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    bdsp/role=compute
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-2
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=2
+--
+                      addon.gke.io/node-local-dns-ds-ready=true,bdsp/role=compute,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runt...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 23:21:19 +0700
+Taints:             <none>
+Unschedulable:      false
+Lease:
+--
+Capacity:
+  cpu:                2
+  ephemeral-storage:  47227284Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8135280Ki
+  pods:               110
+Allocatable:
+  cpu:                1930m
+  ephemeral-storage:  18828602911
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             6170224Ki
+  pods:               110
+--
+Name:               gke-bdsp-compute-3180e86a-sd3h
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    bdsp/role=compute
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-2
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=2
+--
+                      addon.gke.io/node-local-dns-ds-ready=true,bdsp/role=compute,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runt...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 23:21:44 +0700
+Taints:             <none>
+Unschedulable:      false
+Lease:
+--
+Capacity:
+  cpu:                2
+  ephemeral-storage:  47227284Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8135288Ki
+  pods:               110
+Allocatable:
+  cpu:                1930m
+  ephemeral-storage:  18828602911
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             6170232Ki
+  pods:               110
+--
+Name:               gke-bdsp-compute-3180e86a-trgm
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    bdsp/role=compute
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-2
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=2
+--
+                      addon.gke.io/node-local-dns-ds-ready=true,bdsp/role=compute,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runt...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 23:21:18 +0700
+Taints:             <none>
+Unschedulable:      false
+Lease:
+--
+Capacity:
+  cpu:                2
+  ephemeral-storage:  47227284Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8135288Ki
+  pods:               110
+Allocatable:
+  cpu:                1930m
+  ephemeral-storage:  18828602911
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             6170232Ki
+  pods:               110
+--
+Name:               gke-bdsp-storage-ab6e53e4-vlw9
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    bdsp/role=storage
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-2
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+                    cloud.google.com/gke-cpu-scaling-level=2
+--
+                      addon.gke.io/node-local-dns-ds-ready=true,bdsp/role=storage,cloud.google.com/gke-boot-disk=pd-balanced,cloud.google.com/gke-container-runt...
+                    node.gke.io/last-applied-node-taints: 
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 23:20:16 +0700
+Taints:             <none>
+Unschedulable:      false
+Lease:
+--
+Capacity:
+  cpu:                2
+  ephemeral-storage:  47227284Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8135280Ki
+  pods:               110
+Allocatable:
+  cpu:                1930m
+  ephemeral-storage:  18828602911
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             6170224Ki
+  pods:               110

@@ -1,0 +1,51 @@
+=== CHECK G2 ===
+sparkapplication.sparkoperator.k8s.io/g2-smoke-iceberg created
+Waiting for g2-smoke-iceberg ...
+State: COMPLETED
+
+== Executor pods seen during the run
+{"g2-smoke-iceberg-e4896ea25b55caa1-exec-1":"COMPLETED","g2-smoke-iceberg-e4896ea25b55caa1-exec-2":"COMPLETED"}
+
+== Driver log (filtered)
+[1] wrote 10000 JSON lines to s3a://raw/_smoke/sample.json.gz
+[2] read back 10000 rows via S3A; schema:
+root
+ |-- actor: struct (nullable = true)
+ |    |-- id: long (nullable = true)
+ |    |-- login: string (nullable = true)
+ |-- created_at: string (nullable = true)
+ |-- id: string (nullable = true)
+ |-- repo: struct (nullable = true)
+ |    |-- id: long (nullable = true)
+ |    |-- name: string (nullable = true)
+ |-- type: string (nullable = true)
+[3] created lake.smoke.events and appended a second batch
+[4] lake.smoke.events rows = 20000
++----------------+----+
+|            type|   n|
++----------------+----+
+|     IssuesEvent|5000|
+|PullRequestEvent|5000|
+|       PushEvent|5000|
+|      WatchEvent|5000|
++----------------+----+
++-------------------+---------+-----+
+|snapshot_id        |operation|added|
++-------------------+---------+-----+
+|3468277662419115849|append   |10000|
+|8027406823491189215|append   |10000|
++-------------------+---------+-----+
++------------+------------+----------+
+|partition   |record_count|file_count|
++------------+------------+----------+
+|{2024-01-01}|2880        |2         |
+|{2024-01-02}|2880        |2         |
+|{2024-01-03}|2880        |2         |
+|{2024-01-04}|2880        |2         |
+|{2024-01-05}|2880        |2         |
+|{2024-01-06}|2880        |2         |
+|{2024-01-07}|2720        |2         |
++------------+------------+----------+
+G2 SMOKE TEST: PASS
+
+G2 CHECK: PASS
