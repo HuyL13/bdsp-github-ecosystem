@@ -11,6 +11,8 @@
 #   --executor-cores N     cores per executor (default 1)
 #   --executor-memory M    memory per executor (default 2g)
 #   --driver-memory M      driver memory (default 1g)
+#   --driver-node ROLE     pin the driver to nodes labelled bdsp/role=ROLE (e.g. storage: takes no compute slot)
+#   --executor-request-cores X   CPU request per executor pod (e.g. 0.7 to fit 2 executors on a 2-vCPU node)
 #   --no-wait              submit and return immediately
 #   --dry-run              print the generated SparkApplication and exit
 # Examples:
@@ -22,13 +24,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT/infra/scripts/_env.sh"
 
 NS=bdsp
-IMAGE="${SPARK_IMAGE:-bdsp/spark:3.5.7-iceberg1.10.0}"
+IMAGE="$SPARK_IMAGE"   # resolved in _env.sh (REGISTRY / SPARK_IMAGE)
 [[ $# -ge 1 ]] || { sed -n '2,20p' "$0"; exit 1; }
 JOB="$1"; shift
 [[ -f "$JOB" ]] || { echo "Job file not found: $JOB" >&2; exit 1; }
 
 NAME="$(basename "$JOB" .py | tr '_' '-' | tr '[:upper:]' '[:lower:]')"
-EXECUTORS=2; EXEC_CORES=1; EXEC_MEM=2g; DRIVER_MEM=1g; WAIT=1; DRY=0; ARGS=()
+EXECUTORS=2; EXEC_CORES=1; EXEC_MEM=2g; DRIVER_MEM=1g; DRIVER_NODE=""; REQ_CORES=""; WAIT=1; DRY=0; ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --name) NAME="$2"; shift 2;;
@@ -36,6 +38,8 @@ while [[ $# -gt 0 ]]; do
     --executor-cores) EXEC_CORES="$2"; shift 2;;
     --executor-memory) EXEC_MEM="$2"; shift 2;;
     --driver-memory) DRIVER_MEM="$2"; shift 2;;
+    --driver-node) DRIVER_NODE="$2"; shift 2;;
+    --executor-request-cores) REQ_CORES="$2"; shift 2;;
     --no-wait) WAIT=0; shift;;
     --dry-run) DRY=1; shift;;
     --) shift; ARGS=("$@"); break;;
@@ -51,6 +55,14 @@ args_yaml=""
 if [[ ${#ARGS[@]} -gt 0 ]]; then
   args_yaml="  arguments:"
   for a in "${ARGS[@]}"; do args_yaml+=$'\n'"    - \"${a//\"/\\\"}\""; done
+fi
+
+extra_conf=""
+if [[ -n "$DRIVER_NODE" ]]; then
+  extra_conf+=$'\n'"    spark.kubernetes.driver.node.selector.bdsp/role: $DRIVER_NODE"
+fi
+if [[ -n "$REQ_CORES" ]]; then
+  extra_conf+=$'\n'"    spark.kubernetes.executor.request.cores: \"$REQ_CORES\""
 fi
 
 secret_conf() {
@@ -87,7 +99,7 @@ $args_yaml
   sparkConf:
 $(secret_conf driver)
 $(secret_conf executor)
-    spark.kubernetes.node.selector.bdsp/role: compute
+    spark.kubernetes.node.selector.bdsp/role: compute$extra_conf
   driver:
     cores: 1
     memory: $DRIVER_MEM

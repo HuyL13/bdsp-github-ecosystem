@@ -5,9 +5,11 @@ set -euo pipefail
 NS=bdsp
 APP=g2-smoke-iceberg
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+# shellcheck source=_env.sh
+source "$ROOT/infra/scripts/_env.sh"
 
 kubectl -n "$NS" delete sparkapplication "$APP" --ignore-not-found >/dev/null
-kubectl apply -f "$ROOT/infra/spark/apps/smoke-iceberg.yaml"
+apply_images < "$ROOT/infra/spark/apps/smoke-iceberg.yaml" | kubectl apply -f -
 
 echo "Waiting for $APP ..."
 for _ in $(seq 1 120); do
