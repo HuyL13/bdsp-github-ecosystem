@@ -3,15 +3,20 @@
 > Branch: `Huy` · Thư mục chính: `infra/`, `experiments/scale-out/`, `experiments/fault-tolerance/`
 > Xem thứ tự phụ thuộc chung: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-## 👉 Việc cần làm tiếp (cập nhật 01/12/2026)
+## 👉 Việc cần làm tiếp (cập nhật 09/12/2026)
 
 **Đã xong:** G1, G2, G4, G5; Prometheus/Grafana; script scale-out và fault tolerance (đã chạy thử trên kind, 1 ngày dữ liệu).
+**Hướng mới:** dùng GCP trial của Độ (GKE) cho G6 và thí nghiệm chính thức; LAN giữ làm dự phòng. Kế hoạch: [docs/infra/gcp-plan.md](docs/infra/gcp-plan.md) (PR #10), đề xuất của Độ: PR #9, code Huy: PR #11, hướng dẫn: `infra/cluster/gke.md`.
 
-- [ ] Nhắn Hoàng: G4, G5 đã mở, xem `docs/HANDOFF-Hoang.md`.
-- [ ] Nhắn Độ: `git pull`, chạy lại `deploy.sh` (catalog chuyển sang schema V1).
-- [ ] **Chốt cụm thí nghiệm** (k3s trên ≥ 3 máy hoặc 3 VM cloud, node lưu trữ ≥ 200 GB đĩa) trước khi Độ nạp đủ dữ liệu (G6). Hướng dẫn: `infra/cluster/k3s.md`.
-- [ ] Dựng cụm đó, chạy `deploy.sh` với `USE_EXISTING_CLUSTER=1` và đưa image lên registry.
-- [ ] Nhận query benchmark của Hoàng (G7) rồi chạy thí nghiệm chính thức (W10, W11).
+- [x] Soạn kế hoạch GCP, đăng góp ý lên PR #9 cho Độ.
+- [x] Script GKE (`infra/gcp/`), image từ registry/Cloud Build, PVC tham số hoá, `NODE_SCALING`, `KILL_MODE=node` (PR #11, chưa chạy trên GKE thật).
+- [ ] Chờ Độ: cấp IAM (Kubernetes Engine Admin + Compute Instance Admin), tạo cụm, trả lời 3 câu ở PR #10.
+- [ ] Chạy `DRY_RUN=1` rồi thật các script `infra/gcp/`, sửa cờ `gcloud` nếu sai; G1/G2/G4/G5 PASS trên GKE.
+- [ ] Pilot: đo allocatable, băng thông đĩa MinIO, vị trí driver; ghi vào `docs/infra/gcp-log.md`.
+- [ ] Merge PR #3 (Hoàng sửa query 04 và tham số hoá ngày) rồi chạy G7 trên GKE.
+- [ ] Thí nghiệm chính thức (W10 scale-out 1→2→3 node, W11 fault pod + VM), sao lưu kết quả về repo, dừng cụm.
+- [ ] Setup guide cuối cùng, báo cáo, slide.
+- [ ] Nhắn Hoàng: G4, G5 đã mở, xem `docs/HANDOFF-Hoang.md`. Nhắn Độ: `git pull`, chạy lại `deploy.sh` (catalog schema V1).
 
 ## Vai trò
 
