@@ -3,64 +3,40 @@
 > Branch: `Do` · Thư mục chính: `ingestion/`, `spark-jobs/curate/`, `docs/schema/`, `experiments/storage-format/`, `experiments/partitioning/`
 > Xem thứ tự phụ thuộc chung: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-## 👉 Việc cần làm tiếp (cập nhật 01/12/2026)
+## 👉 Việc cần làm tiếp (cập nhật 10/12/2026)
 
-**Trạng thái:** PR #2 đã merge vào `main`, **G3 đã mở**. Huy chạy thử ngày 2024-01-10 trên cụm: 5.048.176 event, số liệu khớp báo cáo, chạy lại thêm 0 dòng.
+**Trạng thái:** cụm GKE đã dựng, G1/G2 PASS, pilot 2024-01-10 khớp **5.048.176 event** (curate 441 s, 3 executor). Cụm đang dừng (0 node), PVC 250 Gi còn dữ liệu.
+Dự án kết thúc **cuối 12/2026**, nên hạn dưới đây đã nén. Hướng dẫn: `infra/cluster/gke.md`; kế hoạch: `docs/infra/gcp-plan.md`.
+Mỗi buổi: `infra/gcp/start.sh --yes` → làm việc → `infra/gcp/stop.sh --yes`, ghi một dòng vào `docs/infra/gcp-log.md`.
 
-### 1. Làm ngay
-- [ ] Lấy code mới:
-  ```bash
-  git checkout Do
-  git pull origin Do
-  bash infra/scripts/deploy.sh      # áp lại cấu hình MinIO, build lại image
-  ```
-- [ ] **Gửi Hoàng tin nhắn "G3 đã mở"**: nội dung soạn sẵn trong [docs/HANDOFF-G3.md](docs/HANDOFF-G3.md).
-- [ ] **Kiểm tra giá trị `-1`** trong dữ liệu đã nạp. Parser cũ ghi `commit_count` / `asset_count` = -1 khi thiếu mảng (đã sửa).
-  Chạy parse lại **không** sửa được dòng cũ vì `MERGE` chỉ thêm dòng mới. Lưu đoạn sau thành `spark-jobs/curate/fix_negative.py`:
-  ```python
-  from bdsp_spark import get_spark
+### 1. Bằng chứng pilot (hạn 11/12)
+Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
+- [ ] Tạo `experiments/gke-pilot/` và commit: output `check-g1.sh`, `check-g2.sh`; `kubectl get nodes -L bdsp/role -o wide`; `kubectl describe node` (phần Allocatable); log tải 24 giờ; log driver job curate (có 441 s và 5.048.176); lệnh `dd` và output. **Kiểm tra không có key/mật khẩu/email trước khi commit.**
+- [ ] Điền `docs/infra/gcp-log.md` các lần tạo/bật/tắt đã làm (thời điểm UTC, lệnh, chi phí ngày nếu có).
+- [ ] Đo **đọc** đĩa MinIO với file vài GB (`fio` hoặc `mc support perf`), vì Spark chủ yếu đọc. Lần `dd` 512 MiB chỉ đo ghi và có thể còn trong vùng burst.
 
-  spark = get_spark("fix-negative")
-  for table, col in [("push_events", "commit_count"), ("release_events", "asset_count")]:
-      t = f"lake.curated.{table}"
-      n = spark.table(t).where(f"{col} < 0").count()
-      print(table, col, "rows < 0:", n)
-      if n:
-          spark.sql(f"UPDATE {t} SET {col} = NULL WHERE {col} < 0")
-          print("fixed, remaining:", spark.table(t).where(f"{col} < 0").count())
-  spark.stop()
-  ```
-  ```bash
-  bash infra/scripts/submit-job.sh spark-jobs/curate/fix_negative.py
-  ```
-  Ghi kết quả vào `docs/data-quality.md`.
+### 2. Nạp dữ liệu trên GKE (hạn 14/12)
+- [ ] Nạp tuần 2024-01-11..16. Số từng ngày phải khớp bảng trong `docs/data-quality.md` (số đo trên kind). Chạy lại một ngày để chứng minh thêm 0 dòng.
+- [ ] Kiểm tra `commit_count < 0` và `asset_count < 0` bằng 0 (parser đã sửa, dữ liệu mới phải sạch).
+- [ ] **G6:** nạp đủ 30 ngày theo `docs/schema/dataset-scope.md` (ngày 10 và 24 mỗi tháng 2024 + tuần 10–16/01). Ước lượng ~3,7 giờ curate, chia nhiều buổi được.
+- [ ] Cập nhật `docs/data-quality.md` cho 30 ngày: raw/valid/duplicate/rejected từng ngày, dung lượng raw và curated, số file, thời gian nạp.
+- [ ] **Chốt snapshot** của `lake.curated.events` (snapshot id + tổng số dòng) và báo Huy, Hoàng. Mọi thí nghiệm sau dùng snapshot này.
 
-### 2. Làm được ngay trên máy mình (dùng tuần G3, chưa cần chờ ai)
-- [ ] **Chốt layout partition B** (mục còn nợ của W2). Đề xuất `days(created_at), type`; phương án khác là `days(created_at), bucket(16, repo_id)`. Ghi lý do chọn vào `docs/schema/event-schema.md`.
-- [ ] Tạo bảng layout B từ tuần G3 (đưa vào một job trong `spark-jobs/curate/`):
-  ```sql
-  CREATE TABLE lake.curated.events_layout_b USING iceberg
-  PARTITIONED BY (days(created_at), type)
-  AS SELECT * FROM lake.curated.events
-  ```
-  Đếm số file và kích thước trung bình mỗi file của 2 layout (bảng metadata `.files`, `.partitions`) để bàn về rủi ro file nhỏ.
-  Khi lọc phải dùng `created_at` (không dùng `event_date`) thì mới có partition pruning.
-- [ ] Viết script tạo **tập con 10M / 50M / 100M event** cắt theo ngày (~2 / ~10 / ~20 ngày). Tuần G3 (33,7M) đủ để thử mốc 10M.
-- [ ] Viết trước script **thí nghiệm storage format** (W8): JSON.gz / Parquet / Iceberg, chạy thử trên 1–2 ngày.
+### 3. Thí nghiệm của Độ (hạn 18/12)
+- [ ] **Layout partition B** (`days(created_at), type` hoặc `days(created_at), bucket(16, repo_id)`), ghi lý do vào `docs/schema/event-schema.md`. So với layout A: số file, kích thước trung bình mỗi file (bảng `.files`, `.partitions`), thời gian 3–5 query (lọc theo `created_at` để có partition pruning).
+- [ ] **Tập con data-scale 10M / 50M / 100M+ event** cắt theo ngày; ghi số dòng thực của từng tập. Hoàng dùng tập này để đo data-scale.
+- [ ] **Storage format:** JSON.gz / Parquet / Iceberg trên cùng dữ liệu; đo dung lượng, thời gian ghi, thời gian 3–5 query (lấy query của Hoàng trong PR #3). Kết quả vào `experiments/storage-format/` và `experiments/partitioning/`.
+- [ ] Khi benchmark: `bash infra/scripts/serving.sh stop` (Trino, Superset chiếm RAM node compute); mỗi cấu hình ≥ 3 lần.
 
-### 3. Đang chờ người khác
-| Cần gì | Từ ai | Dùng cho |
-|---|---|---|
-| Cụm thí nghiệm k3s/cloud (MinIO ~200 GB) | Huy | Nạp đủ 30 ngày (**G6**, cuối W7). Toàn bộ ~105 GB, không vừa laptop |
-| 3–5 query đại diện | Hoàng | Thí nghiệm storage format |
-| Trino (**G4**) | Huy | `EXPLAIN ANALYZE` cho thí nghiệm partition |
+### 4. Hỗ trợ thí nghiệm của Huy (19–23/12, hẹn lịch trước)
+Độ giữ quyền resize và xoá VM, nên các lần chạy sau cần Độ thực hiện hoặc có mặt:
+- [ ] Scale-out vật lý: `NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="1 2 3"` (resize pool compute 1→2→3 node).
+- [ ] Fault tolerance: `KILL_MODE=node` (xoá VM chứa executor; GKE tự tạo lại).
+- [ ] Chốt với Huy **2 buổi cụ thể** trong khoảng 19–23/12.
 
-> Nhắn Huy chốt cụm thí nghiệm **sớm**: G6 trễ thì W10–W11 của cả nhóm bị dồn.
-> Nếu cụm chưa có kịp, giao Hoàng bản tạm gồm những ngày đã nạp được.
-
-### Lưu ý khi chạy
-- Máy 16 GB: giữ mặc định **2 executor × 2 GB**.
-- Commit trên branch `Do`, xong một phần thì mở PR vào `main`. **Không đưa `TASKS.md` vào `main`** (mỗi branch có file riêng), báo Huy khi merge.
+### 5. Báo cáo và dọn dẹp (24–31/12)
+- [ ] Viết phần **Ingestion, Data modeling, Data quality, Storage format/Partitioning** của báo cáo; slide phần của Độ.
+- [ ] Sau khi mọi kết quả đã vào repo và nhóm đồng ý: `infra/gcp/delete.sh`, xoá repo Artifact Registry, kiểm tra billing về 0.
 
 ## Vai trò
 
