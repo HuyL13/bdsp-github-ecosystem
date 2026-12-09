@@ -1,5 +1,17 @@
 # Quyết định hạ tầng (W1–W2, Huy)
 
+## Cập nhật quyết định ngày 03/12/2026
+
+Theo ưu tiên tiết kiệm của nhóm, chọn **k3s trên ba máy qua LAN/Wi-Fi** làm
+phương án chính; cloud trả phí không nằm trong triển khai mặc định.
+[Thiết kế đã rà soát, gate và nguồn kỹ thuật](lan-plan.md),
+[backlog Huy/Độ/Hoàng](lan-tasks.md).
+
+Kiểm kê trong mục 1 là số liệu lịch sử, phải đo lại trước L0. Chưa xác nhận
+chip/RAM/đĩa hiện tại của Mac Độ hoặc guest networking. Quyết định kiến trúc
+không phải bằng chứng cụm LAN đã chạy. Mọi nội dung cloud bên dưới là phương án
+dự phòng lịch sử; ưu tiên mượn tài nguyên/credit, chi phí mới cần quyết định riêng.
+
 ## 1. Kiểm kê phần cứng
 
 | Máy | CPU | RAM | Disk trống | Ghi chú |
@@ -24,9 +36,13 @@
 
 - **W3–W9: mỗi thành viên tự dựng `kind` trên máy mình** bằng cùng `infra/scripts/deploy.sh`. Ai cũng có ngay một cụm K8s thật 4 node, không phụ thuộc mạng giữa các máy, và chứng minh được hệ thống dựng lại được (reproducible). Code dùng chung qua Git, dữ liệu dev mỗi máy tự nạp. Hướng dẫn: `docs/HANDOFF-Do.md`.
 - **W10–W11 (thí nghiệm): k3s trên ≥ 3 máy thật hoặc VM cloud.** Mọi node kind chạy chung một máy nên cùng tranh CPU/disk. Kết quả scale-out 1 → 2 → 4 worker trên kind sẽ **bị méo**, cần cụm thật để đo cho đúng.
-- Toàn bộ manifest dùng chung cho cả hai (chỉ khác bước nạp image, xem `infra/cluster/k3s.md`).
+- Tái sử dụng stack/manifest dev, nhưng LAN còn cần sửa preflight, phân phối image,
+  selector driver/serving, overhead và storage theo [backlog hiện tại](lan-plan.md).
+  Không còn giả định chỉ khác bước nạp image là đủ triển khai k3s.
 
-**Việc cần làm:** đến W8, Độ và Hoàng cho biết máy có tham gia cụm k3s được không. Nếu không đủ máy thì dùng student credit (GCP/Azure) thuê 3 VM khoảng 4 vCPU / 16 GB.
+**Việc cần làm hiện tại:** hoàn thành kiểm kê và gate L0–L2 trong [kế hoạch LAN](lan-plan.md).
+Nếu thiếu tài nguyên, ưu tiên giảm concurrency/mượn máy lab/credit đủ điều kiện;
+không tự thuê VM trả phí.
 
 > **Cảnh báo dung lượng:** Docker Desktop lưu dữ liệu trên ổ C: (181 GB trống). Trước khi nạp dữ liệu đầy đủ, chuyển *Disk image location* của Docker Desktop sang ổ D: (Settings → Resources → Advanced).
 

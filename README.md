@@ -24,6 +24,20 @@ GH Archive (.json.gz theo giờ)
 
 Triển khai trên **Kubernetes** (k3s nhiều node hoặc cloud). Không dùng Docker Compose một máy.
 
+## Cụm chung tiết kiệm — LAN ba máy
+
+Phương án chính từ 03/12/2026: **Huy giữ storage/control-plane, Hoàng chạy
+driver/executor, Độ chạy executor trên Mac qua Linux VM**, dùng LAN/Wi-Fi sẵn có,
+không thuê cloud trả phí. Thiết kế đã rà soát; cụm ba máy **chưa được nghiệm thu**.
+
+- [Kế hoạch, điều kiện mạng/ARM/RAM và gate L0–L5](docs/infra/lan-plan.md).
+- [Việc của Huy, Độ, Hoàng và tiêu chí bàn giao](docs/infra/lan-tasks.md).
+- [Hướng dẫn k3s và giới hạn script hiện tại](infra/cluster/k3s.md).
+- **Đề xuất từ 09/12/2026:** dùng GCP trial (GKE) cho G6 và thí nghiệm chính thức, LAN giữ làm dự phòng: [kế hoạch](docs/infra/gcp-plan.md), [hướng dẫn GKE và script](infra/cluster/gke.md). Chưa chạy trên GKE thật.
+
+Giữ dữ liệu dev nhỏ local; chỉ nạp 1 → 2 → 7 → 30 ngày mẫu lên lake chung sau
+các gate tương ứng. Không coi bốn executor trên hai máy là bốn compute node.
+
 ## Bắt đầu nhanh
 
 ```bash
