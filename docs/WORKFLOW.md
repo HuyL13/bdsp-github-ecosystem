@@ -1,5 +1,20 @@
 # Thứ tự làm việc và phụ thuộc giữa các thành viên
 
+## Cập nhật cụm chung ngày 03/12/2026
+
+Ưu tiên ba máy sẵn có qua LAN/Wi-Fi, **không thuê cloud trả phí**.
+[Kế hoạch LAN và gate L0–L5](infra/lan-plan.md), [phân công từng người](infra/lan-tasks.md).
+Huy: mạng/k3s/storage/placement; Độ: Mac/native image/ingestion/G6;
+Hoàng: analytics/G7/serving/data-scale. Bắt đầu kiểm kê và phần local độc lập
+ngay, chưa nạp đầy đủ trước khi qua nghiệm thu mạng và một ngày end-to-end.
+
+Các gate G1–G5 đã có bên dưới phản ánh bàn giao trước đây; **chưa xác nhận PASS
+trên cụm LAN**. Giữ gate G6/G7/G8 theo bằng chứng, không đóng gate bằng PR kế hoạch.
+Benchmark Hoàng đang được review ở [PR #3](https://github.com/HuyL13/bdsp-github-ecosystem/pull/3);
+chỉ sử dụng commit được thống nhất hoặc sau merge, không mặc định đã có trên main.
+
+## Workflow các gate dự án
+
 Pipeline có tính dây chuyền: **Hoàng cần dữ liệu của Độ, Độ cần cụm của Huy**.
 Để không ai phải ngồi chờ, mỗi người **làm trước trên dữ liệu mẫu nhỏ ở máy cá nhân**, rồi chuyển lên cụm khi "cổng" (gate) tương ứng mở.
 
