@@ -13,7 +13,7 @@ preflight
 
 CLUSTER_NAME="${CLUSTER_NAME:-bdsp}"
 NS=bdsp
-SPARK_IMAGE="${SPARK_IMAGE:-bdsp/spark:3.5.7-iceberg1.10.0}"
+MINIO_SIZE="${MINIO_SIZE:-100Gi}"   # PVC size, cannot be shrunk later. Experiment cluster: MINIO_SIZE=250Gi
 OPERATOR_CHART_VERSION="${OPERATOR_CHART_VERSION:-2.5.2}"
 
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
@@ -47,18 +47,19 @@ fi
 
 # ---------------------------------------------------------------- storage (G1)
 log "MinIO + Postgres"
-kubectl apply -f infra/k8s/minio.yaml -f infra/k8s/postgres.yaml
+sed "s|storage: 100Gi|storage: ${MINIO_SIZE}|" infra/k8s/minio.yaml | apply_images | kubectl apply -f -
+apply_images < infra/k8s/postgres.yaml | kubectl apply -f -
 kubectl -n "$NS" rollout status statefulset/minio --timeout=300s
 kubectl -n "$NS" rollout status statefulset/postgres --timeout=300s
 
 # ---------------------------------------------------------------- spark image
 log "Building Spark image $SPARK_IMAGE"
-docker build -t "$SPARK_IMAGE" -f infra/spark/Dockerfile .
+build_image "$SPARK_IMAGE" infra/spark/Dockerfile .
 if [[ "${USE_EXISTING_CLUSTER:-0}" != "1" ]]; then
   log "Loading image into kind nodes"
   kind load docker-image "$SPARK_IMAGE" --name "$CLUSTER_NAME"
 else
-  echo "USE_EXISTING_CLUSTER=1: push $SPARK_IMAGE to a registry your nodes can pull from (see infra/README.md)."
+  echo "USE_EXISTING_CLUSTER=1: $SPARK_IMAGE must be pullable by the nodes (set REGISTRY, see infra/cluster/gke.md or k3s.md)."
 fi
 
 # ---------------------------------------------------------------- spark operator (G2)
