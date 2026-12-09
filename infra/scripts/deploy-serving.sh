@@ -9,7 +9,6 @@ preflight
 NS=bdsp
 CLUSTER_NAME="${CLUSTER_NAME:-bdsp}"
 TRINO_CHART_VERSION="${TRINO_CHART_VERSION:-1.45.0}"
-SUPERSET_IMAGE=bdsp/superset:5.0.0
 log() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 rand() { LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c "${1:-24}" || true; }
 psql_do() { kubectl -n $NS exec -i postgres-0 -- sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d iceberg -tA'; }
@@ -27,13 +26,13 @@ if ! kubectl -n $NS get secret superset-creds >/dev/null 2>&1; then
 fi
 exists=$(echo "SELECT 1 FROM pg_database WHERE datname='superset'" | psql_do)
 [[ "$exists" == 1 ]] || echo "CREATE DATABASE superset" | psql_do
-docker build -t $SUPERSET_IMAGE infra/superset
+build_image "$SUPERSET_IMAGE" Dockerfile infra/superset
 if [[ "${USE_EXISTING_CLUSTER:-0}" != "1" ]]; then
   kind load docker-image $SUPERSET_IMAGE --name "$CLUSTER_NAME"
 else
-  echo "USE_EXISTING_CLUSTER=1: make $SUPERSET_IMAGE pullable by your nodes (see infra/cluster/k3s.md)."
+  echo "USE_EXISTING_CLUSTER=1: $SUPERSET_IMAGE must be pullable by the nodes (set REGISTRY, see infra/cluster/gke.md)."
 fi
-kubectl apply -f infra/superset/superset.yaml
+apply_images < infra/superset/superset.yaml | kubectl apply -f -
 kubectl -n $NS rollout status deploy/superset --timeout=900s
 
 log "Done"
