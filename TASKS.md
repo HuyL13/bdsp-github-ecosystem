@@ -11,13 +11,13 @@ Mỗi buổi: `infra/gcp/start.sh --yes` → làm việc → `infra/gcp/stop.sh 
 
 ### 1. Bằng chứng pilot (hạn 11/12)
 Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
-- [ ] Tạo `experiments/gke-pilot/` và commit: output `check-g1.sh`, `check-g2.sh`; `kubectl get nodes -L bdsp/role -o wide`; `kubectl describe node` (phần Allocatable); log tải 24 giờ; log driver job curate (có 441 s và 5.048.176); lệnh `dd` và output. **Kiểm tra không có key/mật khẩu/email trước khi commit.**
-- [ ] Điền `docs/infra/gcp-log.md` các lần tạo/bật/tắt đã làm (thời điểm UTC, lệnh, chi phí ngày nếu có).
-- [ ] Đo **đọc** đĩa MinIO với file vài GB (`fio` hoặc `mc support perf`), vì Spark chủ yếu đọc. Lần `dd` 512 MiB chỉ đo ghi và có thể còn trong vùng burst.
+- [x] Tạo `experiments/gke-pilot/` và commit: output `check-g1.sh`, `check-g2.sh`; `kubectl get nodes -L bdsp/role -o wide`; `kubectl describe node` (phần Allocatable); log tải 24 giờ; log driver job curate (có 441 s và 5.048.176); lệnh `dd` và output. **Kiểm tra không có key/mật khẩu/email trước khi commit.**
+- [x] Điền `docs/infra/gcp-log.md` các lần tạo/bật/tắt đã làm (thời điểm UTC, lệnh, chi phí ngày nếu có).
+- [x] Đo **đọc** đĩa MinIO với file vài GB (`fio` hoặc `mc support perf`), vì Spark chủ yếu đọc. Lần `dd` 512 MiB chỉ đo ghi và có thể còn trong vùng burst.
 
 ### 2. Nạp dữ liệu trên GKE (hạn 14/12)
-- [ ] Nạp tuần 2024-01-11..16. Số từng ngày phải khớp bảng trong `docs/data-quality.md` (số đo trên kind). Chạy lại một ngày để chứng minh thêm 0 dòng.
-- [ ] Kiểm tra `commit_count < 0` và `asset_count < 0` bằng 0 (parser đã sửa, dữ liệu mới phải sạch).
+- [x] Nạp tuần 2024-01-11..16. Số từng ngày phải khớp bảng trong `docs/data-quality.md` (số đo trên kind). Chạy lại một ngày để chứng minh thêm 0 dòng.
+- [x] Kiểm tra `commit_count < 0` và `asset_count < 0` bằng 0 (parser đã sửa, dữ liệu mới phải sạch).
 - [ ] **G6:** nạp đủ 30 ngày theo `docs/schema/dataset-scope.md` (ngày 10 và 24 mỗi tháng 2024 + tuần 10–16/01). Ước lượng ~3,7 giờ curate, chia nhiều buổi được.
 - [ ] Cập nhật `docs/data-quality.md` cho 30 ngày: raw/valid/duplicate/rejected từng ngày, dung lượng raw và curated, số file, thời gian nạp.
 - [ ] **Chốt snapshot** của `lake.curated.events` (snapshot id + tổng số dòng) và báo Huy, Hoàng. Mọi thí nghiệm sau dùng snapshot này.
