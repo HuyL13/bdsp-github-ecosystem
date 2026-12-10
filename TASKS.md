@@ -18,9 +18,9 @@ Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
 ### 2. Nạp dữ liệu trên GKE (hạn 14/12)
 - [x] Nạp tuần 2024-01-11..16. Số từng ngày phải khớp bảng trong `docs/data-quality.md` (số đo trên kind). Chạy lại một ngày để chứng minh thêm 0 dòng.
 - [x] Kiểm tra `commit_count < 0` và `asset_count < 0` bằng 0 (parser đã sửa, dữ liệu mới phải sạch).
-- [ ] **G6:** nạp đủ 30 ngày theo `docs/schema/dataset-scope.md` (ngày 10 và 24 mỗi tháng 2024 + tuần 10–16/01). Ước lượng ~3,7 giờ curate, chia nhiều buổi được.
-- [ ] Cập nhật `docs/data-quality.md` cho 30 ngày: raw/valid/duplicate/rejected từng ngày, dung lượng raw và curated, số file, thời gian nạp.
-- [ ] **Chốt snapshot** của `lake.curated.events` (snapshot id + tổng số dòng) và báo Huy, Hoàng. Mọi thí nghiệm sau dùng snapshot này.
+- [x] **G6:** nạp đủ 30 ngày theo `docs/schema/dataset-scope.md` (ngày 10 và 24 mỗi tháng 2024 + tuần 10–16/01). Ước lượng ~3,7 giờ curate, chia nhiều buổi được.
+- [x] Cập nhật `docs/data-quality.md` cho 30 ngày: raw/valid/duplicate/rejected từng ngày, dung lượng raw và curated, số file, thời gian nạp.
+- [x] **Chốt snapshot** của `lake.curated.events` (snapshot id + tổng số dòng) và báo Huy, Hoàng. Mọi thí nghiệm sau dùng snapshot này.
 
 ### 3. Thí nghiệm của Độ (hạn 18/12)
 - [ ] **Layout partition B** (`days(created_at), type` hoặc `days(created_at), bucket(16, repo_id)`), ghi lý do vào `docs/schema/event-schema.md`. So với layout A: số file, kích thước trung bình mỗi file (bảng `.files`, `.partitions`), thời gian 3–5 query (lọc theo `created_at` để có partition pruning).
@@ -30,7 +30,7 @@ Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
 
 ### 3b. Serving G4/G5 trên GKE (sau snapshot G6)
 Mọi thao tác trên cụm do Độ làm; Huy chỉ sửa code và viết báo cáo.
-- [ ] `deploy-serving.sh`, `check-g4.sh`, `check-g5.sh`; commit output.
+- [x] `deploy-serving.sh`, `check-g4.sh`, `check-g5.sh`; commit output.
 - [ ] Hẹn giờ bật cụm cho Hoàng chạy query 30 ngày và dựng dashboard.
 - [ ] `serving.sh stop` trước mỗi lần đo thí nghiệm.
 
