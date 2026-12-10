@@ -1,0 +1,81 @@
+==> ConfigMap job-data-quality from spark-jobs/curate/*.py
+==> SparkApplication data-quality (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward data-quality-driver 4040:4040)
+==> State: COMPLETED  (47s)
+==> Driver log (stdout of your job + errors):
+## Ingestion (per raw day)
+
+| date | raw lines | rejected | duplicates (same id) | valid unique |
+|---|---|---|---|---|
+| 2024-01-10 | 5,048,176 | 0 | 0 | 5,048,176 |
+
+## Events by type
+
+| type | events | % |
+|---|---|---|
+| PushEvent | 3,175,021 | 62.89 |
+| CreateEvent | 581,434 | 11.52 |
+| PullRequestEvent | 328,449 | 6.51 |
+| IssueCommentEvent | 216,984 | 4.30 |
+| WatchEvent | 205,902 | 4.08 |
+| DeleteEvent | 127,116 | 2.52 |
+| PullRequestReviewEvent | 122,594 | 2.43 |
+| IssuesEvent | 88,893 | 1.76 |
+| PullRequestReviewCommentEvent | 75,480 | 1.50 |
+| ForkEvent | 50,793 | 1.01 |
+| ReleaseEvent | 23,924 | 0.47 |
+| PublicEvent | 15,905 | 0.32 |
+| CommitCommentEvent | 14,934 | 0.30 |
+| MemberEvent | 13,661 | 0.27 |
+| GollumEvent | 7,086 | 0.14 |
+
+## Events by hour (UTC)
+
+| date | hour | events |
+|---|---|---|
+| 2024-01-10 | 0 | 205,987 |
+| 2024-01-10 | 1 | 209,568 |
+| 2024-01-10 | 2 | 191,376 |
+| 2024-01-10 | 3 | 169,584 |
+| 2024-01-10 | 4 | 139,101 |
+| 2024-01-10 | 5 | 151,613 |
+| 2024-01-10 | 6 | 209,671 |
+| 2024-01-10 | 7 | 213,739 |
+| 2024-01-10 | 8 | 228,653 |
+| 2024-01-10 | 9 | 240,018 |
+| 2024-01-10 | 10 | 233,595 |
+| 2024-01-10 | 11 | 231,798 |
+| 2024-01-10 | 12 | 275,250 |
+| 2024-01-10 | 13 | 262,249 |
+| 2024-01-10 | 14 | 252,978 |
+| 2024-01-10 | 15 | 256,473 |
+| 2024-01-10 | 16 | 230,177 |
+| 2024-01-10 | 17 | 220,400 |
+| 2024-01-10 | 18 | 213,364 |
+| 2024-01-10 | 19 | 190,937 |
+| 2024-01-10 | 20 | 184,125 |
+| 2024-01-10 | 21 | 182,593 |
+| 2024-01-10 | 22 | 184,250 |
+| 2024-01-10 | 23 | 170,677 |
+
+## NULL rate per column (%) — only columns with NULLs
+
+| table | rows | NULL % |
+|---|---|---|
+| create_events | 581,434 | ref 30.4, description 58.8 |
+| delete_events | 127,116 | — |
+| events | 5,048,176 | org_id 68.6, org_login 68.6, payload_json 99.3 |
+| fork_events | 50,793 | — |
+| issue_comment_events | 216,984 | action 0.0, issue_number 0.0, issue_id 0.0, comment_id 0.0, author_association 0.0, body_length 0.0 |
+| issues_events | 88,893 | state_reason 60.3, issue_closed_at 61.7 |
+| pull_request_events | 328,449 | pr_closed_at 53.5, pr_merged_at 62.5, head_repo_id 0.0 |
+| pull_request_review_comment_events | 75,480 | in_reply_to_id 59.2 |
+| pull_request_review_events | 122,594 | submitted_at 0.0 |
+| push_events | 3,175,021 | — |
+| release_events | 23,924 | name 3.3, published_at 0.2 |
+
+## Rejected lines (sample)
+
+| batch_date | reason | value (first 120 chars) |
+|---|---|---|
+DATA_QUALITY_OK

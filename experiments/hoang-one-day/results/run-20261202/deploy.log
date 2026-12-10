@@ -1,0 +1,160 @@
+
+==> Creating kind cluster 'bdsp' (1 control-plane + 3 workers)
+Creating cluster "bdsp" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦 📦 📦 📦   ...
+ ✓ Preparing nodes 📦 📦 📦 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Joining worker nodes 🚜  ...
+ ✓ Joining worker nodes 🚜
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 5s 💚
+Set kubectl context to "kind-bdsp"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-bdsp
+
+Have a nice day! 👋
+NAME                 STATUS     ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+bdsp-control-plane   Ready      control-plane   25s   v1.37.0   172.28.0.5    <none>        Debian GNU/Linux 13 (trixie)   6.18.54.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+bdsp-worker          NotReady   <none>          9s    v1.37.0   172.28.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.54.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+bdsp-worker2         NotReady   <none>          9s    v1.37.0   172.28.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.54.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+bdsp-worker3         NotReady   <none>          9s    v1.37.0   172.28.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.18.54.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+==> Namespace and secrets
+namespace/bdsp created
+secret/minio-creds created
+secret/postgres-creds created
+
+==> MinIO + Postgres
+service/minio created
+statefulset.apps/minio created
+service/postgres created
+statefulset.apps/postgres created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+
+==> Building Spark image bdsp/spark:3.5.7-iceberg1.10.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.86kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 1.6s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 resolve docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/apache/spark:3.5.7-scala2.12-java17-python3-ubuntu
+#4 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [ 1/10] FROM docker.io/apache/spark:3.5.7-scala2.12-java17-python3-ubuntu@sha256:7897b9a69efa94caccc52579e310a2fe68fb75b88a3d55b97b31568e5e233176
+#7 resolve docker.io/apache/spark:3.5.7-scala2.12-java17-python3-ubuntu@sha256:7897b9a69efa94caccc52579e310a2fe68fb75b88a3d55b97b31568e5e233176 0.0s done
+#7 DONE 0.0s
+
+#8 [ 5/10] ADD --chmod=644 https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar /opt/spark/jars/
+#8 DONE 0.2s
+
+#9 [ 2/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.10.0/iceberg-spark-runtime-3.5_2.12-1.10.0.jar /opt/spark/jars/
+#9 DONE 0.2s
+
+#10 [ 4/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar /opt/spark/jars/
+#10 DONE 0.2s
+
+#11 [ 6/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar /opt/spark/jars/
+#11 DONE 0.2s
+
+#12 [ 3/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.10.0/iceberg-aws-bundle-1.10.0.jar /opt/spark/jars/
+#12 DONE 0.2s
+
+#6 [internal] load build context
+#6 transferring context: 715B done
+#6 DONE 0.0s
+
+#13 [ 8/10] COPY infra/spark/jobs/ /opt/bdsp/jobs/
+#13 CACHED
+
+#14 [ 9/10] COPY spark-jobs/ /opt/bdsp/spark-jobs/
+#14 CACHED
+
+#15 [ 7/10] COPY infra/spark/lib/ /opt/bdsp/lib/
+#15 CACHED
+
+#16 [ 4/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/hadoop/hadoop-aws/3.3.4/hadoop-aws-3.3.4.jar /opt/spark/jars/
+#16 CACHED
+
+#17 [ 6/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.7/postgresql-42.7.7.jar /opt/spark/jars/
+#17 CACHED
+
+#18 [ 3/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.10.0/iceberg-aws-bundle-1.10.0.jar /opt/spark/jars/
+#18 CACHED
+
+#19 [ 5/10] ADD --chmod=644 https://repo1.maven.org/maven2/com/amazonaws/aws-java-sdk-bundle/1.12.262/aws-java-sdk-bundle-1.12.262.jar /opt/spark/jars/
+#19 CACHED
+
+#20 [ 2/10] ADD --chmod=644 https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.10.0/iceberg-spark-runtime-3.5_2.12-1.10.0.jar /opt/spark/jars/
+#20 CACHED
+
+#21 [10/10] RUN cp /opt/bdsp/lib/bdsp_spark.py "$(python3 -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')/"  && chmod -R a+rX /opt/bdsp
+#21 CACHED
+
+#22 exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:e555dd542ada37c94ba90e4254298333414882e560cf861dce48a59e33a62124 done
+#22 exporting config sha256:3b412ebd22e0e19b04edd199779de6383c080f2bc88f94d8e3488940214c9056 done
+#22 exporting attestation manifest sha256:dd5cca98883bc01bd5cd30537de0293624e314e540e19521c45ae36cb831b5e9 0.0s done
+#22 exporting manifest list sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6
+#22 exporting manifest list sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6 0.0s done
+#22 naming to docker.io/bdsp/spark:3.5.7-iceberg1.10.0 done
+#22 unpacking to docker.io/bdsp/spark:3.5.7-iceberg1.10.0
+#22 unpacking to docker.io/bdsp/spark:3.5.7-iceberg1.10.0 2.7s done
+#22 DONE 2.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/vhwd3kdipid6zgrlijxeytgvc
+
+==> Loading image into kind nodes
+Image: "bdsp/spark:3.5.7-iceberg1.10.0" with ID "sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6" not yet present on node "bdsp-worker", loading...
+Image: "bdsp/spark:3.5.7-iceberg1.10.0" with ID "sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6" not yet present on node "bdsp-worker2", loading...
+Image: "bdsp/spark:3.5.7-iceberg1.10.0" with ID "sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6" not yet present on node "bdsp-control-plane", loading...
+Image: "bdsp/spark:3.5.7-iceberg1.10.0" with ID "sha256:c816db0f43149ea1c6da211ba37699043b2192ec6e52a778e63188563d6696a6" not yet present on node "bdsp-worker3", loading...
+
+==> Spark Operator (chart 2.5.2)
+Release "spark-operator" does not exist. Installing it now.
+NAME: spark-operator
+LAST DEPLOYED: Wed Dec  2 11:49:38 2026
+NAMESPACE: spark-operator
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+
+==> Done. Pods:
+NAME         READY   STATUS    RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+minio-0      1/1     Running   0          6m52s   10.244.1.5   bdsp-worker   <none>           <none>
+postgres-0   1/1     Running   0          6m52s   10.244.1.4   bdsp-worker   <none>           <none>
+NAME                                         READY   STATUS    RESTARTS   AGE
+spark-operator-controller-6995584466-xgncn   1/1     Running   0          3m15s
+spark-operator-webhook-64fc65698f-fhkb6      1/1     Running   0          3m15s
+
+Next: bash infra/scripts/check-g1.sh   (MinIO buckets + read/write)
+      bash infra/scripts/check-g2.sh   (Spark on K8s -> S3A + Iceberg smoke test)

@@ -1,0 +1,17 @@
+{
+    "verification":  "PASS",
+    "start":  "2024-01-10",
+    "end":  "2024-01-11",
+    "reference":  "reference-g3.csv",
+    "successful_steps":  15,
+    "events":  5048176,
+    "repos":  883666,
+    "actors":  683259,
+    "repo_month_groups":  883666,
+    "benchmark_iterations":  3,
+    "independent_submissions":  false,
+    "benchmark_checksum":  441658277355828,
+    "daily_type_rows":  15,
+    "hourly_rows":  360
+}
+RESULT_VERIFICATION_PASS
