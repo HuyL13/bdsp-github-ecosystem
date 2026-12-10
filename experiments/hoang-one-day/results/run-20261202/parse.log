@@ -1,0 +1,7 @@
+==> ConfigMap job-parse-events from spark-jobs/curate/*.py
+==> SparkApplication parse-events (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward parse-events-driver 4040:4040)
+==> State: COMPLETED  (281s)
+==> Driver log (stdout of your job + errors):
+METRICS {"date": "2024-01-10", "raw_lines": 5048176, "rejected": {}, "valid_unique": 5048176, "duplicates_in_batch": 0, "added": {"events": 5048176, "push_events": 3175021, "pull_request_events": 328449, "issues_events": 88893, "issue_comment_events": 216984, "pull_request_review_events": 122594, "pull_request_review_comment_events": 75480, "fork_events": 50793, "create_events": 581434, "delete_events": 127116, "release_events": 23924}}
+PARSE_EVENTS_OK

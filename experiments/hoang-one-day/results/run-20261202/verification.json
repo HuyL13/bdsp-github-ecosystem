@@ -1,0 +1,11 @@
+﻿{
+    "verification":  "PASS",
+    "successful_steps":  15,
+    "events":  5048176,
+    "repos":  883666,
+    "actors":  683259,
+    "benchmark_iterations":  3,
+    "benchmark_checksum":  441658277355828,
+    "daily_type_rows":  15,
+    "hourly_rows":  360
+}

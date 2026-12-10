@@ -1,0 +1,11 @@
+﻿{
+    "sampling_interval_seconds":  5,
+    "samples":  331,
+    "peak_committed_gib":  29.02,
+    "minimum_available_ram_gib":  6.05,
+    "minimum_commit_headroom_gib":  3.19,
+    "peak_wsl_private_gib":  12.05,
+    "windows_pagefile_changed":  false,
+    "wsl_memory_config":  "12GB",
+    "wsl_swap_config":  "4GB"
+}

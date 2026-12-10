@@ -56,6 +56,17 @@ Hướng dẫn chi tiết (cài đặt Windows, viết job, đưa file vào MinI
 | G4: Trino · G5: Superset | ✅ `deploy-serving.sh`, [docs/HANDOFF-Hoang.md](docs/HANDOFF-Hoang.md) |
 | G6–G8 | ⏳ xem [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 
+## Analytics của Hoàng — mẫu một ngày
+
+Đã kiểm chứng ngày UTC **2024-01-10** trên cụm kind: **5.048.176 event**,
+G1/G2/G4/G5 PASS, năm query Trino và benchmark Spark ba iteration có kết quả
+nhất quán. Đây là kiểm chứng chức năng, chưa phải thí nghiệm scalability.
+
+- [Kế hoạch analytics và định nghĩa metric](docs/analytics-plan.md)
+- [Kết quả, log và cách tái lập](experiments/hoang-one-day/README.md)
+- [Bàn giao benchmark G7 cho Huy và query cho Độ](docs/HANDOFF-G7-Hoang.md)
+- [Tiến độ và phần việc tiếp theo của Hoàng](docs/PROGRESS-Hoang.md)
+
 ## Phân công
 
 | Thành viên | Branch | Vai trò | Hướng dẫn chi tiết |

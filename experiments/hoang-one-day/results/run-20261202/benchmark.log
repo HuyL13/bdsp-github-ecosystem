@@ -1,0 +1,9 @@
+==> ConfigMap job-repo-monthly-benchmark from spark-jobs/analytics/*.py
+==> SparkApplication repo-monthly-benchmark (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward repo-monthly-benchmark-driver 4040:4040)
+==> State: COMPLETED  (48s)
+==> Driver log (stdout of your job + errors):
+BENCH {"iteration": 0, "seconds": 11.234561, "input_rows": 5048176, "rows_per_sec": 449343, "result_rows": 883666, "checksum": 441658277355828}
+BENCH {"iteration": 1, "seconds": 6.067416, "input_rows": 5048176, "rows_per_sec": 832014, "result_rows": 883666, "checksum": 441658277355828}
+BENCH {"iteration": 2, "seconds": 4.632874, "input_rows": 5048176, "rows_per_sec": 1089642, "result_rows": 883666, "checksum": 441658277355828}
+BENCH_DONE

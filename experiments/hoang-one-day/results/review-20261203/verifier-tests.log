@@ -1,0 +1,7 @@
+PASS: accepts two months with 2 repos and 3 repo-month groups
+PASS: rejects distinct repo used as repo-month count
+PASS: rejects disagreement with independent reference
+PASS: rejects fewer than three actors
+PASS: rejects warm iteration presented as independent submission
+PASS: rejects incomplete reference range
+VERIFIER_CONTRACT_TESTS_PASS
