@@ -1,0 +1,4 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc        246G   72G  174G  30% /bitnami/minio/data
+60G	/bitnami/minio/data/raw
+13G	/bitnami/minio/data/warehouse
