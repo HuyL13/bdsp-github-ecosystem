@@ -12,7 +12,7 @@
 - [x] Script GKE (`infra/gcp/`), image từ registry/Cloud Build, PVC tham số hoá, `NODE_SCALING`, `KILL_MODE=node` (PR #11, chưa chạy trên GKE thật).
 - [x] Độ dựng cụm GKE, G1/G2 PASS, pilot và tuần 10–16/01 khớp tham chiếu (PR #12). PR #3 của Hoàng đã merge, nhận benchmark G7.
 - [ ] Chờ Độ: G6 30 ngày + snapshot id (hạn 14/12).
-- [ ] Deploy Trino/Superset trên GKE (G4/G5) khi Độ bật cụm; Hoàng chạy dashboard trên đó.
+- [x] Giao Độ toàn bộ thao tác trên cụm, gồm deploy Trino/Superset (G4/G5). Huy không chạy lệnh trên cụm.
 - [ ] **Độ tự chạy** scale-out và fault tolerance (Độ giữ quyền resize/xoá VM, hạn 23/12); Huy theo dõi issue #6, sửa script nếu lỗi.
 - [ ] Từ kết quả Độ commit: vẽ biểu đồ speedup/throughput, giải thích vì sao không tuyến tính (đĩa MinIO ~237 MB/s, shuffle, driver), phân tích phục hồi lỗi (lineage, task chạy lại, thời gian node quay lại).
 - [ ] Setup guide cuối cùng, báo cáo, slide.
