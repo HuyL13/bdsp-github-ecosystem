@@ -1,0 +1,2 @@
+26/12/10 18:53:54 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/10 18:53:54 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs

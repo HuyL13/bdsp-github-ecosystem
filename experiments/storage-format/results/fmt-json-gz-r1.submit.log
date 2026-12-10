@@ -1,0 +1,10 @@
+==> ConfigMap job-fmt-json-gz-r1 from experiments/storage-format/*.py
+==> SparkApplication fmt-json-gz-r1 (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward fmt-json-gz-r1-driver 4040:4040)
+==> State: COMPLETED  (1176s)
+==> Driver log (stdout of your job + errors):
+FORMAT_BENCH {"format": "json_gz", "query": "q1_daily_overview", "seconds": 399.67, "result_rows": 105, "matched_events": 33659149, "checksum": 53184854559, "run": 1}
+FORMAT_BENCH {"format": "json_gz", "query": "q2_repo_actors_top50", "seconds": 323.253, "result_rows": 50, "matched_events": 121320, "checksum": 27966514819, "run": 1}
+FORMAT_BENCH {"format": "json_gz", "query": "q3_push_concentration", "seconds": 232.413, "result_rows": 12598, "matched_events": 701437, "checksum": 6319689483609, "run": 1}
+FORMAT_BENCH {"format": "json_gz", "query": "q4_single_day_watch", "seconds": 166.061, "result_rows": 101095, "matched_events": 202448, "checksum": 50519297073754, "run": 1}
+FORMAT_DONE

@@ -7,7 +7,9 @@ app_seconds() {
   local s e
   s=$(kubectl -n $NS get sparkapplication "$1" -o jsonpath='{.status.lastSubmissionAttemptTime}')
   e=$(kubectl -n $NS get sparkapplication "$1" -o jsonpath='{.status.terminationTime}')
-  echo $(( $(date -d "$e" +%s) - $(date -d "$s" +%s) ))
+  python3 -c 'import sys; from datetime import datetime
+p = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))
+print(int((p(sys.argv[2]) - p(sys.argv[1])).total_seconds()))' "$s" "$e"
 }
 app_state() { kubectl -n $NS get sparkapplication "$1" -o jsonpath='{.status.applicationState.state}' 2>/dev/null; }
 

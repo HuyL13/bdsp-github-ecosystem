@@ -1,0 +1,57 @@
+26/12/10 15:10:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/10 15:10:33 INFO SparkContext: Running Spark version 3.5.7
+26/12/10 15:10:33 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/12/10 15:10:33 INFO SparkContext: Java version 17.0.16
+26/12/10 15:10:33 INFO ResourceUtils: ==============================================================
+26/12/10 15:10:33 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/10 15:10:33 INFO ResourceUtils: ==============================================================
+26/12/10 15:10:33 INFO SparkContext: Submitted application: partitioning-bench-A
+26/12/10 15:10:33 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/10 15:10:33 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/10 15:10:33 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/10 15:10:34 INFO SecurityManager: Changing view acls to: spark
+26/12/10 15:10:34 INFO SecurityManager: Changing modify acls to: spark
+26/12/10 15:10:34 INFO SecurityManager: Changing view acls groups to: 
+26/12/10 15:10:34 INFO SecurityManager: Changing modify acls groups to: 
+26/12/10 15:10:34 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/10 15:10:34 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/10 15:10:34 INFO SparkEnv: Registering MapOutputTracker
+26/12/10 15:10:34 INFO SparkEnv: Registering BlockManagerMaster
+26/12/10 15:10:34 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/10 15:10:34 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/10 15:10:34 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/10 15:10:34 INFO DiskBlockManager: Created local directory at /var/data/spark-df118102-7131-47cd-bf9e-6dc7179db690/blockmgr-cdf5b885-2099-46b5-8929-c5ba88f27323
+26/12/10 15:10:34 INFO MemoryStore: MemoryStore started with capacity 413.9 MiB
+26/12/10 15:10:34 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/10 15:10:35 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/10 15:10:35 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/10 15:10:35 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/10 15:10:38 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/10 15:10:39 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/10 15:10:39 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/10 15:10:39 INFO NettyBlockTransferService: Server created on part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc 10.36.3.11:7079
+26/12/10 15:10:39 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/10 15:10:39 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc, 7079, None)
+26/12/10 15:10:39 INFO BlockManagerMasterEndpoint: Registering block manager part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc:7079 with 413.9 MiB RAM, BlockManagerId(driver, part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc, 7079, None)
+26/12/10 15:10:39 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc, 7079, None)
+26/12/10 15:10:39 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, part-a-r3-28e9baa2608165e4-driver-svc.bdsp.svc, 7079, None)
+26/12/10 15:10:39 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/10 15:10:39 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/10 15:10:39 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/10 15:10:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.36.1.8:39116
+26/12/10 15:10:45 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.36.2.9:36826
+26/12/10 15:10:46 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.36.2.9:36834) with ID 2,  ResourceProfileId 0
+26/12/10 15:10:46 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.36.1.8:39120) with ID 1,  ResourceProfileId 0
+26/12/10 15:10:46 INFO BlockManagerMasterEndpoint: Registering block manager 10.36.1.8:38653 with 1048.8 MiB RAM, BlockManagerId(1, 10.36.1.8, 38653, None)
+26/12/10 15:10:46 INFO BlockManagerMasterEndpoint: Registering block manager 10.36.2.9:46801 with 1048.8 MiB RAM, BlockManagerId(2, 10.36.2.9, 46801, None)
+26/12/10 15:10:47 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.36.0.17:58886
+26/12/10 15:10:48 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.36.0.17:58892) with ID 3,  ResourceProfileId 0
+26/12/10 15:10:48 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/10 15:10:48 INFO BlockManagerMasterEndpoint: Registering block manager 10.36.0.17:43143 with 1048.8 MiB RAM, BlockManagerId(3, 10.36.0.17, 43143, None)
+PART_BENCH {"query": "q1_full_daily_type", "seconds": 125.802, "result_rows": 450, "checksum": 233042627744, "layout": "A", "table": "lake.curated.events", "run": 3}
+PART_BENCH {"query": "q2_week_push_concentration", "seconds": 15.52, "result_rows": 12598, "checksum": 6319689483609, "layout": "A", "table": "lake.curated.events", "run": 3}
+PART_BENCH {"query": "q3_30d_watch_top_repos", "seconds": 17.721, "result_rows": 1515076, "checksum": 758062846580923, "layout": "A", "table": "lake.curated.events", "run": 3}
+PART_BENCH {"query": "q4_30d_release_rare_type", "seconds": 11.093, "result_rows": 435858, "checksum": 217983220974081, "layout": "A", "table": "lake.curated.events", "run": 3}
+PART_BENCH {"query": "q5_week_gollum_date_and_type", "seconds": 4.333, "result_rows": 6814, "checksum": 3438137669194, "layout": "A", "table": "lake.curated.events", "run": 3}
+PART_DONE
+26/12/10 15:13:50 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.

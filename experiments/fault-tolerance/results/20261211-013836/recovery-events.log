@@ -1,0 +1,11 @@
+26/12/10 18:43:18 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/10 18:43:18 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/10 18:48:15 WARN TaskSetManager: Lost task 3.0 in stage 15.0 (TID 111) (10.36.0.25 executor 2): FetchFailed(BlockManagerId(1, 10.36.1.11, 35853, None), shuffleId=4, mapIndex=34, mapId=97, reduceId=69, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+26/12/10 18:48:15 WARN TaskSetManager: Lost task 1.1 in stage 15.0 (TID 113) (10.36.0.25 executor 2): FetchFailed(BlockManagerId(1, 10.36.1.11, 35853, None), shuffleId=4, mapIndex=16, mapId=79, reduceId=21, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
+26/12/10 18:48:16 WARN TaskSetManager: Lost task 4.0 in stage 15.0 (TID 112) (10.36.2.52 executor 3): FetchFailed(BlockManagerId(1, 10.36.1.11, 35853, None), shuffleId=4, mapIndex=2, mapId=65, reduceId=80, message=
+org.apache.spark.shuffle.FetchFailedException
+	at org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1242)
