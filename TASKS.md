@@ -28,6 +28,12 @@ Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
 - [ ] **Storage format:** JSON.gz / Parquet / Iceberg trên cùng dữ liệu; đo dung lượng, thời gian ghi, thời gian 3–5 query (lấy query của Hoàng trong PR #3). Kết quả vào `experiments/storage-format/` và `experiments/partitioning/`.
 - [ ] Khi benchmark: `bash infra/scripts/serving.sh stop` (Trino, Superset chiếm RAM node compute); mỗi cấu hình ≥ 3 lần.
 
+### 3b. Serving G4/G5 trên GKE (sau snapshot G6)
+Mọi thao tác trên cụm do Độ làm; Huy chỉ sửa code và viết báo cáo.
+- [ ] `deploy-serving.sh`, `check-g4.sh`, `check-g5.sh`; commit output.
+- [ ] Hẹn giờ bật cụm cho Hoàng chạy query 30 ngày và dựng dashboard.
+- [ ] `serving.sh stop` trước mỗi lần đo thí nghiệm.
+
 ### 4. Chạy thí nghiệm scale-out và fault tolerance (19–23/12, Độ tự chạy)
 Độ giữ quyền bật/tắt, resize và xoá VM nên Độ chạy; Huy phân tích và viết báo cáo. Lệnh chi tiết: comment ngày 10/12 ở issue #6.
 - [ ] Chạy thử 1 lượt để biết thời gian mỗi lượt trên 30 ngày.
