@@ -28,11 +28,13 @@ Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
 - [ ] **Storage format:** JSON.gz / Parquet / Iceberg trên cùng dữ liệu; đo dung lượng, thời gian ghi, thời gian 3–5 query (lấy query của Hoàng trong PR #3). Kết quả vào `experiments/storage-format/` và `experiments/partitioning/`.
 - [ ] Khi benchmark: `bash infra/scripts/serving.sh stop` (Trino, Superset chiếm RAM node compute); mỗi cấu hình ≥ 3 lần.
 
-### 4. Hỗ trợ thí nghiệm của Huy (19–23/12, hẹn lịch trước)
-Độ giữ quyền resize và xoá VM, nên các lần chạy sau cần Độ thực hiện hoặc có mặt:
-- [ ] Scale-out vật lý: `NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="1 2 3"` (resize pool compute 1→2→3 node).
-- [ ] Fault tolerance: `KILL_MODE=node` (xoá VM chứa executor; GKE tự tạo lại).
-- [ ] Chốt với Huy **2 buổi cụ thể** trong khoảng 19–23/12.
+### 4. Chạy thí nghiệm scale-out và fault tolerance (19–23/12, Độ tự chạy)
+Độ giữ quyền bật/tắt, resize và xoá VM nên Độ chạy; Huy phân tích và viết báo cáo. Lệnh chi tiết: comment ngày 10/12 ở issue #6.
+- [ ] Chạy thử 1 lượt để biết thời gian mỗi lượt trên 30 ngày.
+- [ ] Scale-out vật lý: `NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="1 2 3" REPEATS=3` (`experiments/scale-out/run.sh`).
+- [ ] Scale-out phụ: 1 → 2 → 4 executor trên 2 node (`EXEC_REQUEST_CORES=0.7`).
+- [ ] Fault: kill pod executor, rồi `KILL_MODE=node` (xoá VM); mỗi loại ≥ 2 lần; chụp Spark UI; checksum phải giống lần không lỗi.
+- [ ] Commit thư mục `results/` của cả hai thí nghiệm + ảnh chụp qua PR; ghi `gcp-log.md`; `stop.sh` khi xong.
 
 ### 5. Báo cáo và dọn dẹp (24–31/12)
 - [ ] Viết phần **Ingestion, Data modeling, Data quality, Storage format/Partitioning** của báo cáo; slide phần của Độ.
