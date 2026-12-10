@@ -10,11 +10,11 @@
 
 - [x] Soạn kế hoạch GCP, đăng góp ý lên PR #9 cho Độ.
 - [x] Script GKE (`infra/gcp/`), image từ registry/Cloud Build, PVC tham số hoá, `NODE_SCALING`, `KILL_MODE=node` (PR #11, chưa chạy trên GKE thật).
-- [ ] Chờ Độ: cấp IAM (Kubernetes Engine Admin + Compute Instance Admin), tạo cụm, trả lời 3 câu ở PR #10.
-- [ ] Chạy `DRY_RUN=1` rồi thật các script `infra/gcp/`, sửa cờ `gcloud` nếu sai; G1/G2/G4/G5 PASS trên GKE.
-- [ ] Pilot: đo allocatable, băng thông đĩa MinIO, vị trí driver; ghi vào `docs/infra/gcp-log.md`.
-- [ ] Merge PR #3 (Hoàng sửa query 04 và tham số hoá ngày) rồi chạy G7 trên GKE.
-- [ ] Thí nghiệm chính thức (W10 scale-out 1→2→3 node, W11 fault pod + VM), sao lưu kết quả về repo, dừng cụm.
+- [x] Độ dựng cụm GKE, G1/G2 PASS, pilot và tuần 10–16/01 khớp tham chiếu (PR #12). PR #3 của Hoàng đã merge, nhận benchmark G7.
+- [ ] Chờ Độ: G6 30 ngày + snapshot id (hạn 14/12).
+- [ ] Deploy Trino/Superset trên GKE (G4/G5) khi Độ bật cụm; Hoàng chạy dashboard trên đó.
+- [ ] **Độ tự chạy** scale-out và fault tolerance (Độ giữ quyền resize/xoá VM, hạn 23/12); Huy theo dõi issue #6, sửa script nếu lỗi.
+- [ ] Từ kết quả Độ commit: vẽ biểu đồ speedup/throughput, giải thích vì sao không tuyến tính (đĩa MinIO ~237 MB/s, shuffle, driver), phân tích phục hồi lỗi (lineage, task chạy lại, thời gian node quay lại).
 - [ ] Setup guide cuối cùng, báo cáo, slide.
 - [ ] Nhắn Hoàng: G4, G5 đã mở, xem `docs/HANDOFF-Hoang.md`. Nhắn Độ: `git pull`, chạy lại `deploy.sh` (catalog schema V1).
 
