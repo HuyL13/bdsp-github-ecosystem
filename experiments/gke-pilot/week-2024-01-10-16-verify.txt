@@ -1,0 +1,134 @@
+=== 1. DOWNLOAD 2024-01-11..2024-01-16 (144h, 8 workers) ===
+job.batch/download-2024-01-11-2024-01-16 created
+==> Waiting for job/download-2024-01-11-2024-01-16 (logs: kubectl -n bdsp logs -f job/download-2024-01-11-2024-01-16)
+SUMMARY {"ok": 144}
+Download 2024-01-11..16 elapsed: 173s
+=== 2. CURATE 2024-01-11..2024-01-16 (driver=storage, 3 executors) ===
+==> ConfigMap job-curate-week-2024-01-11-16 from spark-jobs/curate/*.py
+==> SparkApplication curate-week-2024-01-11-16 (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward curate-week-2024-01-11-16-driver 4040:4040)
+==> State: COMPLETED  (5460s)
+==> Driver log (stdout of your job + errors):
+METRICS {"date": "2024-01-11", "raw_lines": 4832067, "rejected": {}, "valid_unique": 4832063, "duplicates_in_batch": 4, "added": {"events": 4832063, "push_events": 2950434, "pull_request_events": 336736, "issues_events": 86724, "issue_comment_events": 219813, "pull_request_review_events": 122578, "pull_request_review_comment_events": 74688, "fork_events": 52685, "create_events": 586579, "delete_events": 125973, "release_events": 23934}}
+METRICS {"date": "2024-01-12", "raw_lines": 4766247, "rejected": {}, "valid_unique": 4766242, "duplicates_in_batch": 5, "added": {"events": 4766242, "push_events": 3057359, "pull_request_events": 297027, "issues_events": 80769, "issue_comment_events": 202488, "pull_request_review_events": 110564, "pull_request_review_comment_events": 67992, "fork_events": 47118, "create_events": 503254, "delete_events": 120394, "release_events": 23525}}
+METRICS {"date": "2024-01-13", "raw_lines": 3899437, "rejected": {}, "valid_unique": 3899432, "duplicates_in_batch": 5, "added": {"events": 3899432, "push_events": 2789131, "pull_request_events": 177307, "issues_events": 57110, "issue_comment_events": 104772, "pull_request_review_events": 36744, "pull_request_review_comment_events": 22340, "fork_events": 38252, "create_events": 374372, "delete_events": 72018, "release_events": 17363}}
+METRICS {"date": "2024-01-14", "raw_lines": 4227700, "rejected": {}, "valid_unique": 4227689, "duplicates_in_batch": 11, "added": {"events": 4227689, "push_events": 3144117, "pull_request_events": 171979, "issues_events": 56374, "issue_comment_events": 96771, "pull_request_review_events": 36706, "pull_request_review_comment_events": 22532, "fork_events": 37751, "create_events": 370377, "delete_events": 67904, "release_events": 17758}}
+METRICS {"date": "2024-01-15", "raw_lines": 5528301, "rejected": {}, "valid_unique": 5528300, "duplicates_in_batch": 1, "added": {"events": 5528300, "push_events": 3682194, "pull_request_events": 361744, "issues_events": 79107, "issue_comment_events": 220234, "pull_request_review_events": 108706, "pull_request_review_comment_events": 60335, "fork_events": 46549, "create_events": 553099, "delete_events": 141711, "release_events": 22991}}
+METRICS {"date": "2024-01-16", "raw_lines": 5357221, "rejected": {}, "valid_unique": 5357213, "duplicates_in_batch": 8, "added": {"events": 5357213, "push_events": 3539471, "pull_request_events": 310612, "issues_events": 84449, "issue_comment_events": 211089, "pull_request_review_events": 119208, "pull_request_review_comment_events": 73749, "fork_events": 49442, "create_events": 545431, "delete_events": 143971, "release_events": 24537}}
+PARSE_EVENTS_OK
+Curate 2024-01-11..16 elapsed: 5471s
+=== 3. IDEMPOTENCY RE-RUN 2024-01-10 (must add 0 rows) ===
+==> ConfigMap job-rerun-2024-01-10-idempotent from spark-jobs/curate/*.py
+==> SparkApplication rerun-2024-01-10-idempotent (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward rerun-2024-01-10-idempotent-driver 4040:4040)
+==> State: COMPLETED  (378s)
+==> Driver log (stdout of your job + errors):
+METRICS {"date": "2024-01-10", "raw_lines": 5048176, "rejected": {}, "valid_unique": 5048176, "duplicates_in_batch": 0, "added": {"events": 0, "push_events": 0, "pull_request_events": 0, "issues_events": 0, "issue_comment_events": 0, "pull_request_review_events": 0, "pull_request_review_comment_events": 0, "fork_events": 0, "create_events": 0, "delete_events": 0, "release_events": 0}}
+PARSE_EVENTS_OK
+Idempotency re-run 2024-01-10 elapsed: 390s
+=== 4. DATA QUALITY REPORT (2024-01-10..16) ===
+==> ConfigMap job-dq-week-gke from spark-jobs/curate/*.py
+==> SparkApplication dq-week-gke (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward dq-week-gke-driver 4040:4040)
+==> State: COMPLETED  (126s)
+==> Driver log (stdout of your job + errors):
+| 2024-01-14 | 14 | 203,835 |
+| 2024-01-14 | 15 | 211,288 |
+| 2024-01-14 | 16 | 217,917 |
+| 2024-01-14 | 17 | 204,387 |
+| 2024-01-14 | 18 | 208,150 |
+| 2024-01-14 | 19 | 194,788 |
+| 2024-01-14 | 20 | 191,613 |
+| 2024-01-14 | 21 | 181,726 |
+| 2024-01-14 | 22 | 172,184 |
+| 2024-01-14 | 23 | 165,644 |
+| 2024-01-15 | 0 | 197,313 |
+| 2024-01-15 | 1 | 213,965 |
+| 2024-01-15 | 2 | 190,656 |
+| 2024-01-15 | 3 | 189,329 |
+| 2024-01-15 | 4 | 189,681 |
+| 2024-01-15 | 5 | 196,338 |
+| 2024-01-15 | 6 | 214,307 |
+| 2024-01-15 | 7 | 221,142 |
+| 2024-01-15 | 8 | 232,057 |
+| 2024-01-15 | 9 | 246,225 |
+| 2024-01-15 | 10 | 247,199 |
+| 2024-01-15 | 11 | 247,580 |
+| 2024-01-15 | 12 | 286,864 |
+| 2024-01-15 | 13 | 272,954 |
+| 2024-01-15 | 14 | 267,250 |
+| 2024-01-15 | 15 | 266,871 |
+| 2024-01-15 | 16 | 264,379 |
+| 2024-01-15 | 17 | 254,139 |
+| 2024-01-15 | 18 | 256,354 |
+| 2024-01-15 | 19 | 234,266 |
+| 2024-01-15 | 20 | 224,465 |
+| 2024-01-15 | 21 | 217,491 |
+| 2024-01-15 | 22 | 205,285 |
+| 2024-01-15 | 23 | 192,190 |
+| 2024-01-16 | 0 | 212,804 |
+| 2024-01-16 | 1 | 220,784 |
+| 2024-01-16 | 2 | 192,372 |
+| 2024-01-16 | 3 | 193,073 |
+| 2024-01-16 | 4 | 186,994 |
+| 2024-01-16 | 5 | 199,577 |
+| 2024-01-16 | 6 | 217,672 |
+| 2024-01-16 | 7 | 218,130 |
+| 2024-01-16 | 8 | 244,993 |
+| 2024-01-16 | 9 | 247,399 |
+| 2024-01-16 | 10 | 246,322 |
+| 2024-01-16 | 11 | 240,452 |
+| 2024-01-16 | 12 | 277,449 |
+| 2024-01-16 | 13 | 268,025 |
+| 2024-01-16 | 14 | 259,835 |
+| 2024-01-16 | 15 | 269,130 |
+| 2024-01-16 | 16 | 253,174 |
+| 2024-01-16 | 17 | 221,348 |
+| 2024-01-16 | 18 | 144,479 |
+| 2024-01-16 | 19 | 217,978 |
+| 2024-01-16 | 20 | 227,032 |
+| 2024-01-16 | 21 | 209,996 |
+| 2024-01-16 | 22 | 201,057 |
+| 2024-01-16 | 23 | 187,138 |
+
+## NULL rate per column (%) — only columns with NULLs
+
+| table | rows | NULL % |
+|---|---|---|
+| push_events | 22,337,727 | — |
+| pull_request_events | 1,983,854 | pr_closed_at 52.5, pr_merged_at 62.4, head_repo_id 0.0 |
+| issues_events | 533,426 | state_reason 58.7, issue_closed_at 60.1 |
+| issue_comment_events | 1,272,151 | action 0.0, issue_number 0.0, issue_id 0.0, comment_id 0.0, author_association 0.0, body_length 0.0 |
+| pull_request_review_events | 657,100 | submitted_at 0.0 |
+| pull_request_review_comment_events | 397,116 | in_reply_to_id 60.4 |
+| fork_events | 322,590 | — |
+| create_events | 3,514,546 | ref 31.8, description 58.5 |
+| delete_events | 799,087 | — |
+| release_events | 154,032 | name 3.4, published_at 0.2 |
+| events | 33,659,115 | org_id 76.7, org_login 76.7, payload_json 99.3 |
+
+## Rejected lines (sample)
+
+| batch_date | reason | value (first 120 chars) |
+|---|---|---|
+DATA_QUALITY_OK
+=== 5. VERIFY NO -1 IN commit_count / asset_count & SNAPSHOT INFO ===
+==> ConfigMap job-check-neg-week-gke from /tmp/bdsp-check-job/*.py
+==> SparkApplication check-neg-week-gke (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward check-neg-week-gke-driver 4040:4040)
+==> State: COMPLETED  (53s)
+==> Driver log (stdout of your job + errors):
+CHECK_NEG commit_count<0=0 asset_count<0=0 total_events=33659115
+=== PER DAY EVENTS ===
+DAY 2024-01-10: 5048176
+DAY 2024-01-11: 4832063
+DAY 2024-01-12: 4766242
+DAY 2024-01-13: 3899432
+DAY 2024-01-14: 4227689
+DAY 2024-01-15: 5528300
+DAY 2024-01-16: 5357213
+=== LATEST SNAPSHOT ===
+SNAPSHOT 891460799946223165 committed_at=2026-12-09 18:03:56.886000 op=append total_records=33659115
+SNAPSHOT 2442023687572710637 committed_at=2026-12-09 17:57:10.209000 op=append total_records=33659115
+SNAPSHOT 2836592788369300007 committed_at=2026-12-09 17:51:53.539000 op=append total_records=28301902
+CHECK_NEG_OK

@@ -1,0 +1,20 @@
+=== 1. DOWNLOAD 2024-01-10 (8 workers on storage node) ===
+job.batch/download-2024-01-10-2024-01-10 created
+==> Waiting for job/download-2024-01-10-2024-01-10 (logs: kubectl -n bdsp logs -f job/download-2024-01-10-2024-01-10)
+SUMMARY {"ok": 24}
+Download elapsed: 68s
+=== 2. CURATE 2024-01-10 (driver=storage, 3 executors on 3 compute nodes) ===
+==> ConfigMap job-pilot-2024-01-10 from spark-jobs/curate/*.py
+==> SparkApplication pilot-2024-01-10 (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward pilot-2024-01-10-driver 4040:4040)
+==> State: COMPLETED  (441s)
+==> Driver log (stdout of your job + errors):
+METRICS {"date": "2024-01-10", "raw_lines": 5048176, "rejected": {}, "valid_unique": 5048176, "duplicates_in_batch": 0, "added": {"events": 5048176, "push_events": 3175021, "pull_request_events": 328449, "issues_events": 88893, "issue_comment_events": 216984, "pull_request_review_events": 122594, "pull_request_review_comment_events": 75480, "fork_events": 50793, "create_events": 581434, "delete_events": 127116, "release_events": 23924}}
+PARSE_EVENTS_OK
+Curate elapsed: 453s
+=== 3. POD PLACEMENT OF PILOT JOB ===
+NAME                      READY   STATUS      RESTARTS   AGE     IP           NODE                             NOMINATED NODE   READINESS GATES
+pilot-2024-01-10-driver   0/1     Completed   0          7m14s   10.36.1.18   gke-bdsp-storage-ab6e53e4-fs32   <none>           <none>
+=== 4. MINIO PD THROUGHPUT BENCH (512 MiB write/read, cleaned up) ===
+536870912 bytes (537 MB, 512 MiB) copied, 2.69076 s, 200 MB/s
+536870912 bytes (537 MB, 512 MiB) copied, 0.0798517 s, 6.7 GB/s

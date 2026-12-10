@@ -1,0 +1,12 @@
+=== STORAGE CLASSES ===
+NAME                        PROVISIONER                    RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+dynamic-rwo                 pd.csi.storage.gke.io          Delete          WaitForFirstConsumer   true                   9m35s
+enterprise-multishare-rwx   filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
+enterprise-rwx              filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
+premium-rwo                 pd.csi.storage.gke.io          Delete          WaitForFirstConsumer   true                   9m36s
+premium-rwx                 filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
+regional-rwx                filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
+standard                    kubernetes.io/gce-pd           Delete          Immediate              true                   9m35s
+standard-rwo (default)      pd.csi.storage.gke.io          Delete          WaitForFirstConsumer   true                   9m35s
+standard-rwx                filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
+zonal-rwx                   filestore.csi.storage.gke.io   Delete          WaitForFirstConsumer   true                   10m
