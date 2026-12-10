@@ -1,0 +1,4 @@
+ unique_ids | events | repos | actors | repo_month_groups
+------------+--------+-------+--------+-------------------
+ true       |      3 |     2 |      2 |                 3
+(1 row)

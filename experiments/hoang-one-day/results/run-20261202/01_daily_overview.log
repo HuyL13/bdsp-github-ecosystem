@@ -1,0 +1,18 @@
+ event_day  |             type              | events  | active_repos | active_actors
+------------+-------------------------------+---------+--------------+---------------
+ 2024-01-10 | PushEvent                     | 3175021 |       591037 |        423684
+ 2024-01-10 | CreateEvent                   |  581434 |       301852 |        192769
+ 2024-01-10 | PullRequestEvent              |  328449 |       112493 |         82119
+ 2024-01-10 | IssueCommentEvent             |  216984 |        56045 |         61371
+ 2024-01-10 | WatchEvent                    |  205902 |       103220 |        125359
+ 2024-01-10 | DeleteEvent                   |  127116 |        56594 |         34984
+ 2024-01-10 | PullRequestReviewEvent        |  122594 |        27644 |         38164
+ 2024-01-10 | IssuesEvent                   |   88893 |        30741 |         37747
+ 2024-01-10 | PullRequestReviewCommentEvent |   75480 |        11404 |         20024
+ 2024-01-10 | ForkEvent                     |   50793 |        33867 |         38578
+ 2024-01-10 | ReleaseEvent                  |   23924 |        13718 |          7488
+ 2024-01-10 | PublicEvent                   |   15905 |        15704 |         13270
+ 2024-01-10 | CommitCommentEvent            |   14934 |         5124 |          1431
+ 2024-01-10 | MemberEvent                   |   13661 |        10775 |          8565
+ 2024-01-10 | GollumEvent                   |    7086 |         1662 |          1714
+(15 rows)

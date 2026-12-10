@@ -22,6 +22,7 @@ Chưa có kết quả LAN tại lúc lập kế hoạch. Lưu bằng chứng th�
 | `scale-out/` | Huy | `bash experiments/scale-out/run.sh` |
 | `fault-tolerance/` | Huy | `bash experiments/fault-tolerance/run.sh` |
 | `dataset-survey/` | Độ | khảo sát dữ liệu |
+| [`hoang-one-day/`](hoang-one-day/README.md) | Hoàng | kiểm chứng một ngày, query Trino, benchmark Spark và log tài nguyên |
 
 **Chuẩn bị:** `bash infra/scripts/serving.sh stop` (tắt Trino/Superset để số đo sạch, đỡ tốn RAM) và
 `bash infra/scripts/deploy-monitoring.sh` nếu muốn xem CPU/RAM trên Grafana.
