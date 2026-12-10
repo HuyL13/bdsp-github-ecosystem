@@ -1,0 +1,7 @@
+# MinIO PVC disk usage after 7 days (2024-01-10..16)
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb        246G   17G  229G   7% /bitnami/minio/data
+
+# Curated & raw directory sizes on MinIO PVC
+14G	/bitnami/minio/data/raw
+2.9G	/bitnami/minio/data/warehouse
