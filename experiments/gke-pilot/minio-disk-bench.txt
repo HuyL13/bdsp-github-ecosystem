@@ -1,0 +1,26 @@
+# MinIO 250Gi pd-balanced disk benchmark (4 GiB, O_DIRECT, inside minio-0)
+# Write (4 GiB, bs=4M, oflag=direct):
+$ kubectl -n bdsp exec minio-0 -- dd if=/dev/zero of=/bitnami/minio/data/.bench_4g bs=4M count=1024 oflag=direct
+1024+0 records in
+1024+0 records out
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 19.0324 s, 226 MB/s
+
+# Read x3 (4 GiB, bs=4M, iflag=direct — bypasses Linux page cache):
+--- Read run 1 ---
+1024+0 records in
+1024+0 records out
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 18.089 s, 237 MB/s
+--- Read run 2 ---
+1024+0 records in
+1024+0 records out
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 18.0885 s, 237 MB/s
+--- Read run 3 ---
+1024+0 records in
+1024+0 records out
+4294967296 bytes (4.3 GB, 4.0 GiB) copied, 18.0862 s, 237 MB/s
+
+# Random/smaller block read (1 GiB, bs=256K, iflag=direct):
+4096+0 records in
+4096+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 6.16193 s, 174 MB/s
+# Cleaned up /bitnami/minio/data/.bench_4g

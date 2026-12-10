@@ -1,0 +1,11 @@
+# kubectl get nodes -L bdsp/role -o wide
+NAME                             STATUS   ROLES    AGE     VERSION               INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME    ROLE
+gke-bdsp-compute-3180e86a-p6rh   Ready    <none>   92s     v1.36.4-gke.2377003   10.128.0.10   34.59.233.134    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-compute-3180e86a-sd3h   Ready    <none>   67s     v1.36.4-gke.2377003   10.128.0.9    34.171.48.152    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-compute-3180e86a-trgm   Ready    <none>   93s     v1.36.4-gke.2377003   10.128.0.11   136.71.216.47    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-storage-ab6e53e4-vlw9   Ready    <none>   2m35s   v1.36.4-gke.2377003   10.128.0.8    34.123.165.136   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   storage
+
+# kubectl -n bdsp get pvc
+NAME              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-minio-0      Bound    pvc-8087610d-0b32-4492-89df-ca849ba689f5   250Gi      RWO            standard-rwo   <unset>                 83m
+data-postgres-0   Bound    pvc-968e7016-af6a-422a-8f68-46353717f9b9   5Gi        RWO            standard-rwo   <unset>                 83m

@@ -1,0 +1,17 @@
+=== CHECK G1 ===
+== Nodes
+NAME                             STATUS   ROLES    AGE     VERSION               ROLE
+gke-bdsp-compute-3180e86a-06jj   Ready    <none>   8m29s   v1.36.4-gke.2377003   compute
+gke-bdsp-compute-3180e86a-09t3   Ready    <none>   8m24s   v1.36.4-gke.2377003   compute
+gke-bdsp-compute-3180e86a-kkwr   Ready    <none>   8m17s   v1.36.4-gke.2377003   compute
+gke-bdsp-storage-ab6e53e4-fs32   Ready    <none>   12m     v1.36.4-gke.2377003   storage
+== MinIO pod
+NAME      READY   STATUS    RESTARTS   AGE     IP           NODE                             NOMINATED NODE   READINESS GATES
+minio-0   1/1     Running   0          3m46s   10.36.1.15   gke-bdsp-storage-ab6e53e4-fs32   <none>           <none>
+== Buckets + object round-trip (from inside the cluster)
+[2026-12-09 14:59:57 UTC]     0B raw/
+[2026-12-09 14:59:57 UTC]     0B spark-logs/
+[2026-12-09 14:59:57 UTC]     0B warehouse/
+ROUNDTRIP_OK
+
+G1 CHECK: PASS
