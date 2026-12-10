@@ -23,24 +23,24 @@ Kết quả hiện chỉ có trong comment PR, báo cáo cần file trong repo.
 - [x] **Chốt snapshot** của `lake.curated.events` (snapshot id + tổng số dòng) và báo Huy, Hoàng. Mọi thí nghiệm sau dùng snapshot này.
 
 ### 3. Thí nghiệm của Độ (hạn 18/12)
-- [ ] **Layout partition B** (`days(created_at), type` hoặc `days(created_at), bucket(16, repo_id)`), ghi lý do vào `docs/schema/event-schema.md`. So với layout A: số file, kích thước trung bình mỗi file (bảng `.files`, `.partitions`), thời gian 3–5 query (lọc theo `created_at` để có partition pruning).
-- [ ] **Tập con data-scale 10M / 50M / 100M+ event** cắt theo ngày; ghi số dòng thực của từng tập. Hoàng dùng tập này để đo data-scale.
-- [ ] **Storage format:** JSON.gz / Parquet / Iceberg trên cùng dữ liệu; đo dung lượng, thời gian ghi, thời gian 3–5 query (lấy query của Hoàng trong PR #3). Kết quả vào `experiments/storage-format/` và `experiments/partitioning/`.
-- [ ] Khi benchmark: `bash infra/scripts/serving.sh stop` (Trino, Superset chiếm RAM node compute); mỗi cấu hình ≥ 3 lần.
+- [x] **Layout partition B** (`days(created_at), type` hoặc `days(created_at), bucket(16, repo_id)`), ghi lý do vào `docs/schema/event-schema.md`. So với layout A: số file, kích thước trung bình mỗi file (bảng `.files`, `.partitions`), thời gian 3–5 query (lọc theo `created_at` để có partition pruning).
+- [x] **Tập con data-scale 10M / 50M / 100M+ event** cắt theo ngày; ghi số dòng thực của từng tập. Hoàng dùng tập này để đo data-scale.
+- [x] **Storage format:** JSON.gz / Parquet / Iceberg trên cùng dữ liệu; đo dung lượng, thời gian ghi, thời gian 3–5 query (lấy query của Hoàng trong PR #3). Kết quả vào `experiments/storage-format/` và `experiments/partitioning/`.
+- [x] Khi benchmark: `bash infra/scripts/serving.sh stop` (Trino, Superset chiếm RAM node compute); mỗi cấu hình ≥ 3 lần.
 
 ### 3b. Serving G4/G5 trên GKE (sau snapshot G6)
 Mọi thao tác trên cụm do Độ làm; Huy chỉ sửa code và viết báo cáo.
 - [x] `deploy-serving.sh`, `check-g4.sh`, `check-g5.sh`; commit output.
 - [ ] Hẹn giờ bật cụm cho Hoàng chạy query 30 ngày và dựng dashboard.
-- [ ] `serving.sh stop` trước mỗi lần đo thí nghiệm.
+- [x] `serving.sh stop` trước mỗi lần đo thí nghiệm.
 
 ### 4. Chạy thí nghiệm scale-out và fault tolerance (19–23/12, Độ tự chạy)
 Độ giữ quyền bật/tắt, resize và xoá VM nên Độ chạy; Huy phân tích và viết báo cáo. Lệnh chi tiết: comment ngày 10/12 ở issue #6.
-- [ ] Chạy thử 1 lượt để biết thời gian mỗi lượt trên 30 ngày.
-- [ ] Scale-out vật lý: `NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="1 2 3" REPEATS=3` (`experiments/scale-out/run.sh`).
-- [ ] Scale-out phụ: 1 → 2 → 4 executor trên 2 node (`EXEC_REQUEST_CORES=0.7`).
-- [ ] Fault: kill pod executor, rồi `KILL_MODE=node` (xoá VM); mỗi loại ≥ 2 lần; chụp Spark UI; checksum phải giống lần không lỗi.
-- [ ] Commit thư mục `results/` của cả hai thí nghiệm + ảnh chụp qua PR; ghi `gcp-log.md`; `stop.sh` khi xong.
+- [x] Chạy thử 1 lượt để biết thời gian mỗi lượt trên 30 ngày.
+- [x] Scale-out vật lý: `NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="1 2 3" REPEATS=3` (`experiments/scale-out/run.sh`).
+- [x] Scale-out phụ: 1 → 2 → 4 executor trên 2 node (`EXEC_REQUEST_CORES=0.7`).
+- [x] Fault: kill pod executor, rồi `KILL_MODE=node` (xoá VM); mỗi loại ≥ 2 lần; chụp Spark UI; checksum phải giống lần không lỗi.
+- [x] Commit thư mục `results/` của cả hai thí nghiệm + ảnh chụp qua PR; ghi `gcp-log.md`; `stop.sh` khi xong.
 
 ### 5. Báo cáo và dọn dẹp (24–31/12)
 - [ ] Viết phần **Ingestion, Data modeling, Data quality, Storage format/Partitioning** của báo cáo; slide phần của Độ.
