@@ -1,0 +1,16 @@
+﻿{
+    "TimeUTC":  "2026-12-02T04:49:42.9081798Z",
+    "Branch":  "Hoang",
+    "BaseCommit":  "f3bc4fc72bf7abf8a5e9789b700c74388abdd5bf",
+    "DockerVersion":  "27.5.1",
+    "DockerMemoryBytes":  "12542959616",
+    "WSLConfigCreated":  true,
+    "WSLConfig":  [
+                      "[wsl2]",
+                      "memory=12GB",
+                      "swap=4GB"
+                  ],
+    "CommittedGiB":  28.43,
+    "CommitLimitGiB":  32.21,
+    "WindowsPagefileChanged":  false
+}

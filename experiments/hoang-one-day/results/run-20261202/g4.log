@@ -1,0 +1,43 @@
+== Nodes
+               node_id                | coordinator | state
+--------------------------------------+-------------+--------
+ 91583bf6-e438-4d70-a952-35d5eb5eb5da | true        | active
+ b34163a2-cca6-4c47-b268-d2cd9ae14981 | false       | active
+(2 rows)
+== Schemas
+       Schema
+--------------------
+ curated
+ information_schema
+ smoke
+ system
+(4 rows)
+== Scan lake.smoke.events
+rows = 20000
+== Tables in lake.smoke
+ Table
+--------
+ events
+(1 row)
+== lake.curated
+               Table
+------------------------------------
+ create_events
+ delete_events
+ events
+ fork_events
+ ingest_runs
+ issue_comment_events
+ issues_events
+ pull_request_events
+ pull_request_review_comment_events
+ pull_request_review_events
+ push_events
+ rejected_lines
+ release_events
+(13 rows)
+ event_date | events
+------------+---------
+ 2024-01-10 | 5048176
+(1 row)
+G4 CHECK: PASS

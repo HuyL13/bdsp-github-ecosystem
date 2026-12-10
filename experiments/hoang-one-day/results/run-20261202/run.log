@@ -1,0 +1,276 @@
+==> g1
+== Nodes
+NAME                 STATUS   ROLES           AGE     VERSION   ROLE
+bdsp-control-plane   Ready    control-plane   7m24s   v1.37.0
+bdsp-worker          Ready    <none>          7m8s    v1.37.0   storage
+bdsp-worker2         Ready    <none>          7m8s    v1.37.0   compute
+bdsp-worker3         Ready    <none>          7m8s    v1.37.0   compute
+== MinIO pod
+NAME      READY   STATUS    RESTARTS   AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+minio-0   1/1     Running   0          6m58s   10.244.1.5   bdsp-worker   <none>           <none>
+== Buckets + object round-trip (from inside the cluster)
+[2026-12-02 04:47:04 UTC]     0B raw/
+[2026-12-02 04:47:04 UTC]     0B spark-logs/
+[2026-12-02 04:47:04 UTC]     0B warehouse/
+ROUNDTRIP_OK
+
+G1 CHECK: PASS
+==> g2
+|     IssuesEvent|5000|
+|PullRequestEvent|5000|
+|       PushEvent|5000|
+|      WatchEvent|5000|
++----------------+----+
++-------------------+---------+-----+
+|snapshot_id        |operation|added|
++-------------------+---------+-----+
+|3437803787066326863|append   |10000|
+|976665265533565455 |append   |10000|
++-------------------+---------+-----+
++------------+------------+----------+
+|partition   |record_count|file_count|
++------------+------------+----------+
+|{2024-01-01}|2880        |2         |
+|{2024-01-02}|2880        |2         |
+|{2024-01-03}|2880        |2         |
+|{2024-01-04}|2880        |2         |
+|{2024-01-05}|2880        |2         |
+|{2024-01-06}|2880        |2         |
+|{2024-01-07}|2720        |2         |
++------------+------------+----------+
+G2 SMOKE TEST: PASS
+
+G2 CHECK: PASS
+==> download
+job.batch/download-2024-01-10-2024-01-10 created
+==> Waiting for job/download-2024-01-10-2024-01-10 (logs: kubectl -n bdsp logs -f job/download-2024-01-10-2024-01-10)
+SUMMARY {"ok": 24}
+==> parse
+==> ConfigMap job-parse-events from spark-jobs/curate/*.py
+==> SparkApplication parse-events (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward parse-events-driver 4040:4040)
+==> State: COMPLETED  (281s)
+==> Driver log (stdout of your job + errors):
+METRICS {"date": "2024-01-10", "raw_lines": 5048176, "rejected": {}, "valid_unique": 5048176, "duplicates_in_batch": 0, "added": {"events": 5048176, "push_events": 3175021, "pull_request_events": 328449, "issues_events": 88893, "issue_comment_events": 216984, "pull_request_review_events": 122594, "pull_request_review_comment_events": 75480, "fork_events": 50793, "create_events": 581434, "delete_events": 127116, "release_events": 23924}}
+PARSE_EVENTS_OK
+==> quality
+| 2024-01-10 | 21 | 182,593 |
+| 2024-01-10 | 22 | 184,250 |
+| 2024-01-10 | 23 | 170,677 |
+
+## NULL rate per column (%) — only columns with NULLs
+
+| table | rows | NULL % |
+|---|---|---|
+| create_events | 581,434 | ref 30.4, description 58.8 |
+| delete_events | 127,116 | — |
+| events | 5,048,176 | org_id 68.6, org_login 68.6, payload_json 99.3 |
+| fork_events | 50,793 | — |
+| issue_comment_events | 216,984 | action 0.0, issue_number 0.0, issue_id 0.0, comment_id 0.0, author_association 0.0, body_length 0.0 |
+| issues_events | 88,893 | state_reason 60.3, issue_closed_at 61.7 |
+| pull_request_events | 328,449 | pr_closed_at 53.5, pr_merged_at 62.5, head_repo_id 0.0 |
+| pull_request_review_comment_events | 75,480 | in_reply_to_id 59.2 |
+| pull_request_review_events | 122,594 | submitted_at 0.0 |
+| push_events | 3,175,021 | — |
+| release_events | 23,924 | name 3.3, published_at 0.2 |
+
+## Rejected lines (sample)
+
+| batch_date | reason | value (first 120 chars) |
+|---|---|---|
+DATA_QUALITY_OK
+==> benchmark
+==> ConfigMap job-repo-monthly-benchmark from spark-jobs/analytics/*.py
+==> SparkApplication repo-monthly-benchmark (executors=2 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward repo-monthly-benchmark-driver 4040:4040)
+==> State: COMPLETED  (48s)
+==> Driver log (stdout of your job + errors):
+BENCH {"iteration": 0, "seconds": 11.234561, "input_rows": 5048176, "rows_per_sec": 449343, "result_rows": 883666, "checksum": 441658277355828}
+BENCH {"iteration": 1, "seconds": 6.067416, "input_rows": 5048176, "rows_per_sec": 832014, "result_rows": 883666, "checksum": 441658277355828}
+BENCH {"iteration": 2, "seconds": 4.632874, "input_rows": 5048176, "rows_per_sec": 1089642, "result_rows": 883666, "checksum": 441658277355828}
+BENCH_DONE
+==> serving-deploy
+#6 exporting layers 0.8s done
+#6 exporting manifest sha256:4bf30125fea00e80b59a66786c8d7baf2df5e007ef9d55db711ecd399e08fed4 done
+#6 exporting config sha256:8b2013cca697fdbe4569667b8820eea32ac7e3259eaf4da85ccf180cd1ac2534 done
+#6 exporting attestation manifest sha256:175666373f341a182a039cdedb98b791fc0b6b36c4e597afe9eb7b41b87f1d50 0.0s done
+#6 exporting manifest list sha256:ead1477b63a1606819c3fe2191f973d04c2f392762fe980f887a6cc9d99696db done
+#6 naming to docker.io/bdsp/superset:5.0.0 done
+#6 unpacking to docker.io/bdsp/superset:5.0.0
+#6 unpacking to docker.io/bdsp/superset:5.0.0 0.2s done
+#6 DONE 1.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/n4vgiq9x99fpc37o5jslmdh8t
+Image: "bdsp/superset:5.0.0" with ID "sha256:ead1477b63a1606819c3fe2191f973d04c2f392762fe980f887a6cc9d99696db" not yet present on node "bdsp-worker", loading...
+Image: "bdsp/superset:5.0.0" with ID "sha256:ead1477b63a1606819c3fe2191f973d04c2f392762fe980f887a6cc9d99696db" not yet present on node "bdsp-worker2", loading...
+Image: "bdsp/superset:5.0.0" with ID "sha256:ead1477b63a1606819c3fe2191f973d04c2f392762fe980f887a6cc9d99696db" not yet present on node "bdsp-control-plane", loading...
+Image: "bdsp/superset:5.0.0" with ID "sha256:ead1477b63a1606819c3fe2191f973d04c2f392762fe980f887a6cc9d99696db" not yet present on node "bdsp-worker3", loading...
+configmap/superset-config created
+service/superset created
+deployment.apps/superset created
+Waiting for deployment "superset" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "superset" rollout to finish: 0 of 1 updated replicas are available...
+deployment "superset" successfully rolled out
+
+==> Done
+Next: bash infra/scripts/check-g4.sh && bash infra/scripts/check-g5.sh
+UI:   bash infra/scripts/ui.sh
+==> g4
+--------
+ events
+(1 row)
+== lake.curated
+               Table
+------------------------------------
+ create_events
+ delete_events
+ events
+ fork_events
+ ingest_runs
+ issue_comment_events
+ issues_events
+ pull_request_events
+ pull_request_review_comment_events
+ pull_request_review_events
+ push_events
+ rejected_lines
+ release_events
+(13 rows)
+ event_date | events
+------------+---------
+ 2024-01-10 | 5048176
+(1 row)
+G4 CHECK: PASS
+==> g5
+health: OK
+query via Superset -> Trino: [{'n': 20000}]
+G5 CHECK: PASS
+==> reconcile
+ sample_validated | events  | repos  | actors
+------------------+---------+--------+--------
+ true             | 5048176 | 883666 | 683259
+(1 row)
+==> 01_daily_overview
+ event_day  |             type              | events  | active_repos | active_actors
+------------+-------------------------------+---------+--------------+---------------
+ 2024-01-10 | PushEvent                     | 3175021 |       591037 |        423684
+ 2024-01-10 | CreateEvent                   |  581434 |       301852 |        192769
+ 2024-01-10 | PullRequestEvent              |  328449 |       112493 |         82119
+ 2024-01-10 | IssueCommentEvent             |  216984 |        56045 |         61371
+ 2024-01-10 | WatchEvent                    |  205902 |       103220 |        125359
+ 2024-01-10 | DeleteEvent                   |  127116 |        56594 |         34984
+ 2024-01-10 | PullRequestReviewEvent        |  122594 |        27644 |         38164
+ 2024-01-10 | IssuesEvent                   |   88893 |        30741 |         37747
+ 2024-01-10 | PullRequestReviewCommentEvent |   75480 |        11404 |         20024
+ 2024-01-10 | ForkEvent                     |   50793 |        33867 |         38578
+ 2024-01-10 | ReleaseEvent                  |   23924 |        13718 |          7488
+ 2024-01-10 | PublicEvent                   |   15905 |        15704 |         13270
+ 2024-01-10 | CommitCommentEvent            |   14934 |         5124 |          1431
+ 2024-01-10 | MemberEvent                   |   13661 |        10775 |          8565
+ 2024-01-10 | GollumEvent                   |    7086 |         1662 |          1714
+(15 rows)
+==> 02_repo_actors
+  65600975 | pytorch/pytorch                            |   1413 |           198
+ 385637027 | movie-web/movie-web                        |    215 |           197
+ 206462776 | GrowingGit/GitHub-Chinese-Top-Charts       |    209 |           196
+ 682080300 | Portkey-AI/gateway                         |    197 |           193
+ 527591471 | AUTOMATIC1111/stable-diffusion-webui       |    210 |           192
+ 133251103 | wagoodman/dive                             |    191 |           188
+ 639369596 | Meroser/IPTV                               |    191 |           186
+ 331293626 | refinedev/refine                           |    245 |           183
+  31792824 | flutter/flutter                            |    589 |           179
+ 365739812 | tldraw/tldraw                              |    272 |           179
+ 285902689 | Expensify/App                              |   1615 |           178
+  41881900 | microsoft/vscode                           |    553 |           176
+  21737465 | sindresorhus/awesome                       |    180 |           176
+ 419661684 | DataTalksClub/data-engineering-zoomcamp    |    179 |           175
+ 184456251 | microsoft/PowerToys                        |    358 |           174
+  19415064 | ossu/computer-science                      |    182 |           172
+ 697302510 | mistralai/mistral-src                      |    174 |           167
+ 268676851 | Semporia/TikTok-Unlock                     |    170 |           167
+ 740710728 | keiyoushi/extensions-source                |    306 |           164
+ 412497403 | serversideup/spin                          |    167 |           163
+ 736716411 | bleedline/Awesome-gptlike-shellsite        |    164 |           162
+  19853934 | odoo-dev/odoo                              |    480 |           157
+  70107786 | vercel/next.js                             |    427 |           156
+ 679237742 | Pythagora-io/gpt-pilot                     |    195 |           156
+(50 rows)
+==> 03_hourly_activity
+       22 | IssuesEvent                   |   3356 |        211 |                    0
+       22 | MemberEvent                   |    385 |         32 |                    0
+       22 | PublicEvent                   |    601 |          0 |                    0
+       22 | PullRequestEvent              |  12839 |       4256 |                    0
+       22 | PullRequestReviewCommentEvent |   2855 |        216 |                    0
+       22 | PullRequestReviewEvent        |   4466 |        275 |                    0
+       22 | PushEvent                     | 116507 |      17913 |                    0
+       22 | ReleaseEvent                  |   1110 |        498 |                    0
+       22 | WatchEvent                    |   6010 |          0 |                    0
+       23 | CommitCommentEvent            |    406 |        310 |                    0
+       23 | CreateEvent                   |  16513 |       3186 |                    0
+       23 | DeleteEvent                   |   4248 |       1328 |                    0
+       23 | ForkEvent                     |   1240 |          0 |                    0
+       23 | GollumEvent                   |    237 |          0 |                    0
+       23 | IssueCommentEvent             |   7428 |       2820 |                    0
+       23 | IssuesEvent                   |   3084 |        218 |                    0
+       23 | MemberEvent                   |    325 |         31 |                    0
+       23 | PublicEvent                   |    576 |          0 |                    0
+       23 | PullRequestEvent              |  11505 |       4190 |                    0
+       23 | PullRequestReviewCommentEvent |   2421 |        350 |                    0
+       23 | PullRequestReviewEvent        |   3810 |        356 |                    0
+       23 | PushEvent                     | 112192 |      17232 |                    0
+       23 | ReleaseEvent                  |    746 |        348 |                    0
+       23 | WatchEvent                    |   5946 |          0 |                    0
+(360 rows)
+==> 04_push_concentration
+ 741669963 | Kp2rYsL6/repo8                 |         6914 |      1 |                      1
+ 740324611 | mrantonyara/iOSWidgetUniversam |         6894 |      1 |                      1
+ 741669640 | Kp2rYsL6/repo4                 |         6889 |      1 |                      1
+ 741669259 | Kp2rYsL6/repo1                 |         6887 |      1 |                      1
+ 741669733 | Kp2rYsL6/repo5                 |         6871 |      1 |                      1
+ 741669559 | Kp2rYsL6/repo3                 |         6800 |      1 |                      1
+ 741669849 | Kp2rYsL6/repo6                 |         6398 |      1 |                      1
+ 551542511 | AustinFairyland/test_auto_push |         5477 |      1 |                      1
+ 702186019 | tmmlaarhoven/lichess-knockout  |         5385 |      1 |                      1
+ 511095846 | exorde-labs/TestnetProtocol    |         5074 |      1 |                      1
+ 561366239 | apponboard2019/api             |         4853 |      1 |                      1
+ 713247883 | hotspotlab/hourly              |         4483 |      1 |                      1
+ 706884765 | rebetooos/test                 |         4252 |      1 |                      1
+ 690553646 | pfcfai/autocommit2             |         3760 |      1 |                      1
+ 713333586 | vpnsuperapp/fast               |         3742 |      1 |                      1
+ 686538604 | XputsDev/spectra_access        |         3620 |      1 |                      1
+ 713248238 | freecall2019/day               |         3592 |      1 |                      1
+ 222505696 | brand22/d3                     |         3589 |      1 |                      1
+ 732545674 | fikri6666/autocommit           |         3344 |      1 |                      1
+ 668295420 | bugbounted/auto-commit         |         3343 |      1 |                      1
+ 715717219 | yokipeek3/autobuild            |         3306 |      1 |                      1
+ 716403496 | xujian1971/build-actions       |         3259 |      1 |                      1
+ 348002433 | akum2/akum2                    |         3188 |      1 |                      1
+ 436041479 | rmayr/rediffusion              |         3143 |      1 |                      1
+(50 rows)
+==> 05_merged_prs
+ 210716005 | dotnet/runtime                                 |         42
+ 552989905 | process-intelligence-research/ChemEngKG_kgtool |         42
+ 741067686 | BazeHQ/baze-types                              |         41
+ 534861058 | FabianaCampanari/FabianaCampanari              |         40
+ 740076679 | rachit-goyal1071/git-session                   |         40
+  92001425 | space-wizards/space-station-14                 |         39
+ 196414933 | open-telemetry/opentelemetry-collector-contrib |         37
+   1864233 | frappe/erpnext                                 |         36
+ 320636477 | WebKit/WebKit                                  |         35
+ 104528436 | dotnet/installer                               |         34
+ 135275788 | ministryofjustice/cloud-platform-environments  |         34
+  31558937 | gravitational/teleport                         |         33
+  59771425 | zephyrproject-rtos/zephyr                      |         33
+  81598961 | python/cpython                                 |         33
+ 339226444 | code-423n4/code423n4.com                       |         33
+ 365965668 | openshift-helm-charts/sandbox                  |         33
+ 584952314 | alexanderquispe/QLAB_Summer_Python             |         33
+ 720436097 | MerceneX/GitKIDS                               |         33
+ 732535246 | FabianaCampanari/SQL_LABS                      |         33
+  15111821 | grafana/grafana                                |         32
+ 382903767 | wax-office-of-inspector-general/waxguilds      |         32
+ 674336676 | 2lambda123/argo                                |         32
+ 186279566 | gouthamrangarajan/Vuejs                        |         31
+ 717292356 | kokiebisu/matchya                              |         31
+(50 rows)
+ONE_DAY_QUERIES_OK: /d/HUST/bigdata/project/bdsp-github-ecosystem/experiments/hoang-one-day/results/run-20261202

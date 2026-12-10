@@ -1,0 +1,3 @@
+PASS: multi-month dates, inclusive ingestion end, 3 separate submissions, 17 steps
+PASS: rejects invalid, empty and unsafe date ranges
+RUNNER_CONTRACT_TESTS_PASS (external jobs mocked)

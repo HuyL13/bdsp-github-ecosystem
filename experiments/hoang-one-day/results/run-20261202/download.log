@@ -1,0 +1,3 @@
+job.batch/download-2024-01-10-2024-01-10 created
+==> Waiting for job/download-2024-01-10-2024-01-10 (logs: kubectl -n bdsp logs -f job/download-2024-01-10-2024-01-10)
+SUMMARY {"ok": 24}

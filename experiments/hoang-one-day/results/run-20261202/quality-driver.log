@@ -1,0 +1,124 @@
+26/12/02 05:01:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/02 05:01:47 INFO SparkContext: Running Spark version 3.5.7
+26/12/02 05:01:47 INFO SparkContext: OS info Linux, 6.18.54.1-microsoft-standard-WSL2, amd64
+26/12/02 05:01:47 INFO SparkContext: Java version 17.0.16
+26/12/02 05:01:47 INFO ResourceUtils: ==============================================================
+26/12/02 05:01:47 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/02 05:01:47 INFO ResourceUtils: ==============================================================
+26/12/02 05:01:47 INFO SparkContext: Submitted application: data-quality
+26/12/02 05:01:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/02 05:01:47 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/02 05:01:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/02 05:01:47 INFO SecurityManager: Changing view acls to: spark
+26/12/02 05:01:47 INFO SecurityManager: Changing modify acls to: spark
+26/12/02 05:01:47 INFO SecurityManager: Changing view acls groups to:
+26/12/02 05:01:47 INFO SecurityManager: Changing modify acls groups to:
+26/12/02 05:01:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/02 05:01:47 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/02 05:01:47 INFO SparkEnv: Registering MapOutputTracker
+26/12/02 05:01:47 INFO SparkEnv: Registering BlockManagerMaster
+26/12/02 05:01:47 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/02 05:01:47 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/02 05:01:47 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/02 05:01:47 INFO DiskBlockManager: Created local directory at /var/data/spark-f22d424e-5035-4a3c-9415-43cc5570359b/blockmgr-f3b07868-a9ba-4bf6-b55c-de92ddc20e32
+26/12/02 05:01:47 INFO MemoryStore: MemoryStore started with capacity 413.9 MiB
+26/12/02 05:01:47 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/02 05:01:47 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/02 05:01:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/02 05:01:48 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/02 05:01:49 INFO ExecutorPodsAllocator: Going to request 2 executors from Kubernetes for ResourceProfile Id: 0, target: 2, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/02 05:01:49 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/02 05:01:49 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/02 05:01:49 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/02 05:01:49 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/02 05:01:49 INFO NettyBlockTransferService: Server created on data-quality-f9215ea2352142b4-driver-svc.bdsp.svc 10.244.2.8:7079
+26/12/02 05:01:49 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/02 05:01:49 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, data-quality-f9215ea2352142b4-driver-svc.bdsp.svc, 7079, None)
+26/12/02 05:01:49 INFO BlockManagerMasterEndpoint: Registering block manager data-quality-f9215ea2352142b4-driver-svc.bdsp.svc:7079 with 413.9 MiB RAM, BlockManagerId(driver, data-quality-f9215ea2352142b4-driver-svc.bdsp.svc, 7079, None)
+26/12/02 05:01:49 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, data-quality-f9215ea2352142b4-driver-svc.bdsp.svc, 7079, None)
+26/12/02 05:01:49 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, data-quality-f9215ea2352142b4-driver-svc.bdsp.svc, 7079, None)
+26/12/02 05:01:52 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.2.9:45616
+26/12/02 05:01:53 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.244.4.6:55104
+26/12/02 05:01:53 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.2.9:45626) with ID 2,  ResourceProfileId 0
+26/12/02 05:01:53 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.2.9:33491 with 1048.8 MiB RAM, BlockManagerId(2, 10.244.2.9, 33491, None)
+26/12/02 05:01:53 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.244.4.6:55110) with ID 1,  ResourceProfileId 0
+26/12/02 05:01:53 INFO BlockManagerMasterEndpoint: Registering block manager 10.244.4.6:38921 with 1048.8 MiB RAM, BlockManagerId(1, 10.244.4.6, 38921, None)
+26/12/02 05:01:53 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.8
+26/12/02 05:02:17 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+## Ingestion (per raw day)
+
+| date | raw lines | rejected | duplicates (same id) | valid unique |
+|---|---|---|---|---|
+| 2024-01-10 | 5,048,176 | 0 | 0 | 5,048,176 |
+
+## Events by type
+
+| type | events | % |
+|---|---|---|
+| PushEvent | 3,175,021 | 62.89 |
+| CreateEvent | 581,434 | 11.52 |
+| PullRequestEvent | 328,449 | 6.51 |
+| IssueCommentEvent | 216,984 | 4.30 |
+| WatchEvent | 205,902 | 4.08 |
+| DeleteEvent | 127,116 | 2.52 |
+| PullRequestReviewEvent | 122,594 | 2.43 |
+| IssuesEvent | 88,893 | 1.76 |
+| PullRequestReviewCommentEvent | 75,480 | 1.50 |
+| ForkEvent | 50,793 | 1.01 |
+| ReleaseEvent | 23,924 | 0.47 |
+| PublicEvent | 15,905 | 0.32 |
+| CommitCommentEvent | 14,934 | 0.30 |
+| MemberEvent | 13,661 | 0.27 |
+| GollumEvent | 7,086 | 0.14 |
+
+## Events by hour (UTC)
+
+| date | hour | events |
+|---|---|---|
+| 2024-01-10 | 0 | 205,987 |
+| 2024-01-10 | 1 | 209,568 |
+| 2024-01-10 | 2 | 191,376 |
+| 2024-01-10 | 3 | 169,584 |
+| 2024-01-10 | 4 | 139,101 |
+| 2024-01-10 | 5 | 151,613 |
+| 2024-01-10 | 6 | 209,671 |
+| 2024-01-10 | 7 | 213,739 |
+| 2024-01-10 | 8 | 228,653 |
+| 2024-01-10 | 9 | 240,018 |
+| 2024-01-10 | 10 | 233,595 |
+| 2024-01-10 | 11 | 231,798 |
+| 2024-01-10 | 12 | 275,250 |
+| 2024-01-10 | 13 | 262,249 |
+| 2024-01-10 | 14 | 252,978 |
+| 2024-01-10 | 15 | 256,473 |
+| 2024-01-10 | 16 | 230,177 |
+| 2024-01-10 | 17 | 220,400 |
+| 2024-01-10 | 18 | 213,364 |
+| 2024-01-10 | 19 | 190,937 |
+| 2024-01-10 | 20 | 184,125 |
+| 2024-01-10 | 21 | 182,593 |
+| 2024-01-10 | 22 | 184,250 |
+| 2024-01-10 | 23 | 170,677 |
+
+## NULL rate per column (%) — only columns with NULLs
+
+| table | rows | NULL % |
+|---|---|---|
+| create_events | 581,434 | ref 30.4, description 58.8 |
+| delete_events | 127,116 | — |
+| events | 5,048,176 | org_id 68.6, org_login 68.6, payload_json 99.3 |
+| fork_events | 50,793 | — |
+| issue_comment_events | 216,984 | action 0.0, issue_number 0.0, issue_id 0.0, comment_id 0.0, author_association 0.0, body_length 0.0 |
+| issues_events | 88,893 | state_reason 60.3, issue_closed_at 61.7 |
+| pull_request_events | 328,449 | pr_closed_at 53.5, pr_merged_at 62.5, head_repo_id 0.0 |
+| pull_request_review_comment_events | 75,480 | in_reply_to_id 59.2 |
+| pull_request_review_events | 122,594 | submitted_at 0.0 |
+| push_events | 3,175,021 | — |
+| release_events | 23,924 | name 3.3, published_at 0.2 |
+
+## Rejected lines (sample)
+
+| batch_date | reason | value (first 120 chars) |
+|---|---|---|
+DATA_QUALITY_OK
+26/12/02 05:02:21 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
