@@ -1,0 +1,19 @@
+Name:               gke-bdsp-compute-3180e86a-4j9g
+Roles:              <none>
+Labels:             addon.gke.io/node-local-dns-ds-ready=true
+                    bdsp/role=compute
+                    beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=e2-standard-2
+                    beta.kubernetes.io/os=linux
+                    cloud.google.com/gke-boot-disk=pd-balanced
+                    cloud.google.com/gke-container-runtime=containerd
+--
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests          Limits
+  --------           --------          ------
+  cpu                613m (31%)        7043m (364%)
+  memory             1373768576 (21%)  6887979520 (109%)
+  ephemeral-storage  0 (0%)            0 (0%)
+  hugepages-1Gi      0 (0%)            0 (0%)
+  hugepages-2Mi      0 (0%)            0 (0%)
