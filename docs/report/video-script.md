@@ -54,11 +54,17 @@ kubectl -n bdsp get pvc
 ## Cảnh 4 — Truy vấn phân tán bằng Trino (≈ 90 s)
 **Hình:** chia đôi màn hình: terminal (trái) + Trino UI (phải).
 ```bash
-bash infra/scripts/trino-sql.sh "SELECT count(*) AS events, count(DISTINCT event_date) AS days, count(DISTINCT repo_id) AS repos, count(DISTINCT actor_id) AS actors FROM lake.curated.events"
-bash infra/scripts/trino-sql.sh "$(bash sql/hoang/render.sh sql/analytics/a04_contributor_gini_concentration.sql 2024-01-10 2024-12-25)"
+# 1) Quét trực tiếp 147M dòng (dùng approx_distinct để không chạm trần 1GB RAM mặc định của Trino 1 worker)
+bash infra/scripts/trino-sql.sh "SELECT count(*) AS events, count(DISTINCT event_date) AS days, approx_distinct(repo_id) AS repos_approx, approx_distinct(actor_id) AS actors_approx FROM lake.curated.events"
+# 2) Quét trực tiếp 147M dòng: tỉ lệ bot theo từng loại event (A9, chạy ~3–5 s, <100 MB RAM)
+bash infra/scripts/trino-sql.sh "$(bash sql/hoang/render.sh sql/analytics/a09_bot_impact_analysis.sql 2024-01-10 2024-12-25)"
+# 3) Xem bảng Gini + top 1% đã vật chất hoá đủ 30 ngày từ Spark (A4)
+bash infra/scripts/trino-sql.sh "SELECT scope, unique_actors, total_events, gini, top_1pct_share_pct FROM lake.gold.a04_contributor_gini_concentration ORDER BY total_events DESC"
 ```
-**Chỉ vào:** `147033443` event, `30` ngày; bảng Gini (toàn bộ ≈ 0,78, top 1% ≈ 45% event). Trên Trino UI: query đang chạy, số split, thời gian.
-**Lời:** "Đếm toàn bộ 147 triệu event và tính hệ số Gini mức tập trung contributor chạy trực tiếp trên bảng chi tiết, mất vài giây nhờ định dạng cột và partition pruning."
+> *Lưu ý bộ nhớ Trino:* cấu hình mặc định `infra/trino/values.yaml` giới hạn `maxMemoryPerNode=1GB` (1 worker). Tránh chạy `COUNT(DISTINCT repo_id)` + `COUNT(DISTINCT actor_id)` chính xác hoặc `a04_contributor_gini_concentration.sql` trực tiếp trên 147M dòng khi chưa nâng RAM Trino để khỏi gặp `EXCEEDED_LOCAL_MEMORY_LIMIT` lúc quay.
+
+**Chỉ vào:** `147033443` event, `30` ngày; tỉ lệ bot `22,81%` (riêng `CommitCommentEvent` `62,16%`); bảng Gini (toàn bộ non-bot `0,7826`, top 1% `45,29%` event). Trên Trino UI: query đang chạy, số split, thời gian.
+**Lời:** "Đếm toàn bộ 147 triệu event và phân tích tỉ lệ bot chạy trực tiếp trên bảng chi tiết Iceberg chỉ mất vài giây nhờ định dạng cột Parquet và partition pruning; các chỉ số nặng bộ nhớ như Gini được Spark tính sẵn vào lớp gold để Trino và Superset phục vụ tức thì."
 
 **(Tuỳ chọn, ≈ 30 s)** partition pruning:
 ```bash
