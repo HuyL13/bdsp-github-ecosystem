@@ -1,8 +1,16 @@
 # Báo cáo Kỹ thuật Bài tập lớn Big Data Storage & Processing (2026)
 
-**Chủ đề 3:** *GitHub Ecosystem Analytics — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
-**Nhóm thực hiện:** Độ (Ingestion, Data Modeling, Storage/Partitioning, GKE Operations & Analytics), Huy (Infrastructure, GKE Automation & Scalability Design), Hoàng (Analytics Specification & G7 Benchmark)  
-**Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
+**ĐẠI HỌC BÁCH KHOA HÀ NỘI — TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SoICT)**  
+**Học phần:** Big Data Storage & Processing · **Lớp / Mã học phần:** `[Điền mã học phần / mã lớp]`  
+**Giảng viên hướng dẫn:** `[Điền học vị & họ tên giảng viên]`  
+**Chủ đề 3:** *Mining the Global Open-Source Software Ecosystem — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
+**Học kỳ:** `[Điền học kỳ, vd: 2026.1]` · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
+
+| STT | Họ và tên | MSSV | Vai trò chính trong dự án |
+|---:|---|---|---|
+| 1 | `[Điền họ và tên đầy đủ — Huy]` | `[Điền MSSV]` | Hạ tầng K8s/GKE, tự động hoá, Scale-out & Fault Tolerance |
+| 2 | `[Điền họ và tên đầy đủ — Độ]` | `[Điền MSSV]` | Ingestion, Data Modeling, Storage/Partitioning, vận hành GKE & Analytics |
+| 3 | `[Điền họ và tên đầy đủ — Hoàng]` | `[Điền MSSV]` | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
 
 ---
 
@@ -150,10 +158,12 @@ Từ `10M → 50M`, throughput tăng gần 3× vì chi phí cố định của S
 
 ![Biểu đồ Scale-out vật lý và phụ](../img/scale-out.png)
 
-- **Scale-out vật lý chính thức (chạy ngược `3 → 2 → 1` node `compute`, `REPEATS=4`, bỏ lượt 1 khởi động để loại hiệu ứng cold-cache):**
-  - `1 node`: **198,0 s** (`1,00×`, 100%) → `2 nodes`: **137,4 s** (`1,44×`, 72%) → `3 nodes`: **82,1 s** (**`2,41×`**, **80% efficiency**).
+- **Scale-out vật lý chính thức (chạy ngược `3 → 2 → 1` node `compute`, `REPEATS=4`, thống nhất lấy trung vị cả 4 lượt khớp hoàn toàn với `summary.md`):**
+  - *Lý do giữ cả 4 lượt:* do chạy ngược ngay sau Data-Scale nên page cache MinIO đã ấm sẵn từ đầu (không có cấu hình nào bị cold-cache ở lượt 1; thực tế lượt 1 lại là lượt nhanh nhất của cả 3 node `79,5 s` và 2 node `115,7 s`).
+  - `1 node`: **203,5 s** (`1,00×`, 100%, biến thiên `9,5%`) → `2 nodes`: **128,7 s** (`1,58×`, **79%**, biến thiên **`19,2%` ⚠️ vượt ngưỡng 10%**) → `3 nodes`: **81,4 s** (**`2,50×`**, **83% efficiency**, biến thiên `9,4%`); cả 12/12 lượt khớp tuyệt đối checksum `9913694132953971`.
   - *Nguyên nhân không đạt lý tưởng `3,00×`:* (1) hai tầng shuffle mạng tổng cộng `860,6 MiB` cho `countDistinct(actor_id)` trên 19,83M nhóm; (2) đĩa MinIO đơn `250Gi pd-balanced` (~237 MB/s đọc `O_DIRECT`) chia sẻ cho cả 3 executor; (3) pha tuần tự trên Driver theo định luật Amdahl.
-- **Scale-out phụ trên 2 node (`1 → 2 → 4` executor, `EXEC_REQUEST_CORES=0.7`):** `219,3 s → 136,0 s (1,61×, 81%) → 132,9 s (1,65×, 41%)`. Khi vượt quá số vCPU vật lý của 2 node, hiệu năng đi ngang rõ rệt — chứng minh mở rộng theo **nút vật lý** vượt trội so với tăng mật độ executor trên cùng máy.
+  - *Giải thích bất thường tại 2 node (dao động `19,2%` và hiệu suất `79%` < `83%` ở 3 node):* (a) Stage 0 có đúng **45 task** không chia hết cho 2 (`22 + 23` task, cộng độ lệch độ dài task `3,80×` giữa ngày bận/rảnh) tạo sóng lẻ ~15 s khiến một node ngồi chờ (ghi nhận trong `top-nodes.log`: `33%` vs `63%` CPU), trong khi 3 node chia tròn `45 ÷ 3 = 15 task/node`; (b) ở 2 node, hệ thống bắt đầu gánh shuffle mạng `860,6 MiB` với tổng bộ nhớ thực thi chỉ `~2,1 GiB` sát ngưỡng GC/spill đĩa (`137,4–137,9 s` ở lượt 2–3 vs `115,7–120,0 s` ở lượt 1 & 4), còn lên 3 node (`~3,15 GiB`) vừa hết sóng lẻ vừa giảm áp lực spill/GC nên hiệu suất tăng nhẹ từ `79%` lên `83%`.
+- **Scale-out phụ trên 2 node (`1 → 2 → 4` executor, `EXEC_REQUEST_CORES=0.7`):** `219,3 s → 136,0 s (1,61×, 81%) → 132,9 s (1,65×, 41%)`. Khi vượt quá số vCPU vật lý của 2 node, hiệu năng đi ngang rõ rệt — chứng minh mở rộng theo **nút vật lý** (`3 node`: `81,4 s`) vượt trội so với tăng mật độ executor trên cùng máy (`4 exec`: `132,9 s`).
 - **Tài nguyên đo bằng `kubectl top nodes`:** các node `compute` chạy ở mức `59%–63%` CPU và `50%–66%` RAM; node `storage` ở `7%–48%` CPU và `~58%` RAM.
 
 ### 9.2 Fault Tolerance (Chi tiết: [`experiments/fault-tolerance/README.md`](../../experiments/fault-tolerance/README.md))

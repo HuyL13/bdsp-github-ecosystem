@@ -21,7 +21,7 @@ Thành viên: **Huy** · **Độ** · **Hoàng**
 | Storage Format (`JSON.gz` vs `Parquet` vs `Iceberg`) | ✅ | Gọn **15–16×**, nhanh **7,6×–71×** · [experiments/storage-format/README.md](experiments/storage-format/README.md) |
 | Partitioning (`days(created_at)` vs `(days(created_at), type)`) | ✅ | Nhanh tới **4,49×** (đánh đổi 450 file / skew 270×) · [experiments/partitioning/README.md](experiments/partitioning/README.md) |
 | Data-Scale (`10M → 50M+ → 100M+ → 147M` event) | ✅ | Tuyến tính **~1,88–1,94M event/s** · [experiments/data-scale/README.md](experiments/data-scale/README.md) |
-| Scale-out (`1 → 2 → 3` node vật lý & `1 → 2 → 4` executor) | ✅ | **`2,41×` / `80%` efficiency** (chạy ngược `3→2→1`, bỏ warmup) · [experiments/scale-out/README.md](experiments/scale-out/README.md) |
+| Scale-out (`1 → 2 → 3` node vật lý & `1 → 2 → 4` executor) | ✅ | **`2,50×` / `83%` efficiency** (chạy ngược `3→2→1`, trung vị 4 lượt khớp `summary.md`) · [experiments/scale-out/README.md](experiments/scale-out/README.md) |
 | Fault Tolerance (Kill Executor Pod × 2 & Xoá VM GCP thật × 2) | ✅ | Pod **+9–11%**; VM `Ready` lại sau **150–157s**; checksum khớp **100%** · [experiments/fault-tolerance/README.md](experiments/fault-tolerance/README.md) |
 | Execution Plan (Spark AQE + Trino `EXPLAIN ANALYZE`) | ✅ | Stage 0 = 67% CPU, 860,6 MiB shuffle; Pruning cắt **179× I/O** / **99,46% dòng** · [experiments/execution-plan/README.md](experiments/execution-plan/README.md) |
 | Báo cáo, Slide thuyết trình & Kịch bản Demo | ✅ | [report.md](docs/report/report.md) · [report.pdf](docs/report/report.pdf) · [slides.pdf](docs/report/slides.pdf) · [demo.md](docs/report/demo.md) · [video-script.md](docs/report/video-script.md) |
