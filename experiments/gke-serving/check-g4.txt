@@ -1,0 +1,72 @@
+== Nodes
+               node_id                | coordinator | state  
+--------------------------------------+-------------+--------
+ b53df497-73c4-4baf-85d0-c1780e702db3 | true        | active 
+ 91c0468a-95f8-4623-88c7-d72f119d5f4b | false       | active 
+(2 rows)
+== Schemas
+       Schema       
+--------------------
+ curated            
+ information_schema 
+ smoke              
+ system             
+(4 rows)
+== Scan lake.smoke.events
+rows = 20000
+== Tables in lake.smoke
+ Table  
+--------
+ events 
+(1 row)
+== lake.curated
+               Table                
+------------------------------------
+ create_events                      
+ delete_events                      
+ events                             
+ fork_events                        
+ ingest_runs                        
+ issue_comment_events               
+ issues_events                      
+ pull_request_events                
+ pull_request_review_comment_events 
+ pull_request_review_events         
+ push_events                        
+ rejected_lines                     
+ release_events                     
+(13 rows)
+ event_date | events  
+------------+---------
+ 2024-01-10 | 5048176 
+ 2024-01-11 | 4832063 
+ 2024-01-12 | 4766242 
+ 2024-01-13 | 3899432 
+ 2024-01-14 | 4227689 
+ 2024-01-15 | 5528300 
+ 2024-01-16 | 5357213 
+ 2024-01-24 | 5233465 
+ 2024-02-10 | 4656027 
+ 2024-02-24 | 6294263 
+ 2024-03-10 | 5287579 
+ 2024-03-24 | 3818377 
+ 2024-04-10 | 5845307 
+ 2024-04-24 | 5489200 
+ 2024-05-10 | 4831029 
+ 2024-05-24 | 4585874 
+ 2024-06-10 | 5201280 
+ 2024-06-24 | 5040710 
+ 2024-07-10 | 4991948 
+ 2024-07-24 | 4802812 
+ 2024-08-10 | 3612986 
+ 2024-08-24 | 3831041 
+ 2024-09-10 | 4913686 
+ 2024-09-24 | 5314897 
+ 2024-10-10 | 5400880 
+ 2024-10-24 | 5370354 
+ 2024-11-10 | 4522331 
+ 2024-11-24 | 4648286 
+ 2024-12-10 | 5311825 
+ 2024-12-24 | 4370171 
+(30 rows)
+G4 CHECK: PASS

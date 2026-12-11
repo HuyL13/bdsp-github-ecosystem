@@ -1,0 +1,85 @@
+==> ConfigMap job-exec-plan-capture from experiments/execution-plan/*.py
+==> SparkApplication exec-plan-capture (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward exec-plan-capture-driver 4040:4040)
+==> State: COMPLETED  (190s)
+==> Driver log (stdout of your job + errors):
+lake.curated.events (branch=null) [filters=type IS NOT NULL, type = 'ReleaseEvent', groupedBy=]
+
+(2) Filter
+Input [3]: [type#94, event_date#96, repo_id#99L]
+Condition : (isnotnull(type#94) AND (type#94 = ReleaseEvent))
+
+(3) Project
+Output [2]: [event_date#96, repo_id#99L]
+Input [3]: [type#94, event_date#96, repo_id#99L]
+
+(4) HashAggregate
+Input [2]: [event_date#96, repo_id#99L]
+Keys [2]: [event_date#96, repo_id#99L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#144L]
+Results [3]: [event_date#96, repo_id#99L, count#145L]
+
+(5) Exchange
+Input [3]: [event_date#96, repo_id#99L, count#145L]
+Arguments: hashpartitioning(event_date#96, repo_id#99L, 200), ENSURE_REQUIREMENTS, [plan_id=208]
+
+(6) HashAggregate
+Input [3]: [event_date#96, repo_id#99L, count#145L]
+Keys [2]: [event_date#96, repo_id#99L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#136L]
+Results [3]: [event_date#96, repo_id#99L, count(1)#136L AS releases#137L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [event_date#96, repo_id#99L, releases#137L]
+Arguments: isFinalPlan=false
+
+
+=== LAYOUT_A_RELEASE_EXPLAIN_END ===
+PART_PLAN_LAYOUT_A {"seconds": 13.277, "rows": 435858}
+=== LAYOUT_B_RELEASE_EXPLAIN_START ===
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- BatchScan lake.exp.events_part_b (1)
+
+
+(1) BatchScan lake.exp.events_part_b
+Output [3]: [type#158, event_date#160, repo_id#163L]
+lake.exp.events_part_b (branch=null) [filters=type IS NOT NULL, type = 'ReleaseEvent', groupedBy=]
+
+(2) Project
+Output [2]: [event_date#160, repo_id#163L]
+Input [3]: [type#158, event_date#160, repo_id#163L]
+
+(3) HashAggregate
+Input [2]: [event_date#160, repo_id#163L]
+Keys [2]: [event_date#160, repo_id#163L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#208L]
+Results [3]: [event_date#160, repo_id#163L, count#209L]
+
+(4) Exchange
+Input [3]: [event_date#160, repo_id#163L, count#209L]
+Arguments: hashpartitioning(event_date#160, repo_id#163L, 200), ENSURE_REQUIREMENTS, [plan_id=327]
+
+(5) HashAggregate
+Input [3]: [event_date#160, repo_id#163L, count#209L]
+Keys [2]: [event_date#160, repo_id#163L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#200L]
+Results [3]: [event_date#160, repo_id#163L, count(1)#200L AS releases#201L]
+
+(6) AdaptiveSparkPlan
+Output [3]: [event_date#160, repo_id#163L, releases#201L]
+Arguments: isFinalPlan=false
+
+
+=== LAYOUT_B_RELEASE_EXPLAIN_END ===
+PART_PLAN_LAYOUT_B {"seconds": 2.087, "rows": 435858}
+UI_STAGES_ALL [{"stageId": 0, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 45, "inputBytes": 1266044196, "inputRecords": 147033443, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 623302157, "shuffleWriteRecords": 37685149, "executorRunTimeMs": 169927, "taskDurationMs_min": 499, "taskDurationMs_median": 4015, "taskDurationMs_max": 15265, "skew_max_over_median": 3.8}, {"stageId": 2, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 10, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 623302157, "shuffleReadRecords": 37685149, "shuffleWriteBytes": 279081389, "shuffleWriteRecords": 24300732, "executorRunTimeMs": 64216, "taskDurationMs_min": 5604, "taskDurationMs_median": 6106, "taskDurationMs_max": 8423, "skew_max_over_median": 1.38}, {"stageId": 5, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 5, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 279081389, "shuffleReadRecords": 24300732, "shuffleWriteBytes": 325, "shuffleWriteRecords": 5, "executorRunTimeMs": 19186, "taskDurationMs_min": 2246, "taskDurationMs_median": 4139, "taskDurationMs_max": 5048, "skew_max_over_median": 1.22}, {"stageId": 9, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 325, "shuffleReadRecords": 5, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 97, "taskDurationMs_min": 251, "taskDurationMs_median": 251, "taskDurationMs_max": 251, "skew_max_over_median": 1.0}, {"stageId": 10, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 45, "inputBytes": 583707646, "inputRecords": 147033443, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 3939490, "shuffleWriteRecords": 456194, "executorRunTimeMs": 32922, "taskDurationMs_min": 188, "taskDurationMs_median": 744, "taskDurationMs_max": 2062, "skew_max_over_median": 2.77}, {"stageId": 12, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 3, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 3939490, "shuffleReadRecords": 456194, "shuffleWriteBytes": 177, "shuffleWriteRecords": 3, "executorRunTimeMs": 976, "taskDurationMs_min": 360, "taskDurationMs_median": 368, "taskDurationMs_max": 396, "skew_max_over_median": 1.08}, {"stageId": 15, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 177, "shuffleReadRecords": 3, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 36, "taskDurationMs_min": 169, "taskDurationMs_median": 169, "taskDurationMs_max": 169, "skew_max_over_median": 1.0}, {"stageId": 16, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 8, "inputBytes": 3298565, "inputRecords": 797458, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 3472892, "shuffleWriteRecords": 435858, "executorRunTimeMs": 2811, "taskDurationMs_min": 211, "taskDurationMs_median": 382, "taskDurationMs_max": 565, "skew_max_over_median": 1.48}, {"stageId": 18, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 3, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 3472892, "shuffleReadRecords": 435858, "shuffleWriteBytes": 177, "shuffleWriteRecords": 3, "executorRunTimeMs": 627, "taskDurationMs_min": 254, "taskDurationMs_median": 264, "taskDurationMs_max": 285, "skew_max_over_median": 1.08}, {"stageId": 21, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 177, "shuffleReadRecords": 3, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 20, "taskDurationMs_min": 56, "taskDurationMs_median": 56, "taskDurationMs_max": 56, "skew_max_over_median": 1.0}]
+EXECUTION_PLAN_OK

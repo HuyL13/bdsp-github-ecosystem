@@ -1,0 +1,10 @@
+query,seconds,rows
+a01_volume_by_day_type,117.64,450
+a02_core_type_trends,122.7,30
+a03_repo_growth_trajectories,132.62,526
+a04_contributor_gini_concentration,175.51,7
+a05_issue_pr_relationship,66.34,50
+a06_temporal_hour_and_dow,53.3,31
+a07_anomalous_repo_growth,162.81,50
+a08_community_diversity_retention,198.38,50
+a09_bot_impact_analysis,187.88,18

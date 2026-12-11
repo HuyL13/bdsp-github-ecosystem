@@ -1,0 +1,369 @@
+=== 2026-12-11T01:45:44Z ===
+NAME                             CPU(cores)   CPU(%)      MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1113m        57%         4248Mi          70%         
+gke-bdsp-compute-3180e86a-4j9g   1136m        58%         4021Mi          66%         
+gke-bdsp-storage-ab6e53e4-rn8m   221m         11%         3528Mi          58%         
+gke-bdsp-compute-3180e86a-cdjw   <unknown>    <unknown>   <unknown>       <unknown>   
+=== 2026-12-11T01:46:16Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   206m         10%      1817Mi          30%         
+gke-bdsp-compute-3180e86a-4j9g   261m         13%      1556Mi          25%         
+gke-bdsp-compute-3180e86a-cdjw   1577m        81%      803Mi           13%         
+gke-bdsp-storage-ab6e53e4-rn8m   136m         7%       3061Mi          50%         
+=== 2026-12-11T01:46:48Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   382m         19%      2108Mi          34%         
+gke-bdsp-compute-3180e86a-4j9g   725m         37%      1875Mi          31%         
+gke-bdsp-compute-3180e86a-cdjw   822m         42%      1121Mi          18%         
+gke-bdsp-storage-ab6e53e4-rn8m   936m         48%      3496Mi          58%         
+=== 2026-12-11T01:47:21Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1115m        57%      3859Mi          64%         
+gke-bdsp-compute-3180e86a-4j9g   963m         49%      3627Mi          60%         
+gke-bdsp-compute-3180e86a-cdjw   1229m        63%      2929Mi          48%         
+gke-bdsp-storage-ab6e53e4-rn8m   674m         34%      3548Mi          58%         
+=== 2026-12-11T01:47:55Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1221m        63%      4006Mi          66%         
+gke-bdsp-compute-3180e86a-4j9g   1156m        59%      3761Mi          62%         
+gke-bdsp-compute-3180e86a-cdjw   1207m        62%      3070Mi          50%         
+gke-bdsp-storage-ab6e53e4-rn8m   362m         18%      3582Mi          59%         
+=== 2026-12-11T01:48:28Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1022m        52%      1827Mi          30%         
+gke-bdsp-compute-3180e86a-4j9g   1246m        64%      1604Mi          26%         
+gke-bdsp-compute-3180e86a-cdjw   917m         47%      848Mi           14%         
+gke-bdsp-storage-ab6e53e4-rn8m   200m         10%      3132Mi          51%         
+=== 2026-12-11T01:49:01Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   110m         5%       1823Mi          30%         
+gke-bdsp-compute-3180e86a-4j9g   458m         23%      1596Mi          26%         
+gke-bdsp-compute-3180e86a-cdjw   92m          4%       858Mi           14%         
+gke-bdsp-storage-ab6e53e4-rn8m   439m         22%      3304Mi          54%         
+=== 2026-12-11T01:49:33Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   743m         38%      2352Mi          39%         
+gke-bdsp-compute-3180e86a-4j9g   553m         28%      2071Mi          34%         
+gke-bdsp-compute-3180e86a-cdjw   896m         46%      1478Mi          24%         
+gke-bdsp-storage-ab6e53e4-rn8m   1219m        63%      3595Mi          59%         
+=== 2026-12-11T01:50:05Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1215m        62%      4143Mi          68%         
+gke-bdsp-compute-3180e86a-4j9g   1243m        64%      3962Mi          65%         
+gke-bdsp-compute-3180e86a-cdjw   1249m        64%      3255Mi          54%         
+gke-bdsp-storage-ab6e53e4-rn8m   241m         12%      3653Mi          60%         
+=== 2026-12-11T01:50:37Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   492m         25%      1813Mi          30%         
+gke-bdsp-compute-3180e86a-4j9g   664m         34%      1603Mi          26%         
+gke-bdsp-compute-3180e86a-cdjw   399m         20%      942Mi           15%         
+gke-bdsp-storage-ab6e53e4-rn8m   236m         12%      3207Mi          53%         
+=== 2026-12-11T01:51:10Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   445m         23%      2098Mi          34%         
+gke-bdsp-compute-3180e86a-4j9g   874m         45%      1881Mi          31%         
+gke-bdsp-compute-3180e86a-cdjw   421m         21%      1220Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   953m         49%      3575Mi          59%         
+=== 2026-12-11T01:51:43Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1039m        53%      3704Mi          61%         
+gke-bdsp-compute-3180e86a-4j9g   1080m        55%      3010Mi          49%         
+gke-bdsp-compute-3180e86a-cdjw   1034m        53%      2757Mi          45%         
+gke-bdsp-storage-ab6e53e4-rn8m   730m         37%      3632Mi          60%         
+=== 2026-12-11T01:52:16Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1174m        60%      3991Mi          66%         
+gke-bdsp-compute-3180e86a-4j9g   1210m        62%      3793Mi          62%         
+gke-bdsp-compute-3180e86a-cdjw   1171m        60%      3096Mi          51%         
+gke-bdsp-storage-ab6e53e4-rn8m   405m         20%      3586Mi          59%         
+=== 2026-12-11T01:52:48Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1075m        55%      4186Mi          69%         
+gke-bdsp-compute-3180e86a-4j9g   1187m        61%      3953Mi          65%         
+gke-bdsp-compute-3180e86a-cdjw   1126m        58%      3291Mi          54%         
+gke-bdsp-storage-ab6e53e4-rn8m   449m         23%      2859Mi          47%         
+=== 2026-12-11T01:53:20Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   414m         21%      1818Mi          30%         
+gke-bdsp-compute-3180e86a-4j9g   382m         19%      1641Mi          27%         
+gke-bdsp-compute-3180e86a-cdjw   278m         14%      952Mi           15%         
+gke-bdsp-storage-ab6e53e4-rn8m   195m         10%      2406Mi          39%         
+=== 2026-12-11T01:53:53Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   405m         20%      2112Mi          35%         
+gke-bdsp-compute-3180e86a-4j9g   764m         39%      1896Mi          31%         
+gke-bdsp-compute-3180e86a-cdjw   432m         22%      1235Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   775m         40%      2723Mi          45%         
+=== 2026-12-11T01:54:27Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   1199m        62%      3987Mi          66%         
+gke-bdsp-compute-3180e86a-4j9g   1150m        59%      3777Mi          62%         
+gke-bdsp-compute-3180e86a-cdjw   1222m        63%      3171Mi          52%         
+gke-bdsp-storage-ab6e53e4-rn8m   346m         17%      3234Mi          53%         
+=== 2026-12-11T01:55:35Z ===
+error: Metrics API not available
+=== 2026-12-11T01:56:26Z ===
+error: Metrics API not available
+=== 2026-12-11T01:56:58Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   71m          3%       1661Mi          27%         
+gke-bdsp-compute-3180e86a-4j9g   96m          4%       1690Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   110m         5%       1201Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   120m         6%       2842Mi          47%         
+=== 2026-12-11T01:57:36Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-3j98   84m          4%       1665Mi          27%         
+gke-bdsp-compute-3180e86a-4j9g   116m         6%       1698Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   82m          4%       1198Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   143m         7%       2848Mi          47%         
+=== 2026-12-11T01:58:18Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   119m         6%       1698Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   83m          4%       1200Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   120m         6%       2848Mi          47%         
+=== 2026-12-11T01:59:07Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   98m          5%       1696Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   111m         5%       1202Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   110m         5%       2742Mi          45%         
+=== 2026-12-11T01:59:39Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   746m         38%      1985Mi          32%         
+gke-bdsp-compute-3180e86a-cdjw   488m         25%      1499Mi          24%         
+gke-bdsp-storage-ab6e53e4-rn8m   849m         43%      3061Mi          50%         
+=== 2026-12-11T02:00:11Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1226m        63%      3841Mi          63%         
+gke-bdsp-compute-3180e86a-cdjw   1238m        64%      3380Mi          56%         
+gke-bdsp-storage-ab6e53e4-rn8m   253m         13%      3263Mi          54%         
+=== 2026-12-11T02:00:52Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1168m        60%      3857Mi          64%         
+gke-bdsp-compute-3180e86a-cdjw   1251m        64%      3479Mi          57%         
+gke-bdsp-storage-ab6e53e4-rn8m   274m         14%      3343Mi          55%         
+=== 2026-12-11T02:01:25Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1163m        60%      4035Mi          66%         
+gke-bdsp-compute-3180e86a-cdjw   1176m        60%      3548Mi          58%         
+gke-bdsp-storage-ab6e53e4-rn8m   152m         7%       3350Mi          55%         
+=== 2026-12-11T02:01:58Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   572m         29%      1773Mi          29%         
+gke-bdsp-compute-3180e86a-cdjw   376m         19%      1211Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   169m         8%       2886Mi          47%         
+=== 2026-12-11T02:02:29Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   780m         40%      2012Mi          33%         
+gke-bdsp-compute-3180e86a-cdjw   501m         25%      1488Mi          24%         
+gke-bdsp-storage-ab6e53e4-rn8m   1308m        67%      3344Mi          55%         
+=== 2026-12-11T02:03:02Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1062m        55%      3569Mi          59%         
+gke-bdsp-compute-3180e86a-cdjw   1135m        58%      2610Mi          43%         
+gke-bdsp-storage-ab6e53e4-rn8m   659m         34%      2642Mi          43%         
+=== 2026-12-11T02:03:34Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1212m        62%      3900Mi          64%         
+gke-bdsp-compute-3180e86a-cdjw   1260m        65%      3319Mi          55%         
+gke-bdsp-storage-ab6e53e4-rn8m   259m         13%      3149Mi          52%         
+=== 2026-12-11T02:04:08Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1121m        58%      3920Mi          65%         
+gke-bdsp-compute-3180e86a-cdjw   1234m        63%      3352Mi          55%         
+gke-bdsp-storage-ab6e53e4-rn8m   240m         12%      3157Mi          52%         
+=== 2026-12-11T02:04:42Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   914m         47%      1721Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   959m         49%      1213Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   205m         10%      2732Mi          45%         
+=== 2026-12-11T02:05:14Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   494m         25%      1730Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   295m         15%      1332Mi          22%         
+gke-bdsp-storage-ab6e53e4-rn8m   700m         36%      3015Mi          50%         
+=== 2026-12-11T02:05:46Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   645m         33%      2203Mi          36%         
+gke-bdsp-compute-3180e86a-cdjw   1227m        63%      1733Mi          28%         
+gke-bdsp-storage-ab6e53e4-rn8m   873m         45%      3155Mi          52%         
+=== 2026-12-11T02:06:19Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1294m        67%      3882Mi          64%         
+gke-bdsp-compute-3180e86a-cdjw   1323m        68%      3285Mi          54%         
+gke-bdsp-storage-ab6e53e4-rn8m   229m         11%      3157Mi          52%         
+=== 2026-12-11T02:06:51Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1143m        59%      3895Mi          64%         
+gke-bdsp-compute-3180e86a-cdjw   1221m        63%      3350Mi          55%         
+gke-bdsp-storage-ab6e53e4-rn8m   268m         13%      3215Mi          53%         
+=== 2026-12-11T02:07:24Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1144m        59%      4022Mi          66%         
+gke-bdsp-compute-3180e86a-cdjw   1179m        61%      3366Mi          55%         
+gke-bdsp-storage-ab6e53e4-rn8m   325m         16%      3214Mi          53%         
+=== 2026-12-11T02:07:56Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1203m        62%      4046Mi          67%         
+gke-bdsp-compute-3180e86a-cdjw   1254m        64%      3542Mi          58%         
+gke-bdsp-storage-ab6e53e4-rn8m   153m         7%       3213Mi          53%         
+=== 2026-12-11T02:08:30Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   526m         27%      1730Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   707m         36%      1207Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   176m         9%       2773Mi          46%         
+=== 2026-12-11T02:09:03Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   885m         45%      2008Mi          33%         
+gke-bdsp-compute-3180e86a-cdjw   460m         23%      1448Mi          24%         
+gke-bdsp-storage-ab6e53e4-rn8m   1070m        55%      3159Mi          52%         
+=== 2026-12-11T02:09:36Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1013m        52%      3758Mi          62%         
+gke-bdsp-compute-3180e86a-cdjw   1111m        57%      2509Mi          41%         
+gke-bdsp-storage-ab6e53e4-rn8m   641m         33%      3106Mi          51%         
+=== 2026-12-11T02:10:08Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1137m        58%      3871Mi          64%         
+gke-bdsp-compute-3180e86a-cdjw   1301m        67%      3312Mi          54%         
+gke-bdsp-storage-ab6e53e4-rn8m   265m         13%      3116Mi          51%         
+=== 2026-12-11T02:10:40Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1182m        61%      4037Mi          67%         
+gke-bdsp-compute-3180e86a-cdjw   1298m        67%      3585Mi          59%         
+gke-bdsp-storage-ab6e53e4-rn8m   221m         11%      3235Mi          53%         
+=== 2026-12-11T02:11:12Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   495m         25%      1735Mi          28%         
+gke-bdsp-compute-3180e86a-cdjw   597m         30%      1214Mi          20%         
+gke-bdsp-storage-ab6e53e4-rn8m   181m         9%       2788Mi          46%         
+=== 2026-12-11T02:11:45Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   238m         12%      1780Mi          29%         
+gke-bdsp-compute-3180e86a-cdjw   160m         8%       1147Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   204m         10%      2831Mi          46%         
+=== 2026-12-11T02:12:17Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   125m         6%       1790Mi          29%         
+gke-bdsp-compute-3180e86a-cdjw   98m          5%       1157Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   129m         6%       2828Mi          46%         
+=== 2026-12-11T02:12:50Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   108m         5%       1784Mi          29%         
+gke-bdsp-compute-3180e86a-cdjw   98m          5%       1160Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   232m         12%      2785Mi          46%         
+=== 2026-12-11T02:13:22Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   128m         6%       1796Mi          29%         
+gke-bdsp-compute-3180e86a-cdjw   77m          3%       1156Mi          19%         
+gke-bdsp-storage-ab6e53e4-rn8m   104m         5%       2782Mi          46%         
+=== 2026-12-11T02:13:55Z ===
+NAME                             CPU(cores)   CPU(%)      MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   118m         6%          1789Mi          29%         
+gke-bdsp-storage-ab6e53e4-rn8m   128m         6%          2790Mi          46%         
+gke-bdsp-compute-3180e86a-cdjw   <unknown>    <unknown>   <unknown>       <unknown>   
+=== 2026-12-11T02:14:29Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   132m         6%       1796Mi          29%         
+gke-bdsp-storage-ab6e53e4-rn8m   101m         5%       2792Mi          46%         
+=== 2026-12-11T02:15:01Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   546m         28%      1980Mi          32%         
+gke-bdsp-storage-ab6e53e4-rn8m   139m         7%       2799Mi          46%         
+=== 2026-12-11T02:15:33Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   595m         30%      2146Mi          35%         
+gke-bdsp-storage-ab6e53e4-rn8m   1392m        72%      3260Mi          54%         
+=== 2026-12-11T02:16:05Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1356m        70%      3858Mi          64%         
+gke-bdsp-storage-ab6e53e4-rn8m   303m         15%      3516Mi          58%         
+=== 2026-12-11T02:16:38Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1198m        62%      3921Mi          65%         
+gke-bdsp-storage-ab6e53e4-rn8m   197m         10%      3356Mi          55%         
+=== 2026-12-11T02:17:11Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1076m        55%      3946Mi          65%         
+gke-bdsp-storage-ab6e53e4-rn8m   282m         14%      3438Mi          57%         
+=== 2026-12-11T02:17:43Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1098m        56%      4047Mi          67%         
+gke-bdsp-storage-ab6e53e4-rn8m   266m         13%      3388Mi          56%         
+=== 2026-12-11T02:18:15Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1189m        61%      4067Mi          67%         
+gke-bdsp-storage-ab6e53e4-rn8m   145m         7%       3395Mi          56%         
+=== 2026-12-11T02:18:47Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1112m        57%      4112Mi          68%         
+gke-bdsp-storage-ab6e53e4-rn8m   174m         9%       3390Mi          56%         
+=== 2026-12-11T02:19:20Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   497m         25%      1886Mi          31%         
+gke-bdsp-storage-ab6e53e4-rn8m   176m         9%       2942Mi          48%         
+=== 2026-12-11T02:19:52Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   615m         31%      2074Mi          34%         
+gke-bdsp-storage-ab6e53e4-rn8m   1382m        71%      3378Mi          56%         
+=== 2026-12-11T02:20:24Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1323m        68%      3896Mi          64%         
+gke-bdsp-storage-ab6e53e4-rn8m   309m         16%      3378Mi          56%         
+=== 2026-12-11T02:20:58Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1159m        60%      3928Mi          65%         
+gke-bdsp-storage-ab6e53e4-rn8m   199m         10%      3388Mi          56%         
+=== 2026-12-11T02:21:30Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1121m        58%      3974Mi          65%         
+gke-bdsp-storage-ab6e53e4-rn8m   234m         12%      3336Mi          55%         
+=== 2026-12-11T02:22:03Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1078m        55%      3970Mi          65%         
+gke-bdsp-storage-ab6e53e4-rn8m   223m         11%      3429Mi          56%         
+=== 2026-12-11T02:22:35Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1245m        64%      4200Mi          69%         
+gke-bdsp-storage-ab6e53e4-rn8m   238m         12%      3389Mi          56%         
+=== 2026-12-11T02:23:07Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1112m        57%      4420Mi          73%         
+gke-bdsp-storage-ab6e53e4-rn8m   158m         8%       3385Mi          56%         
+=== 2026-12-11T02:23:40Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   700m         36%      2023Mi          33%         
+gke-bdsp-storage-ab6e53e4-rn8m   792m         41%      2630Mi          43%         
+=== 2026-12-11T02:24:12Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   939m         48%      3456Mi          57%         
+gke-bdsp-storage-ab6e53e4-rn8m   928m         48%      2837Mi          47%         
+=== 2026-12-11T02:24:45Z ===
+Unable to connect to the server: dial tcp 107.178.208.25:443: i/o timeout
+=== 2026-12-11T02:25:50Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1068m        55%      3993Mi          66%         
+gke-bdsp-storage-ab6e53e4-rn8m   195m         10%      3279Mi          54%         
+=== 2026-12-11T02:26:22Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1158m        60%      4115Mi          68%         
+gke-bdsp-storage-ab6e53e4-rn8m   264m         13%      3356Mi          55%         
+=== 2026-12-11T02:26:55Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1172m        60%      4106Mi          68%         
+gke-bdsp-storage-ab6e53e4-rn8m   129m         6%       3351Mi          55%         
+=== 2026-12-11T02:27:27Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1128m        58%      4158Mi          69%         
+gke-bdsp-storage-ab6e53e4-rn8m   229m         11%      2910Mi          48%         
+=== 2026-12-11T02:28:09Z ===
+Unable to connect to the server: dial tcp 107.178.208.25:443: i/o timeout
+=== 2026-12-11T02:29:15Z ===
+Unable to connect to the server: dial tcp 107.178.208.25:443: i/o timeout
+=== 2026-12-11T02:30:20Z ===
+Unable to connect to the server: dial tcp 107.178.208.25:443: connect: network is unreachable
+=== 2026-12-11T02:30:50Z ===
+Unable to connect to the server: dial tcp 107.178.208.25:443: connect: network is unreachable
+=== 2026-12-11T02:31:20Z ===
+NAME                             CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+gke-bdsp-compute-3180e86a-4j9g   1183m        61%      4174Mi          69%         
+gke-bdsp-storage-ab6e53e4-rn8m   138m         7%       3356Mi          55%         

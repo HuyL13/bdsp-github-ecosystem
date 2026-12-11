@@ -1,0 +1,42 @@
+==> ConfigMap job-verify-cohorts from experiments/data-scale/*.py
+==> SparkApplication verify-cohorts (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward verify-cohorts-driver 4040:4040)
+==> State: COMPLETED  (272s)
+==> Driver log (stdout of your job + errors):
+COHORT_SNAPSHOT {"snapshot_id": 5251356623844230468, "committed_at": "2026-12-10 12:55:21.939000"}
+CUMDAY  1 2024-01-10 day_rows=5048176 cum_rows=5048176
+CUMDAY  2 2024-01-11 day_rows=4832063 cum_rows=9880239
+CUMDAY  3 2024-01-12 day_rows=4766242 cum_rows=14646481
+CUMDAY  4 2024-01-13 day_rows=3899432 cum_rows=18545913
+CUMDAY  5 2024-01-14 day_rows=4227689 cum_rows=22773602
+CUMDAY  6 2024-01-15 day_rows=5528300 cum_rows=28301902
+CUMDAY  7 2024-01-16 day_rows=5357213 cum_rows=33659115
+CUMDAY  8 2024-01-24 day_rows=5233465 cum_rows=38892580
+CUMDAY  9 2024-02-10 day_rows=4656027 cum_rows=43548607
+CUMDAY 10 2024-02-24 day_rows=6294263 cum_rows=49842870
+CUMDAY 11 2024-03-10 day_rows=5287579 cum_rows=55130449
+CUMDAY 12 2024-03-24 day_rows=3818377 cum_rows=58948826
+CUMDAY 13 2024-04-10 day_rows=5845307 cum_rows=64794133
+CUMDAY 14 2024-04-24 day_rows=5489200 cum_rows=70283333
+CUMDAY 15 2024-05-10 day_rows=4831029 cum_rows=75114362
+CUMDAY 16 2024-05-24 day_rows=4585874 cum_rows=79700236
+CUMDAY 17 2024-06-10 day_rows=5201280 cum_rows=84901516
+CUMDAY 18 2024-06-24 day_rows=5040710 cum_rows=89942226
+CUMDAY 19 2024-07-10 day_rows=4991948 cum_rows=94934174
+CUMDAY 20 2024-07-24 day_rows=4802812 cum_rows=99736986
+CUMDAY 21 2024-08-10 day_rows=3612986 cum_rows=103349972
+CUMDAY 22 2024-08-24 day_rows=3831041 cum_rows=107181013
+CUMDAY 23 2024-09-10 day_rows=4913686 cum_rows=112094699
+CUMDAY 24 2024-09-24 day_rows=5314897 cum_rows=117409596
+CUMDAY 25 2024-10-10 day_rows=5400880 cum_rows=122810476
+CUMDAY 26 2024-10-24 day_rows=5370354 cum_rows=128180830
+CUMDAY 27 2024-11-10 day_rows=4522331 cum_rows=132703161
+CUMDAY 28 2024-11-24 day_rows=4648286 cum_rows=137351447
+CUMDAY 29 2024-12-10 day_rows=5311825 cum_rows=142663272
+CUMDAY 30 2024-12-24 day_rows=4370171 cum_rows=147033443
+COHORT {"cohort": "10M", "start": "2024-01-10", "end_exclusive": "2024-01-12", "days": 2, "events": 9880239, "repos": 1443927, "actors": 1077456, "files": 2, "bytes": 306825675, "mib": 292.6}
+COHORT {"cohort": "10M+", "start": "2024-01-10", "end_exclusive": "2024-01-13", "days": 3, "events": 14646481, "repos": 1886940, "actors": 1371541, "files": 3, "bytes": 441495149, "mib": 421.0}
+COHORT {"cohort": "50M", "start": "2024-01-10", "end_exclusive": "2024-03-11", "days": 11, "events": 55130449, "repos": 5037216, "actors": 3224630, "files": 11, "bytes": 1480122907, "mib": 1411.6}
+COHORT {"cohort": "100M", "start": "2024-01-10", "end_exclusive": "2024-08-11", "days": 21, "events": 103349972, "repos": 9971082, "actors": 5787455, "files": 21, "bytes": 2959129912, "mib": 2822.0}
+COHORT {"cohort": "147M", "start": "2024-01-10", "end_exclusive": "2024-12-25", "days": 30, "events": 147033443, "repos": 14388270, "actors": 7821015, "files": 30, "bytes": 4303219746, "mib": 4103.9}
+COHORTS_OK

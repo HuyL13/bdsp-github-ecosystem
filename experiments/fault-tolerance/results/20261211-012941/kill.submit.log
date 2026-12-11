@@ -1,0 +1,3 @@
+==> ConfigMap job-fault-kill from spark-jobs/analytics/*.py
+==> SparkApplication fault-kill (executors=3 x 1c/2g, driver=1g)
+Submitted. Follow: kubectl -n bdsp logs -f fault-kill-driver

@@ -190,21 +190,26 @@ def process_day(spark, raw_root, day, ns):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="YYYY-MM-DD (same as --start X --end X)")
+    ap.add_argument("--dates", help="Comma-separated YYYY-MM-DD list (for non-contiguous sample days)")
     ap.add_argument("--start")
     ap.add_argument("--end")
     ap.add_argument("--raw", default="s3a://raw/gharchive")
     ap.add_argument("--namespace", default="lake.curated")
     a = ap.parse_args(argv)
-    start = date.fromisoformat(a.date or a.start)
-    end = date.fromisoformat(a.date or a.end or a.start)
+    if a.dates:
+        days = [date.fromisoformat(s.strip()) for s in a.dates.split(",") if s.strip()]
+    else:
+        start = date.fromisoformat(a.date or a.start)
+        end = date.fromisoformat(a.date or a.end or a.start)
+        days, d = [], start
+        while d <= end:
+            days.append(d)
+            d += timedelta(days=1)
 
     spark = get_spark("parse-events")
     spark.sparkContext.setLogLevel("WARN")
     spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {a.namespace}")
-    out, d = [], start
-    while d <= end:
-        out.append(process_day(spark, a.raw, d, a.namespace))
-        d += timedelta(days=1)
+    out = [process_day(spark, a.raw, d, a.namespace) for d in days]
     print("PARSE_EVENTS_OK", flush=True)
     return out
 
