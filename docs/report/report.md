@@ -1,8 +1,8 @@
 # Báo cáo Kỹ thuật Bài tập lớn Big Data Storage & Processing (2026)
 
 **ĐẠI HỌC BÁCH KHOA HÀ NỘI — TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SoICT)**  
-**Học phần:** Big Data Storage & Processing · **Lớp / Mã học phần:** IT4931 · Mã lớp: `[Điền mã lớp]`  
-**Giảng viên hướng dẫn:** `[Điền học vị & họ tên giảng viên]`  
+**Học phần:** Big Data Storage & Processing · **Mã học phần:** IT4931  
+**Giảng viên hướng dẫn:** Nguyễn Bình Minh  
 **Chủ đề 3:** *Mining the Global Open-Source Software Ecosystem — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
 **Học kỳ:** 2026.1 · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
 
