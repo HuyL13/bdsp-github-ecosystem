@@ -1,0 +1,21 @@
+==> ConfigMap job-part-build-b from experiments/partitioning/*.py
+==> SparkApplication part-build-b (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward part-build-b-driver 4040:4040)
+==> State: FAILED  (622s)
+==> Driver log (stdout of your job + errors):
+Traceback (most recent call last):
+  File "/opt/bdsp/app/bench_partitioning.py", line 186, in <module>
+    main()
+  File "/opt/bdsp/app/bench_partitioning.py", line 166, in main
+    build_layout_b(spark)
+  File "/opt/bdsp/app/bench_partitioning.py", line 86, in build_layout_b
+    print("PART_BUILD " + json.dumps({
+  File "/usr/lib/python3.10/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+  File "/usr/lib/python3.10/json/encoder.py", line 199, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.10/json/encoder.py", line 257, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Decimal is not JSON serializable

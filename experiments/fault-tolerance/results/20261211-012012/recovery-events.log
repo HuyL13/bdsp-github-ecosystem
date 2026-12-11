@@ -1,0 +1,3 @@
+26/12/10 18:25:17 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/10 18:25:18 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/10 18:28:18 ERROR TaskSchedulerImpl: Lost executor 1 on 10.36.1.5: The executor with ID 1 (registered at 1796927125223 ms) was not found in the cluster at the polling time (1796927297802 ms) which is after the accepted detect delta time (30000 ms) configured by `spark.kubernetes.executor.missingPodDetectDelta`. The executor may have been deleted but the driver missed the deletion event. Marking this executor as failed.
