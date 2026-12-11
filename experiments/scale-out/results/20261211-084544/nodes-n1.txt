@@ -1,0 +1,3 @@
+NAME                             STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP     OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-bdsp-compute-3180e86a-4j9g   Ready    <none>   73m   v1.36.4-gke.2377003   10.128.0.27   34.10.102.224   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+gke-bdsp-storage-ab6e53e4-rn8m   Ready    <none>   72m   v1.36.4-gke.2377003   10.128.0.28   136.71.213.88   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7

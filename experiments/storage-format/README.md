@@ -3,8 +3,10 @@
 So sánh 3 định dạng lưu trữ trên **cùng tập dữ liệu tuần liên tục `2024-01-10..2024-01-16`** (`33.659.115` event hợp lệ sau khử trùng; `33.659.149` dòng raw gồm 34 dòng trùng `id`, 168 file giờ) chạy trên cụm GKE `bdsp` (`1 storage + 3 compute` × `e2-standard-2`, serving tắt, `--driver-node storage --executors 3`, mỗi định dạng **3 lượt submit SparkApplication độc lập**):
 
 - **Raw `JSON.gz`:** 168 file gốc `s3a://raw/gharchive/2024/01/{10..16}/*.json.gz` (nén gzip, không splittable, không có metadata partition/column pruning).
-- **Parquet (`zstd`):** bảng Parquet thuần phân vùng `partitionBy("event_date")`, nén `zstd`, sắp xếp theo `(created_at, id)` tại `s3a://warehouse/exp_storage_format/parquet_events_week1` (không lưu `payload_json`).
-- **Iceberg (`Parquet zstd`):** bảng lakehouse chính thức `lake.curated.events` (phân vùng ẩn `days(created_at)`, nén `zstd`, kèm `payload_json`, JDBC catalog + manifest metadata).
+- **Parquet (`zstd`):** bảng Parquet thuần phân vùng `partitionBy("event_date")`, nén `zstd`, sắp xếp theo `(created_at, id)` tại `s3a://warehouse/exp_storage_format/parquet_events_week1` (**không có cột `payload_json`**).
+- **Iceberg (`Parquet zstd`):** bảng lakehouse chính thức `lake.curated.events` (phân vùng ẩn `days(created_at)`, nén `zstd`, **có lưu cột `payload_json`** cho loại event hiếm, JDBC catalog + manifest metadata).
+
+> **Lưu ý về so sánh dung lượng:** bảng Parquet thuần trong thí nghiệm này **không lưu cột `payload_json`**, trong khi bảng Iceberg `lake.curated.events` **có lưu cột `payload_json`** (cho ~0,7% event loại hiếm như `MemberEvent`, `GollumEvent`, `CommitCommentEvent`). Do đó chênh lệch ~30,6 MiB (~3,5%) giữa Iceberg (`901,1 MiB`) và Parquet (`870,5 MiB`) chủ yếu đến từ cột `payload_json` này (không phải overhead của định dạng Iceberg). Các truy vấn benchmark (`q1`–`q4`) đều không đọc cột `payload_json` (column pruning).
 
 ## 1. Dung lượng lưu trữ & Thời gian ETL
 

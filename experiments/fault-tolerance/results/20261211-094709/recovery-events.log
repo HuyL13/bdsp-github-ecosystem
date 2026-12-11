@@ -1,0 +1,4 @@
+26/12/11 02:50:58 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/11 02:50:58 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/11 02:55:43 ERROR TaskSchedulerImpl: Lost executor 1 on 10.36.1.6: 
+26/12/11 02:55:43 WARN TaskSetManager: Lost task 42.0 in stage 13.0 (TID 105) (10.36.1.6 executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: 

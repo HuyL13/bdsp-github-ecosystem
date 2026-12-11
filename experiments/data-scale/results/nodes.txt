@@ -1,0 +1,5 @@
+NAME                             STATUS   ROLES    AGE     VERSION               INTERNAL-IP   EXTERNAL-IP       OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME    ROLE
+gke-bdsp-compute-3180e86a-3j98   Ready    <none>   2m48s   v1.36.4-gke.2377003   10.128.0.25   146.148.111.119   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-compute-3180e86a-4j9g   Ready    <none>   2m46s   v1.36.4-gke.2377003   10.128.0.27   34.10.102.224     Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-compute-3180e86a-cdjw   Ready    <none>   2m39s   v1.36.4-gke.2377003   10.128.0.26   34.45.88.173      Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   compute
+gke-bdsp-storage-ab6e53e4-rn8m   Ready    <none>   105s    v1.36.4-gke.2377003   10.128.0.28   136.71.213.88     Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7   storage

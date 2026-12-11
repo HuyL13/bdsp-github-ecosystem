@@ -45,7 +45,7 @@ if [[ "${KILL_MODE:-pod}" == node ]]; then
   (
     t0=$(date +%s); seen_down=0; echo "elapsed_s,status" > "$OUT/node-timeline.csv"
     while (( $(date +%s) - t0 < 1200 )); do
-      st=$(kubectl get node "$vnode" --no-headers 2>/dev/null | awk '{print $2}'); st=${st:-Absent}
+      st=$(kubectl get node "$vnode" --no-headers 2>/dev/null | awk '{print $2}' || true); st=${st:-Absent}
       echo "$(( $(date +%s) - t0 )),$st" >> "$OUT/node-timeline.csv"
       if [[ "$st" != Ready ]]; then seen_down=1; elif (( seen_down )); then break; fi
       sleep 5
