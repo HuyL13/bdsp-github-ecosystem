@@ -40,6 +40,21 @@ nodes_before=$(kubectl get nodes --no-headers | wc -l)
 if [[ "${KILL_MODE:-pod}" == node ]]; then
   : "${GCP_PROJECT:?set GCP_PROJECT for KILL_MODE=node}"
   echo "$(date -u +%FT%TZ) deleting VM $vnode (hosts executor $victim)" | tee "$OUT/kill.txt"
+  # Background watcher, timed from the kill: when Kubernetes sees the node go NotReady/disappear and when the
+  # recreated VM (same name, managed instance group) is Ready again. Writes node-timeline.csv + node-recovery.txt.
+  (
+    t0=$(date +%s); seen_down=0; echo "elapsed_s,status" > "$OUT/node-timeline.csv"
+    while (( $(date +%s) - t0 < 1200 )); do
+      st=$(kubectl get node "$vnode" --no-headers 2>/dev/null | awk '{print $2}'); st=${st:-Absent}
+      echo "$(( $(date +%s) - t0 )),$st" >> "$OUT/node-timeline.csv"
+      if [[ "$st" != Ready ]]; then seen_down=1; elif (( seen_down )); then break; fi
+      sleep 5
+    done
+    awk -F, 'NR>1 && $2!="Ready" && !d {d=$1} NR>1 && $2=="Ready" && d {r=$1} END {
+      printf "node %s: not Ready after %ss, Ready again after %ss (from the kill)\n", n, (d==""?"?":d), (r==""?"timeout":r)}' \
+      n="$vnode" "$OUT/node-timeline.csv" > "$OUT/node-recovery.txt"
+  ) &
+  watcher=$!
   gcloud compute instances delete "$vnode" --zone "${GCP_ZONE:-us-central1-a}" --project "$GCP_PROJECT" --quiet
 else
   echo "$(date -u +%FT%TZ) force-deleted $victim" | tee "$OUT/kill.txt"
@@ -57,9 +72,9 @@ grep -E 'Lost executor|Lost task|FetchFailed|Resubmitting|ExecutorPodsAllocator'
   echo "Recovery log lines (recovery-events.log): $(wc -l < "$OUT/recovery-events.log")"
 } | tee "$OUT/summary.md"
 if [[ "${KILL_MODE:-pod}" == node ]]; then
-  t0=$(date +%s)
+  wait "$watcher" || true
+  cat "$OUT/node-recovery.txt"
   until [[ "$(kubectl get nodes --no-headers 2>/dev/null | grep -c ' Ready')" -ge "$nodes_before" ]]; do sleep 10; done
-  echo "node back to Ready after $(( $(date +%s) - t0 ))s (measured after the job ended; GKE recreates the VM)" | tee "$OUT/node-recovery.txt"
 fi
 kubectl -n $NS delete sparkapplication fault-baseline fault-kill >/dev/null
 echo "Results in $OUT"
