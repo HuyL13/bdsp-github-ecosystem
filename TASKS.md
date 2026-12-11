@@ -27,7 +27,7 @@
 - **Nghiệm thu:** `gh pr list` không còn PR mở; `main` có `experiments/partitioning/`, `experiments/storage-format/`, `experiments/data-scale/`.
 
 ### 2. Chạy lại 2 thí nghiệm có số đo chưa dùng được
-- [x] **2a. Scale-out vật lý (PR #17):** Đã chạy ngược `3 → 2 → 1` (`REPEATS=4`, bỏ lượt 1 warmup) tại `experiments/scale-out/results/20261211-084544/` (`pods-n1.txt`, `top-nodes.log`, `summary.md`, `experiments/scale-out/README.md`, `docs/img/scale-out.png`): warm median `198,0s → 137,4s (1,44×, 72%) → 82,1s (2,41×, 80%)`, 12/12 lượt khớp checksum `9913694132953971`.
+- [x] **2a. Scale-out vật lý (PR #17):** Đã chạy ngược `3 → 2 → 1` (`REPEATS=4`, bỏ lượt 1 warmup) tại `experiments/scale-out/results/20261211-084544/` (`pods-n1.txt`, `top-nodes.log`, `summary.md`, `experiments/scale-out/README.md`, `docs/img/scale-out.png`): trung vị 4 lượt khớp `summary.md` (`203,5s → 128,7s [1,58×, 79%, lệch 19,2%] → 81,4s [2,50×, 83%]`, PR #20), 12/12 lượt khớp checksum `9913694132953971`.
 - [x] **2b. Xoá VM ×2 với PR #16 (PR #17):** Đã vá `pipefail` trong `experiments/fault-tolerance/run.sh`, chạy 2 lần tại `experiments/fault-tolerance/results/20261211-093656/` (`NotReady 57s → Ready 157s`) và `20261211-094709/` (`NotReady 51s → Ready 150s`), 100% khớp checksum, `experiments/fault-tolerance/README.md`, `docs/img/fault-tolerance.png`.
 
 ### 3. Analytics bắt buộc của đề (trước đây của Hoàng)
