@@ -9,8 +9,8 @@
 | STT | Họ và tên | MSSV | Vai trò chính trong dự án |
 |---:|---|---|---|
 | 1 | Nguyễn Quang Huy | 20230040 | Hạ tầng K8s/GKE, tự động hoá, Scale-out & Fault Tolerance |
-| 2 | `[Điền họ và tên đầy đủ — Độ]` | `[Điền MSSV]` | Ingestion, Data Modeling, Storage/Partitioning, vận hành GKE & Analytics |
-| 3 | Nguyễn Việt Hoàng | `[Điền MSSV]` | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
+| 2 | Đỗ Trần Trung Hiếu | 20235076 | Ingestion, Data Modeling, Storage/Partitioning, vận hành GKE & Analytics |
+| 3 | Nguyễn Việt Hoàng | 20230031 | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
 
 ---
 
