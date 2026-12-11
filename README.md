@@ -24,7 +24,7 @@ Thành viên: **Huy** · **Độ** · **Hoàng**
 | Scale-out (`1 → 2 → 3` node vật lý & `1 → 2 → 4` executor) | ✅ | **`2,41×` / `80%` efficiency** (chạy ngược `3→2→1`, bỏ warmup) · [experiments/scale-out/README.md](experiments/scale-out/README.md) |
 | Fault Tolerance (Kill Executor Pod × 2 & Xoá VM GCP thật × 2) | ✅ | Pod **+9–11%**; VM `Ready` lại sau **150–157s**; checksum khớp **100%** · [experiments/fault-tolerance/README.md](experiments/fault-tolerance/README.md) |
 | Execution Plan (Spark AQE + Trino `EXPLAIN ANALYZE`) | ✅ | Stage 0 = 67% CPU, 860,6 MiB shuffle; Pruning cắt **179× I/O** / **99,46% dòng** · [experiments/execution-plan/README.md](experiments/execution-plan/README.md) |
-| Báo cáo, Slide thuyết trình & Kịch bản Demo | ✅ | [report.md](docs/report/report.md) · [report.pdf](docs/report/report.pdf) · [slides.pdf](docs/report/slides.pdf) · [demo.md](docs/report/demo.md) |
+| Báo cáo, Slide thuyết trình & Kịch bản Demo | ✅ | [report.md](docs/report/report.md) · [report.pdf](docs/report/report.pdf) · [slides.pdf](docs/report/slides.pdf) · [demo.md](docs/report/demo.md) · [video-script.md](docs/report/video-script.md) |
 
 ## Kiến trúc hệ thống
 
@@ -76,7 +76,7 @@ docs/           # Kiến trúc, schema, data quality, analytics, hướng dẫn 
 
 ## Tài liệu chính
 
-- **Báo cáo & Thuyết trình:** [docs/report/report.md](docs/report/report.md) · [docs/report/report.pdf](docs/report/report.pdf) · [docs/report/slides.pdf](docs/report/slides.pdf) · [docs/report/demo.md](docs/report/demo.md)
+- **Báo cáo & Thuyết trình:** [docs/report/report.md](docs/report/report.md) · [docs/report/report.pdf](docs/report/report.pdf) · [docs/report/slides.pdf](docs/report/slides.pdf) · [docs/report/demo.md](docs/report/demo.md) · [docs/report/video-script.md](docs/report/video-script.md)
 - **Hướng dẫn dựng hệ thống:** [docs/SETUP.md](docs/SETUP.md) · [infra/cluster/gke.md](infra/cluster/gke.md) · [docs/infra/gcp-log.md](docs/infra/gcp-log.md)
 - **Thiết kế dữ liệu & Chất lượng:** [docs/schema/dataset-scope.md](docs/schema/dataset-scope.md) · [docs/schema/event-schema.md](docs/schema/event-schema.md) · [docs/data-quality.md](docs/data-quality.md)
 - **Phân tích hệ sinh thái:** [docs/analytics-plan.md](docs/analytics-plan.md) · [docs/analytics-results.md](docs/analytics-results.md)
