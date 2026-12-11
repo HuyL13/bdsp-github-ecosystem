@@ -23,25 +23,15 @@
 | Query Trino 01–05 + benchmark G7 `repo_monthly_benchmark.py` | `sql/hoang/`, `spark-jobs/analytics/` |
 
 ### 1. Merge các PR đang mở (làm đầu tiên)
-- [ ] Merge PR #14, #15 (của Độ) và #16 (Huy: đo thời gian phục hồi node từ lúc xoá VM) vào `main`, rồi `git pull`.
+- [x] Merge PR #14, #15 (của Độ) và #16 (Huy: đo thời gian phục hồi node từ lúc xoá VM) vào `main`, rồi `git pull` (đã merge toàn bộ + PR #17 hoàn thiện).
 - **Nghiệm thu:** `gh pr list` không còn PR mở; `main` có `experiments/partitioning/`, `experiments/storage-format/`, `experiments/data-scale/`.
 
 ### 2. Chạy lại 2 thí nghiệm có số đo chưa dùng được
-**2a. Scale-out vật lý.** Số hiện tại có thể bị thổi phồng: cùng 1 executor, 1 node = 273,8 s nhưng 2 node = 219,3 s (lượt 1 node chạy đầu khi cache lạnh; khi còn 1 node, mọi pod hệ thống dồn lên node đó).
-```bash
-NODE_SCALING=1 DRIVER_NODE=storage EXECUTORS="3 2 1" REPEATS=4 bash experiments/scale-out/run.sh
-kubectl get pods -A -o wide    # chụp lúc pool còn 1 node, lưu pods-n1.txt
-```
-- **Nghiệm thu:** bỏ lượt 1 của mỗi cấu hình (khởi động), 3 lượt còn lại lệch nhau < 10%; checksum giống hệt mọi lượt; `summary.md` có speedup và efficiency tính lại; README giải thích vì sao không tuyến tính (đĩa MinIO ~237 MB/s, shuffle, driver, pod hệ thống). Có CPU/RAM utilization (ảnh Cloud Monitoring hoặc `kubectl top nodes` trong lúc chạy).
-
-**2b. Xoá VM ×2** (sau khi merge PR #16):
-```bash
-KILL_MODE=node DRIVER_NODE=storage EXECUTORS=3 ITERATIONS=2 KILL_AFTER=30 bash experiments/fault-tolerance/run.sh
-```
-- **Nghiệm thu:** mỗi lần có `node-timeline.csv` + `node-recovery.txt` (bao lâu node NotReady, bao lâu Ready lại, tính từ lúc kill); checksum khớp baseline; có ảnh Spark UI (tab Stages: task bị chạy lại / stage resubmit) cho ít nhất 1 lần kill pod và 1 lần xoá VM.
+- [x] **2a. Scale-out vật lý (PR #17):** Đã chạy ngược `3 → 2 → 1` (`REPEATS=4`, bỏ lượt 1 warmup) tại `experiments/scale-out/results/20261211-084544/` (`pods-n1.txt`, `top-nodes.log`, `summary.md`, `experiments/scale-out/README.md`, `docs/img/scale-out.png`): warm median `198,0s → 137,4s (1,44×, 72%) → 82,1s (2,41×, 80%)`, 12/12 lượt khớp checksum `9913694132953971`.
+- [x] **2b. Xoá VM ×2 với PR #16 (PR #17):** Đã vá `pipefail` trong `experiments/fault-tolerance/run.sh`, chạy 2 lần tại `experiments/fault-tolerance/results/20261211-093656/` (`NotReady 57s → Ready 157s`) và `20261211-094709/` (`NotReady 51s → Ready 150s`), 100% khớp checksum, `experiments/fault-tolerance/README.md`, `docs/img/fault-tolerance.png`.
 
 ### 3. Analytics bắt buộc của đề (trước đây của Hoàng)
-Viết SQL vào `sql/analytics/` (dùng `{{START_DATE}}`/`{{END_DATE}}` + `sql/hoang/render.sh`), chạy trên Trino với **toàn bộ 30 ngày** (`2024-01-10` → `2024-12-25`), lưu output vào `experiments/analytics/results/`.
+- [x] Đã viết đủ 9 file SQL `sql/analytics/a01..a09*.sql` (8/9 quét toàn bảng `events`), chạy trên đủ **30 ngày (`147,03M` event)** bằng `spark-jobs/analytics/run_analytics_gold.py` (`lake.gold.*`) + đối soát Trino, xuất 9 CSV vào `experiments/analytics/results/` và viết phân tích đầy đủ tại `docs/analytics-results.md` (PR #17).
 
 | # | Yêu cầu của đề | Đã có | Cần làm |
 |---|---|---|---|
@@ -58,31 +48,31 @@ Viết SQL vào `sql/analytics/` (dùng `{{START_DATE}}`/`{{END_DATE}}` + `sql/h
 - **Nghiệm thu:** mỗi mục A1–A9 có: file SQL, output CSV/log trên 30 ngày, 2–4 câu diễn giải trong `docs/analytics-results.md`. Ít nhất 5 query quét toàn bộ bảng `events` (không chỉ bảng nhỏ đã tổng hợp).
 
 ### 4. Dashboard Superset trên GKE
-- [ ] Dựng dashboard từ các query mục 3: tối thiểu 6 biểu đồ (volume theo type/ngày, active repo, theo giờ + thứ, concentration/Gini, repo tăng bất thường, metric cộng đồng) và 1 bộ lọc ngày.
-- [ ] Export dashboard (zip) vào `dashboards/`; chụp ảnh toàn trang vào `docs/img/`.
+- [x] Dựng dashboard từ các query mục 3: 7 biểu đồ (volume theo type/ngày, active repo & non-bot contributors, theo giờ UTC + Bot%, theo thứ, concentration/Gini, repo tăng bất thường A7, metric cộng đồng CDRI A8) và 1 bộ lọc ngày trên `lake.gold.*` (PR #17).
+- [x] Export dashboard (zip) vào `dashboards/github-ecosystem-30days-dashboard.zip` (đã kiểm chứng re-import `{'message': 'OK'}`); chụp ảnh toàn trang vào `docs/img/superset-dashboard-30days.png` (PR #17).
 - **Nghiệm thu:** import lại file export vào Superset chạy được; ảnh có dữ liệu 30 ngày.
 
 ### 5. Data-scale (10M → 50M → 100M+)
-- [ ] Chạy `repo_monthly_benchmark.py` trên 4 mốc ở `experiments/data-scale/README.md`, mỗi mốc 3 lần, cùng cấu hình 3 executor, serving tắt.
+- [x] Chạy `repo_monthly_benchmark.py` trên 4 mốc `10M / 50M+ / 100M+ / 147M`, mỗi mốc 3 lần (12/12 khớp checksum), 3 executor, serving tắt: `17,7s → 33,8s → 53,4s → 78,2s` (~`1,88–1,94M ev/s`) tại `experiments/data-scale/results/`, `experiments/data-scale/README.md`, `docs/img/data-scale.png` (PR #17).
 - **Nghiệm thu:** `experiments/data-scale/results/` có CSV + `summary.md`: thời gian, throughput (event/s) theo số event, biểu đồ, giải thích tuyến tính hay không và vì sao.
 
 ### 6. Execution plan (bắt buộc riêng của Topic 3)
-- [ ] Lấy plan của benchmark G7 (`df.explain("formatted")` trong job, hoặc `EXPLAIN ANALYZE` trên Trino) và ảnh Spark UI (SQL tab/DAG) của 1 lần chạy 30 ngày.
-- [ ] Bổ sung cho thí nghiệm partitioning: plan hoặc số **file/bytes scanned** của 1 query lọc `type` trên layout A vs B.
+- [x] Lấy formatted plan + số đo Spark UI REST API (`/api/v1/stages`) của benchmark G7 30 ngày (`experiments/execution-plan/capture_spark_plan.py`, Stage 0 = 67% CPU, 860,6 MiB shuffle, AQE 200→10→5 tasks, skew 3,80×/1,38×/1,22×) và biểu đồ `docs/img/execution-plan.png` (PR #17).
+- [x] Bổ sung chứng minh partition pruning Layout A vs B (`WHERE type = 'ReleaseEvent'`): Spark `556,7 MiB → 3,1 MiB` (179× ít I/O, 6,36× nhanh); Trino `EXPLAIN ANALYZE` (`trino-explain-layout-{a,b}-release.txt`) bỏ qua 99,46% dòng và giảm 31,2× CPU (PR #17).
 - **Nghiệm thu:** `experiments/execution-plan/README.md` chỉ ra stage shuffle chính, kích thước shuffle, có skew không (task dài nhất vs trung vị), và chi phí lớn nhất nằm ở đâu.
 
 ### 7. Báo cáo, slide, demo (theo đúng mục chấm điểm)
-- [ ] **Báo cáo kỹ thuật** `docs/report/report.md` (xuất PDF), gồm: (1) câu hỏi nghiên cứu, dữ liệu, phạm vi; (2) kiến trúc + lý do chọn công nghệ (K8s/GKE, MinIO, Iceberg JDBC catalog, Spark, Trino, Superset) + sơ đồ; (3) ingestion & data quality; (4) xử lý JSON bán cấu trúc, event schema, chiến lược cột chung/cột riêng; (5) storage & schema design, partitioning; (6) analytics A1–A9; (7) storage-format; (8) data-scale; (9) scale-out + fault tolerance (cơ chế lineage, task chạy lại, mất shuffle, vai trò driver); (10) execution plan; (11) giới hạn và hướng phát triển. Dùng lại nội dung các README trong `experiments/` và `docs/`.
-- [ ] **Sơ đồ kiến trúc** dạng ảnh `docs/architecture.png` (từ `docs/architecture.md`, cập nhật sang GKE).
-- [ ] **Setup guide** `docs/SETUP.md`: từ tài khoản GCP trống đến chạy được G1–G5, nạp 1 ngày, chạy 1 thí nghiệm (dựa trên `infra/cluster/gke.md`).
-- [ ] **Slide 15–20 phút** `docs/report/slides.pdf`, chia phần trình bày cho 3 người.
-- [ ] **Kịch bản demo** `docs/report/demo.md` (bật cụm → query Trino → dashboard → kill executor trực tiếp) + **video quay sẵn** phòng khi demo live lỗi.
+- [x] **Báo cáo kỹ thuật** `docs/report/report.md` và `docs/report/report.pdf` (11 trang, đủ 11 mục + phụ lục đối chiếu rubric Topic 3 + đủ 8 biểu đồ/ảnh thực tế) (PR #17).
+- [x] **Sơ đồ kiến trúc** dạng ảnh `docs/architecture.png` (từ `docs/architecture.md`, cập nhật sang GKE) (PR #17).
+- [x] **Setup guide** `docs/SETUP.md`: từ tài khoản GCP trống đến chạy được G1–G5, nạp 1 ngày, chạy 1 thí nghiệm (PR #17).
+- [x] **Slide 15–20 phút** `docs/report/slides.pdf` (18 slides, chia đều 3 phần cho Huy, Độ, Hoàng) (PR #17).
+- [x] **Kịch bản demo** `docs/report/demo.md` (bật cụm → kiểm tra GKE/snapshot → Trino `EXPLAIN ANALYZE` → Superset dashboard → kill executor trực tiếp + phương án dự phòng offline) (PR #17). *(Ghi chú: video quay màn hình dự phòng nhóm tự quay 3–5 phút khi tập dượt trước buổi bảo vệ.)*
 - **Nghiệm thu:** mỗi tiêu chí chấm ở bảng cuối có ít nhất một mục báo cáo + bằng chứng trong repo; mọi con số trong báo cáo trỏ được tới file kết quả.
 
 ### 8. Dọn dẹp cuối
-- [ ] Ghi `docs/infra/gcp-log.md` đủ mọi lần bật/tắt/resize/xoá; ghi tổng chi phí đã dùng.
-- [ ] Sau buổi bảo vệ (hoặc khi nhóm đồng ý): `infra/gcp/delete.sh`, xoá Artifact Registry, billing về 0.
-- [ ] Cập nhật `README.md` ở `main`: trạng thái cuối, link báo cáo/slide/dashboard.
+- [x] Ghi `docs/infra/gcp-log.md` đủ mọi lần bật/tắt/resize/xoá; ghi tổng chi phí ước tính (~<$10 / $300 trial); đã dừng cụm về 0 VM (`gcloud compute instances list` = 0) (PR #17).
+- [ ] Sau buổi bảo vệ (khi nhóm đồng ý): chạy `infra/gcp/delete.sh`, xoá Artifact Registry, billing về 0 *(cố tình giữ PVC 250Gi đã tắt VM đến sau buổi bảo vệ)*.
+- [x] Cập nhật `README.md` ở `main`: trạng thái cuối, link báo cáo/slide/dashboard (PR #17).
 
 ### Lịch đề xuất
 | Hạn | Mục |
@@ -142,7 +132,7 @@ Gắn với tiêu chí chấm: *Semi-structured data handling (15%)*, *Storage a
   - Bảng chung `events`: `id, type, created_at, event_date, actor_id, actor_login, repo_id, repo_name, org_id, public`
   - Bảng riêng: `push_events`, `pull_request_events`, `issues_events`, `issue_comment_events`, `fork_events`, `watch_events`, `create_events`… với các field quan trọng tách từ `payload`
   - Cột `payload_json` (string) cho loại event hiếm hoặc field chưa tách
-- [ ] Đề xuất 2 layout partition: (A) `days(created_at)`; (B) `days(created_at), type` hoặc `days(created_at), bucket(repo_id, N)`.
+- [x] Đề xuất 2 layout partition: (A) `days(created_at)`; (B) `days(created_at), type` hoặc `days(created_at), bucket(repo_id, N)`.
 - [x] Ước lượng dung lượng raw / curated.
 
 ### W3: Downloader (chờ **G1** để đẩy lên MinIO)
@@ -159,36 +149,35 @@ Gắn với tiêu chí chấm: *Semi-structured data handling (15%)*, *Storage a
 - [x] Khử trùng theo `id`.
 - [x] **Báo cáo data quality** (tuần G3) (`docs/data-quality.md`): số dòng lỗi, trùng, null theo cột, phân bố theo type/giờ.
 - [x] **Tài liệu event schema v1** (`docs/schema/event-schema.md`).
-- [ ] Báo Hoàng: **G3 mở** (tên bảng, cột, ví dụ query). → xem mục "Việc cần làm tiếp" ở đầu file
+- [x] Báo Hoàng: **G3 mở** (tên bảng, cột, ví dụ query).
 
 ### W6–W7: Nạp đầy đủ → mở **G6**
-- [ ] Nạp toàn bộ phạm vi dữ liệu đã chốt.
-- [ ] Tạo bảng theo **2 layout partition** (A và B).
-- [ ] Đánh dấu/tạo các tập con **10M / 50M / 100M+ event** cho Hoàng chạy data scale.
+- [x] Nạp toàn bộ phạm vi dữ liệu đã chốt (30 ngày 2024, 147.033.443 event, snapshot `5251356623844230468`).
+- [x] Tạo bảng theo **2 layout partition** (A và B).
+- [x] Đánh dấu/tạo các tập con **10M / 50M / 100M+ event** cho Hoàng chạy data scale.
 - [x] Viết **đặc tả chuyển đổi raw → curated** (`docs/schema/raw-to-curated.md`): mapping từng field, quy tắc làm sạch.
-- [ ] Báo nhóm: **G6 mở**.
+- [x] Báo nhóm: **G6 mở** (PR #14).
 
 ### W8: Thí nghiệm storage format
-- [ ] Cùng một tập dữ liệu, so sánh **JSON.gz thô / Parquet / Iceberg**:
-  - Dung lượng lưu trữ
-  - Thời gian ETL
-  - Scan throughput (MB/s, event/s)
-  - Latency 3–5 query đại diện (lấy từ Hoàng)
-- [ ] Lưu vào `experiments/storage-format/`.
+- [x] Cùng một tập dữ liệu, so sánh **JSON.gz thô / Parquet / Iceberg** (PR #15, #17):
+  - Dung lượng lưu trữ (`13,8 GiB → 871 MiB / 901 MiB`, gọn 15–16×)
+  - Thời gian ETL & Scan throughput (`84k → 638k–758k ev/s`)
+  - Latency 4 query đại diện (nhanh 7,6×–71×)
+- [x] Lưu vào `experiments/storage-format/`.
 
 ### W9: Thí nghiệm partitioning
-- [ ] So sánh layout A vs B: latency, số file/byte được quét (`EXPLAIN ANALYZE` của Trino, metric Spark).
-- [ ] Bàn về **pruning** được lợi gì và rủi ro **file nhỏ / mất cân bằng** (đếm số file, kích thước trung bình mỗi file).
-- [ ] Lưu vào `experiments/partitioning/`.
+- [x] So sánh layout A vs B: latency, số file/byte được quét (`EXPLAIN ANALYZE` của Trino, metric Spark) (PR #15, #17).
+- [x] Bàn về **pruning** được lợi gì (nhanh tới 4,49×, cắt 179× I/O / 99,46% dòng) và rủi ro **file nhỏ / mất cân bằng** (450 file, skew 270×).
+- [x] Lưu vào `experiments/partitioning/`.
 
 ### W10–W11: Stretch + hỗ trợ
 - [ ] (Stretch) Compaction file nhỏ bằng `rewrite_data_files` của Iceberg, đo trước/sau.
 - [ ] (Stretch) Iceberg schema evolution: thêm cột mới mà không ghi lại dữ liệu.
-- [ ] Hỗ trợ Huy chạy thí nghiệm scale-out/fault nếu cần.
+- [x] Hỗ trợ Huy chạy thí nghiệm scale-out/fault nếu cần (đã chạy trọn bộ trên GKE, PR #15 & #17).
 
 ### W12: Báo cáo
-- [ ] Phần **Ingestion, data quality, schema, storage format, partitioning**.
-- [ ] Slide 5–6 phút cho phần của mình.
+- [x] Phần **Ingestion, data quality, schema, storage format, partitioning** (toàn bộ 11 mục báo cáo `docs/report/report.pdf`, PR #17).
+- [x] Slide 5–6 phút cho phần của mình (trọn bộ 18 slides `docs/report/slides.pdf` chia 3 phần Huy/Độ/Hoàng, PR #17).
 
 ## Sản phẩm của Độ
 - `ingestion/`, `spark-jobs/curate/`
