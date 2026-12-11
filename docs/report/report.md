@@ -1,16 +1,16 @@
 # Báo cáo Kỹ thuật Bài tập lớn Big Data Storage & Processing (2026)
 
 **ĐẠI HỌC BÁCH KHOA HÀ NỘI — TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SoICT)**  
-**Học phần:** Big Data Storage & Processing · **Lớp / Mã học phần:** `[Điền mã học phần / mã lớp]`  
+**Học phần:** Big Data Storage & Processing · **Lớp / Mã học phần:** IT4931 · Mã lớp: `[Điền mã lớp]`  
 **Giảng viên hướng dẫn:** `[Điền học vị & họ tên giảng viên]`  
 **Chủ đề 3:** *Mining the Global Open-Source Software Ecosystem — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
-**Học kỳ:** `[Điền học kỳ, vd: 2026.1]` · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
+**Học kỳ:** 2026.1 · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
 
 | STT | Họ và tên | MSSV | Vai trò chính trong dự án |
 |---:|---|---|---|
-| 1 | `[Điền họ và tên đầy đủ — Huy]` | `[Điền MSSV]` | Hạ tầng K8s/GKE, tự động hoá, Scale-out & Fault Tolerance |
+| 1 | Nguyễn Quang Huy | 20230040 | Hạ tầng K8s/GKE, tự động hoá, Scale-out & Fault Tolerance |
 | 2 | `[Điền họ và tên đầy đủ — Độ]` | `[Điền MSSV]` | Ingestion, Data Modeling, Storage/Partitioning, vận hành GKE & Analytics |
-| 3 | `[Điền họ và tên đầy đủ — Hoàng]` | `[Điền MSSV]` | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
+| 3 | Nguyễn Việt Hoàng | `[Điền MSSV]` | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
 
 ---
 
