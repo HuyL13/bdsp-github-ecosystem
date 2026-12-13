@@ -1,0 +1,224 @@
+26/12/11 02:33:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 02:34:00 INFO SparkContext: Running Spark version 3.5.7
+26/12/11 02:34:00 INFO SparkContext: OS info Linux, 6.12.110+, amd64
+26/12/11 02:34:00 INFO SparkContext: Java version 17.0.16
+26/12/11 02:34:00 INFO ResourceUtils: ==============================================================
+26/12/11 02:34:00 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 02:34:00 INFO ResourceUtils: ==============================================================
+26/12/11 02:34:00 INFO SparkContext: Submitted application: execution-plan-capture
+26/12/11 02:34:00 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 02:34:00 INFO ResourceProfile: Limiting resource is cpus at 1 tasks per executor
+26/12/11 02:34:00 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 02:34:00 INFO SecurityManager: Changing view acls to: spark
+26/12/11 02:34:00 INFO SecurityManager: Changing modify acls to: spark
+26/12/11 02:34:00 INFO SecurityManager: Changing view acls groups to: 
+26/12/11 02:34:00 INFO SecurityManager: Changing modify acls groups to: 
+26/12/11 02:34:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/12/11 02:34:01 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/12/11 02:34:01 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 02:34:01 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 02:34:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 02:34:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 02:34:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 02:34:01 INFO DiskBlockManager: Created local directory at /var/data/spark-06f0dc21-0dd5-4bce-8016-571fb1864e8b/blockmgr-80393f28-7cc5-445d-9ecd-daec9b378ada
+26/12/11 02:34:01 INFO MemoryStore: MemoryStore started with capacity 413.9 MiB
+26/12/11 02:34:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 02:34:01 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/11 02:34:02 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/11 02:34:02 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/12/11 02:34:05 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 3, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/12/11 02:34:05 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/12/11 02:34:05 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/11 02:34:06 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/11 02:34:06 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/12/11 02:34:06 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/12/11 02:34:06 INFO NettyBlockTransferService: Server created on exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc 10.36.3.37:7079
+26/12/11 02:34:06 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 02:34:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc, 7079, None)
+26/12/11 02:34:07 INFO BlockManagerMasterEndpoint: Registering block manager exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc:7079 with 413.9 MiB RAM, BlockManagerId(driver, exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc, 7079, None)
+26/12/11 02:34:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc, 7079, None)
+26/12/11 02:34:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, exec-plan-capture-e292b4a262f31a73-driver-svc.bdsp.svc, 7079, None)
+26/12/11 02:34:11 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.36.2.42:40118
+26/12/11 02:34:12 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.36.2.42:40120) with ID 1,  ResourceProfileId 0
+26/12/11 02:34:12 INFO BlockManagerMasterEndpoint: Registering block manager 10.36.2.42:39083 with 1048.8 MiB RAM, BlockManagerId(1, 10.36.2.42, 39083, None)
+26/12/11 02:34:35 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after waiting maxRegisteredResourcesWaitingTime: 30000000000(ns)
+=== G7_EXPLAIN_FORMATTED_START ===
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- HashAggregate (11)
+   +- Exchange (10)
+      +- HashAggregate (9)
+         +- HashAggregate (8)
+            +- Exchange (7)
+               +- HashAggregate (6)
+                  +- HashAggregate (5)
+                     +- Exchange (4)
+                        +- HashAggregate (3)
+                           +- Project (2)
+                              +- BatchScan lake.curated.events (1)
+
+
+(1) BatchScan lake.curated.events
+Output [3]: [created_at#2, actor_id#4L, repo_id#6L]
+lake.curated.events (branch=null) [filters=, groupedBy=]
+
+(2) Project
+Output [3]: [actor_id#4L, repo_id#6L, date_trunc(month, created_at#2, Some(UTC)) AS _groupingexpression#62]
+Input [3]: [created_at#2, actor_id#4L, repo_id#6L]
+
+(3) HashAggregate
+Input [3]: [actor_id#4L, repo_id#6L, _groupingexpression#62]
+Keys [3]: [repo_id#6L, _groupingexpression#62, actor_id#4L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#37L]
+Results [4]: [repo_id#6L, _groupingexpression#62, actor_id#4L, count#71L]
+
+(4) Exchange
+Input [4]: [repo_id#6L, _groupingexpression#62, actor_id#4L, count#71L]
+Arguments: hashpartitioning(repo_id#6L, _groupingexpression#62, actor_id#4L, 200), ENSURE_REQUIREMENTS, [plan_id=26]
+
+(5) HashAggregate
+Input [4]: [repo_id#6L, _groupingexpression#62, actor_id#4L, count#71L]
+Keys [3]: [repo_id#6L, _groupingexpression#62, actor_id#4L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#37L]
+Results [4]: [repo_id#6L, _groupingexpression#62, actor_id#4L, count#71L]
+
+(6) HashAggregate
+Input [4]: [repo_id#6L, _groupingexpression#62, actor_id#4L, count#71L]
+Keys [2]: [repo_id#6L, _groupingexpression#62]
+Functions [2]: [merge_count(1), partial_count(distinct actor_id#4L)]
+Aggregate Attributes [2]: [count(1)#37L, count(actor_id#4L)#40L]
+Results [4]: [repo_id#6L, _groupingexpression#62, count#71L, count#74L]
+
+(7) Exchange
+Input [4]: [repo_id#6L, _groupingexpression#62, count#71L, count#74L]
+Arguments: hashpartitioning(repo_id#6L, _groupingexpression#62, 200), ENSURE_REQUIREMENTS, [plan_id=30]
+
+(8) HashAggregate
+Input [4]: [repo_id#6L, _groupingexpression#62, count#71L, count#74L]
+Keys [2]: [repo_id#6L, _groupingexpression#62]
+Functions [2]: [count(1), count(distinct actor_id#4L)]
+Aggregate Attributes [2]: [count(1)#37L, count(actor_id#4L)#40L]
+Results [4]: [repo_id#6L, _groupingexpression#62 AS month#24, count(1)#37L AS events#38L, count(actor_id#4L)#40L AS active_actors#39L]
+
+(9) HashAggregate
+Input [4]: [repo_id#6L, month#24, events#38L, active_actors#39L]
+Keys: []
+Functions [2]: [partial_count(1), partial_sum(pmod(xxhash64(repo_id#6L, month#24, events#38L, active_actors#39L, 42), 1000000007))]
+Aggregate Attributes [2]: [count#66L, sum#67L]
+Results [2]: [count#68L, sum#69L]
+
+(10) Exchange
+Input [2]: [count#68L, sum#69L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=34]
+
+(11) HashAggregate
+Input [2]: [count#68L, sum#69L]
+Keys: []
+Functions [2]: [count(1), sum(pmod(xxhash64(repo_id#6L, month#24, events#38L, active_actors#39L, 42), 1000000007))]
+Aggregate Attributes [2]: [count(1)#52L, sum(pmod(xxhash64(repo_id#6L, month#24, events#38L, active_actors#39L, 42), 1000000007))#54L]
+Results [2]: [count(1)#52L AS result_rows#53L, sum(pmod(xxhash64(repo_id#6L, month#24, events#38L, active_actors#39L, 42), 1000000007))#54L AS checksum#55L]
+
+(12) AdaptiveSparkPlan
+Output [2]: [result_rows#53L, checksum#55L]
+Arguments: isFinalPlan=false
+
+
+=== G7_EXPLAIN_FORMATTED_END ===
+G7_RUN {"seconds": 96.463, "result_rows": 19829038, "checksum": 9913694132953971}
+UI_STAGES_G7 [{"stageId": 0, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 45, "inputBytes": 1266044196, "inputRecords": 147033443, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 623302157, "shuffleWriteRecords": 37685149, "executorRunTimeMs": 169927, "taskDurationMs_min": 499, "taskDurationMs_median": 4015, "taskDurationMs_max": 15265, "skew_max_over_median": 3.8}, {"stageId": 2, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 10, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 623302157, "shuffleReadRecords": 37685149, "shuffleWriteBytes": 279081389, "shuffleWriteRecords": 24300732, "executorRunTimeMs": 64216, "taskDurationMs_min": 5604, "taskDurationMs_median": 6106, "taskDurationMs_max": 8423, "skew_max_over_median": 1.38}, {"stageId": 5, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 5, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 279081389, "shuffleReadRecords": 24300732, "shuffleWriteBytes": 325, "shuffleWriteRecords": 5, "executorRunTimeMs": 19186, "taskDurationMs_min": 2246, "taskDurationMs_median": 4139, "taskDurationMs_max": 5048, "skew_max_over_median": 1.22}, {"stageId": 9, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 325, "shuffleReadRecords": 5, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 97, "taskDurationMs_min": 251, "taskDurationMs_median": 251, "taskDurationMs_max": 251, "skew_max_over_median": 1.0}]
+=== LAYOUT_A_RELEASE_EXPLAIN_START ===
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- HashAggregate (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Project (3)
+            +- Filter (2)
+               +- BatchScan lake.curated.events (1)
+
+
+(1) BatchScan lake.curated.events
+Output [3]: [type#94, event_date#96, repo_id#99L]
+lake.curated.events (branch=null) [filters=type IS NOT NULL, type = 'ReleaseEvent', groupedBy=]
+
+(2) Filter
+Input [3]: [type#94, event_date#96, repo_id#99L]
+Condition : (isnotnull(type#94) AND (type#94 = ReleaseEvent))
+
+(3) Project
+Output [2]: [event_date#96, repo_id#99L]
+Input [3]: [type#94, event_date#96, repo_id#99L]
+
+(4) HashAggregate
+Input [2]: [event_date#96, repo_id#99L]
+Keys [2]: [event_date#96, repo_id#99L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#144L]
+Results [3]: [event_date#96, repo_id#99L, count#145L]
+
+(5) Exchange
+Input [3]: [event_date#96, repo_id#99L, count#145L]
+Arguments: hashpartitioning(event_date#96, repo_id#99L, 200), ENSURE_REQUIREMENTS, [plan_id=208]
+
+(6) HashAggregate
+Input [3]: [event_date#96, repo_id#99L, count#145L]
+Keys [2]: [event_date#96, repo_id#99L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#136L]
+Results [3]: [event_date#96, repo_id#99L, count(1)#136L AS releases#137L]
+
+(7) AdaptiveSparkPlan
+Output [3]: [event_date#96, repo_id#99L, releases#137L]
+Arguments: isFinalPlan=false
+
+
+=== LAYOUT_A_RELEASE_EXPLAIN_END ===
+PART_PLAN_LAYOUT_A {"seconds": 13.277, "rows": 435858}
+=== LAYOUT_B_RELEASE_EXPLAIN_START ===
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- BatchScan lake.exp.events_part_b (1)
+
+
+(1) BatchScan lake.exp.events_part_b
+Output [3]: [type#158, event_date#160, repo_id#163L]
+lake.exp.events_part_b (branch=null) [filters=type IS NOT NULL, type = 'ReleaseEvent', groupedBy=]
+
+(2) Project
+Output [2]: [event_date#160, repo_id#163L]
+Input [3]: [type#158, event_date#160, repo_id#163L]
+
+(3) HashAggregate
+Input [2]: [event_date#160, repo_id#163L]
+Keys [2]: [event_date#160, repo_id#163L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#208L]
+Results [3]: [event_date#160, repo_id#163L, count#209L]
+
+(4) Exchange
+Input [3]: [event_date#160, repo_id#163L, count#209L]
+Arguments: hashpartitioning(event_date#160, repo_id#163L, 200), ENSURE_REQUIREMENTS, [plan_id=327]
+
+(5) HashAggregate
+Input [3]: [event_date#160, repo_id#163L, count#209L]
+Keys [2]: [event_date#160, repo_id#163L]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#200L]
+Results [3]: [event_date#160, repo_id#163L, count(1)#200L AS releases#201L]
+
+(6) AdaptiveSparkPlan
+Output [3]: [event_date#160, repo_id#163L, releases#201L]
+Arguments: isFinalPlan=false
+
+
+=== LAYOUT_B_RELEASE_EXPLAIN_END ===
+PART_PLAN_LAYOUT_B {"seconds": 2.087, "rows": 435858}
+UI_STAGES_ALL [{"stageId": 0, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 45, "inputBytes": 1266044196, "inputRecords": 147033443, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 623302157, "shuffleWriteRecords": 37685149, "executorRunTimeMs": 169927, "taskDurationMs_min": 499, "taskDurationMs_median": 4015, "taskDurationMs_max": 15265, "skew_max_over_median": 3.8}, {"stageId": 2, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 10, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 623302157, "shuffleReadRecords": 37685149, "shuffleWriteBytes": 279081389, "shuffleWriteRecords": 24300732, "executorRunTimeMs": 64216, "taskDurationMs_min": 5604, "taskDurationMs_median": 6106, "taskDurationMs_max": 8423, "skew_max_over_median": 1.38}, {"stageId": 5, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 5, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 279081389, "shuffleReadRecords": 24300732, "shuffleWriteBytes": 325, "shuffleWriteRecords": 5, "executorRunTimeMs": 19186, "taskDurationMs_min": 2246, "taskDurationMs_median": 4139, "taskDurationMs_max": 5048, "skew_max_over_median": 1.22}, {"stageId": 9, "name": "first at /opt/bdsp/app/capture_spark_plan.py:71", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 325, "shuffleReadRecords": 5, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 97, "taskDurationMs_min": 251, "taskDurationMs_median": 251, "taskDurationMs_max": 251, "skew_max_over_median": 1.0}, {"stageId": 10, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 45, "inputBytes": 583707646, "inputRecords": 147033443, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 3939490, "shuffleWriteRecords": 456194, "executorRunTimeMs": 32922, "taskDurationMs_min": 188, "taskDurationMs_median": 744, "taskDurationMs_max": 2062, "skew_max_over_median": 2.77}, {"stageId": 12, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 3, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 3939490, "shuffleReadRecords": 456194, "shuffleWriteBytes": 177, "shuffleWriteRecords": 3, "executorRunTimeMs": 976, "taskDurationMs_min": 360, "taskDurationMs_median": 368, "taskDurationMs_max": 396, "skew_max_over_median": 1.08}, {"stageId": 15, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 177, "shuffleReadRecords": 3, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 36, "taskDurationMs_min": 169, "taskDurationMs_median": 169, "taskDurationMs_max": 169, "skew_max_over_median": 1.0}, {"stageId": 16, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 8, "inputBytes": 3298565, "inputRecords": 797458, "shuffleReadBytes": 0, "shuffleReadRecords": 0, "shuffleWriteBytes": 3472892, "shuffleWriteRecords": 435858, "executorRunTimeMs": 2811, "taskDurationMs_min": 211, "taskDurationMs_median": 382, "taskDurationMs_max": 565, "skew_max_over_median": 1.48}, {"stageId": 18, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 3, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 3472892, "shuffleReadRecords": 435858, "shuffleWriteBytes": 177, "shuffleWriteRecords": 3, "executorRunTimeMs": 627, "taskDurationMs_min": 254, "taskDurationMs_median": 264, "taskDurationMs_max": 285, "skew_max_over_median": 1.08}, {"stageId": 21, "name": "count at NativeMethodAccessorImpl.java:0", "numTasks": 1, "inputBytes": 0, "inputRecords": 0, "shuffleReadBytes": 177, "shuffleReadRecords": 3, "shuffleWriteBytes": 0, "shuffleWriteRecords": 0, "executorRunTimeMs": 20, "taskDurationMs_min": 56, "taskDurationMs_median": 56, "taskDurationMs_max": 56, "skew_max_over_median": 1.0}]
+EXECUTION_PLAN_OK
+26/12/11 02:36:44 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.

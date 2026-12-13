@@ -1,0 +1,25 @@
+==> ConfigMap job-g6-summary-30days from /tmp/bdsp-g6-summary/*.py
+==> SparkApplication g6-summary-30days (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward g6-summary-30days-driver 4040:4040)
+==> State: COMPLETED  (86s)
+==> Driver log (stdout of your job + errors):
+G6_CHECK days=30 total_events=147033443 commit_count<0=0 asset_count<0=0
+=== TABLE STATS (files & size) ===
+TABLE fork_events: rows=1486744 files=30 bytes=89760631 (85.6 MiB) snapshot_id=6699993565470162690 committed_at=2026-12-10 12:57:28.609000
+TABLE create_events: rows=17024037 files=30 bytes=726192746 (692.6 MiB) snapshot_id=6208595539785334176 committed_at=2026-12-10 12:57:46.536000
+TABLE delete_events: rows=4095470 files=30 bytes=136951899 (130.6 MiB) snapshot_id=6955666496377702413 committed_at=2026-12-10 12:57:56.385000
+TABLE release_events: rows=797458 files=30 bytes=35464014 (33.8 MiB) snapshot_id=2529657918702618881 committed_at=2026-12-10 12:58:03.194000
+TABLE events: rows=147033443 files=30 bytes=4303219746 (4103.9 MiB) snapshot_id=5251356623844230468 committed_at=2026-12-10 12:55:21.939000
+TABLE push_events: rows=94139406 files=47 bytes=6872249797 (6553.9 MiB) snapshot_id=6932759013823133186 committed_at=2026-12-10 12:56:25.050000
+TABLE pull_request_events: rows=8567976 files=30 bytes=637004008 (607.5 MiB) snapshot_id=379761807839322200 committed_at=2026-12-10 12:56:41.558000
+TABLE issues_events: rows=3661236 files=30 bytes=179434494 (171.1 MiB) snapshot_id=1520682925772349727 committed_at=2026-12-10 12:56:51.886000
+TABLE issue_comment_events: rows=5367850 files=30 bytes=159146771 (151.8 MiB) snapshot_id=2472730052489818746 committed_at=2026-12-10 12:57:02.565000
+TABLE pull_request_review_events: rows=2741922 files=30 bytes=90310849 (86.1 MiB) snapshot_id=6489799239184006500 committed_at=2026-12-10 12:57:11.930000
+TABLE pull_request_review_comment_events: rows=1692495 files=30 bytes=69206811 (66.0 MiB) snapshot_id=5601709850184638315 committed_at=2026-12-10 12:57:20.073000
+=== EVENTS LATEST SNAPSHOTS ===
+SNAP 5251356623844230468 at=2026-12-10 12:55:21.939000 op=append records=147033443 files=30 bytes=4303219746
+SNAP 375767482630894753 at=2026-12-10 12:48:39.729000 op=append records=142663272 files=29 bytes=4172009554
+SNAP 8895388305412505125 at=2026-12-10 12:41:11.946000 op=append records=137351447 files=28 bytes=4000642162
+SNAP 515231824631000441 at=2026-12-10 12:34:35.002000 op=append records=132703161 files=27 bytes=3869348251
+SNAP 4867419090456309077 at=2026-12-10 12:27:54.043000 op=append records=128180830 files=26 bytes=3739003070
+G6_SUMMARY_OK

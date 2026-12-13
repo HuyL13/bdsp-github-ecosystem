@@ -17,7 +17,7 @@ bash experiments/hoang-one-day/run.sh 2024-01-10 2024-01-11
 
 `run.sh START_DATE END_DATE` nhận khoảng UTC nửa mở `[start, end)`; ngày cuối
 không được tính. Ví dụ cả tuần G3: `2024-01-10 2024-01-17`.
-Script chuyển end thành ngày cuối bao gồm khi gọi downloader/parser của Độ.
+Script chuyển end thành ngày cuối bao gồm khi gọi downloader/parser của Hiếu.
 Số tải song song mặc định là 4, đổi qua biến `WORKERS`.
 Script kiểm tra G1/G2, tải/parse khoảng đã chọn, kiểm tra chất lượng, submit benchmark
 **ba SparkApplication riêng, mỗi application một iteration**, rồi bật Trino/Superset
@@ -99,7 +99,7 @@ cho dataset đầy đủ, bốn executor hoặc nhiều job chạy cùng lúc.
 Số nhóm repo/tháng của Spark khớp distinct repo của Trino vì mẫu chỉ có một tháng.
 Ba lượt benchmark có cùng checksum `441658277355828` và cùng 883.666 nhóm;
 thời gian aggregation + checksum là 11,234561 / 6,067416 / 4,632874 giây.
-Xem [bàn giao G7 và query cho Độ](../../docs/HANDOFF-G7-Hoang.md).
+Xem [bàn giao G7 và query cho Hiếu](../../docs/HANDOFF-G7-Hoang.md).
 
 Kiểm tra lại kết quả đã lưu trong PowerShell:
 
@@ -148,7 +148,7 @@ ngày; query 04 chỉ chọn repo có ít nhất 20 push và **ba actor_id khác
 Actor ID được dùng thay login để không đếm sai khi đổi tên. Bộ lọc này giảm nhóm
 một actor nhưng không chứng minh các actor còn lại là người thật.
 
-[reference-g3.csv](reference-g3.csv) chép nguyên số theo ngày của Độ từ
+[reference-g3.csv](reference-g3.csv) chép nguyên số theo ngày của Hiếu từ
 [data-quality.md tại commit c6d8208](https://github.com/HuyL13/bdsp-github-ecosystem/blob/c6d82089704072f0af1fab67f2105303810b786d/docs/data-quality.md#theo-ngày).
 Đây là tham chiếu độc lập với lần chạy trên máy Hoàng, không phải đếm raw bằng
 một parser thứ hai. Verifier so từng ngày: raw/rejected/duplicate/valid, daily SQL,

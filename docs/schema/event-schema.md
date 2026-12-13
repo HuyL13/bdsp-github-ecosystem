@@ -115,3 +115,16 @@ GROUP BY repo_name ORDER BY 2 DESC LIMIT 20;
 -- Org hoạt động nhiều nhất
 SELECT org_login, count(*) FROM lake.curated.events WHERE org_id IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 20;
 ```
+
+## Thiết kế Partitioning (Layout A vs Layout B)
+
+| Tiêu chí | Layout A (`lake.curated.events`) | Layout B (`lake.exp.events_part_b`) |
+|---|---|---|
+| Biểu thức phân vùng | `PARTITIONED BY (days(created_at))` | `PARTITIONED BY (days(created_at), type)` |
+| Lý do chọn | Mọi truy vấn đều lọc theo khoảng thời gian; giữ 1 file/ngày (~137 MiB/file), tránh small files | `type` có cardinality thấp cố định (15 giá trị) và xuất hiện trong hầu hết truy vấn phân tích (`PushEvent`, `WatchEvent`, `ReleaseEvent`), cho phép partition pruning theo cả ngày lẫn loại |
+| Thực đo trên 30 ngày (147,03M dòng) | 30 file · 4.103,9 MiB · TB 136,8 MiB/file | 450 file · 3.286,0 MiB (-19,9%) · TB 7,3 MiB/file (trung vị 2,1 MiB; skew `0,44–64,5 MiB`) |
+| Hiệu năng truy vấn (3 lượt độc lập) | Chuẩn baseline | Nhanh hơn **1,27×** (`PushEvent`), **1,83×** (`WatchEvent`), **4,49×** (`ReleaseEvent`), **2,54×** (`GollumEvent` 1 tuần), **1,08×** (full scan) |
+| Quyết định kiến trúc | Giữ làm bảng gốc `lake.curated.events` để tránh bùng nổ small files khi mở rộng theo năm | Khuyến nghị cho datamart chuyên lọc theo `type` (kèm compaction định kỳ) |
+
+Chi tiết số liệu và log đo: [`experiments/partitioning/README.md`](../../experiments/partitioning/README.md).
+

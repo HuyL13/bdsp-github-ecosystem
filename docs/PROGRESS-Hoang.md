@@ -24,8 +24,8 @@ giờ khớp parser. Bộ kiểm tra kết quả xác nhận cả 15 bước có
 | Người | Việc cần làm tiếp |
 |---|---|
 | Huy | Đã review/đề xuất nhận G7; chờ merge bản sửa, chốt cụm và input/snapshot cho scale-out/fault |
-| Độ | Review năm query để chọn workload storage-format; cung cấp G6 và các tập 10M/50M/100M+ |
-| Hoàng + Độ | Chốt cách lấy liên kết issue → PR; schema hiện chưa có quan hệ trực tiếp để tính conversion |
+| Hiếu | Review năm query để chọn workload storage-format; cung cấp G6 và các tập 10M/50M/100M+ |
+| Hoàng + Hiếu | Chốt cách lấy liên kết issue → PR; schema hiện chưa có quan hệ trực tiếp để tính conversion |
 | Cả nhóm | Chốt cửa sổ dữ liệu liên tục nếu muốn so sánh với bốn tuần trước; mẫu hiện tại chưa đủ |
 
 Huy đã review và đề xuất nhận benchmark G7 chính thức trong PR #3; đang chờ

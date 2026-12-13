@@ -17,7 +17,7 @@ if [[ "$MACHINE_TYPE" == e2-standard-2 ]] && (( total * 2 > 8 )); then
   echo "WARNING: $total nodes x 2 vCPU = $(( total * 2 )) vCPU > 8 (free-trial concurrent limit)." >&2
 fi
 
-# `clusters create` always makes a pool called default-pool (it has no flag to name it). Order tested on GKE by Độ
+# `clusters create` always makes a pool called default-pool (it has no flag to name it). Order tested on GKE by Hiếu
 # (09/12/2026) keeps the vCPU peak <= 8: default-pool 1 node -> + storage -> delete default-pool -> + compute.
 log "Cluster with a temporary default-pool (1 node)"
 # Standard (not Autopilot): we need fixed node counts and node labels for the scale-out experiment.
