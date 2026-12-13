@@ -1,6 +1,6 @@
 # Triển khai k3s trên ba máy qua LAN/Wi-Fi
 
-Phương án chính: **Huy storage/control-plane, Hoàng driver/compute, Độ compute**.
+Phương án chính: **Huy storage/control-plane, Hoàng driver/compute, Hiếu compute**.
 Không thuê cloud trả phí. [Kế hoạch đầy đủ](../../docs/infra/lan-plan.md) và
 [phân công/nghiệm thu](../../docs/infra/lan-tasks.md) là tài liệu thực hiện.
 Trạng thái ngày 03/12/2026: thiết kế đã rà soát, **chưa nghiệm thu cụm ba máy**.
@@ -35,13 +35,13 @@ curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="$K3S_VERSION" sh -s - server
   --disable traefik --write-kubeconfig-mode 600
 ```
 
-Agent Hoàng/Độ (thêm `NODE_NAME`, `NODE_IP`, `K3S_TOKEN` riêng tư):
+Agent Hoàng/Hiếu (thêm `NODE_NAME`, `NODE_IP`, `K3S_TOKEN` riêng tư):
 
 ```bash
 : "${K3S_VERSION:?Dung cung phien ban voi server}"
 : "${HUY_NODE_IP:?IP Linux server tren LAN}"
 : "${LAN_IFACE:?NIC Linux dung cho LAN}"
-: "${NODE_NAME:?bdsp-hoang hoac bdsp-do}"
+: "${NODE_NAME:?bdsp-hoang hoac bdsp-hieu}"
 : "${NODE_IP:?IP Linux agent tren LAN}"
 : "${K3S_TOKEN:?Nhan token rieng tu Huy}"
 curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="$K3S_VERSION" \
@@ -65,7 +65,7 @@ Nhãn cơ sở (dùng kubeconfig của đúng cụm LAN):
 ```bash
 kubectl get nodes -o wide
 kubectl label node bdsp-huy bdsp/role=storage --overwrite
-kubectl label node bdsp-hoang bdsp-do bdsp/role=compute --overwrite
+kubectl label node bdsp-hoang bdsp-hieu bdsp/role=compute --overwrite
 kubectl label node bdsp-hoang bdsp/driver=true bdsp/serving=true --overwrite
 ```
 
@@ -91,7 +91,7 @@ kiểm chứng, chạy G1/G2 trên LAN rồi G4/G5; không thay bằng kết qu�
 
 ## 5. Nạp dữ liệu và sử dụng
 
-Qua L2 mới thử ngày UTC 10/01/2024, rồi hai ngày, tuần G3, 30 ngày mẫu. Độ giao
+Qua L2 mới thử ngày UTC 10/01/2024, rồi hai ngày, tuần G3, 30 ngày mẫu. Hiếu giao
 manifest/reference/DQ, Hoàng đối soát query; Huy ghi placement/RAM/đĩa/network.
 Tắt serving khi parse/benchmark, bật riêng cho SQL/dashboard. Chạy thử native
 trên Mac trước tăng executor hoặc dữ liệu.

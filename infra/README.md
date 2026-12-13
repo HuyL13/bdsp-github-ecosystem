@@ -58,7 +58,7 @@ Thí nghiệm scale-out và fault tolerance: [`experiments/README.md`](../experi
 
 > Máy 16 GB không chạy thoải mái cả serving, giám sát và job Spark lớn cùng lúc. Khi nạp dữ liệu hoặc đo hiệu năng, dùng `serving.sh stop`.
 
-## Dùng từ máy cá nhân (cho Độ, Hoàng)
+## Dùng từ máy cá nhân (cho Hiếu, Hoàng)
 
 ```bash
 bash infra/scripts/port-forward.sh --creds   # in user/password
@@ -83,7 +83,7 @@ export ICEBERG_JDBC_USER=iceberg  ICEBERG_JDBC_PASSWORD=...
    raw = spark.read.json("s3a://raw/gharchive/2024/01/01/")       # file thô qua S3A
    raw.writeTo("lake.curated.events").append()                     # bảng Iceberg trong catalog `lake`
    ```
-2. Đặt file vào `spark-jobs/curate/` (Độ) hoặc `spark-jobs/analytics/` (Hoàng). Mẫu: `spark-jobs/examples/hello_lake.py`.
+2. Đặt file vào `spark-jobs/curate/` (Hiếu) hoặc `spark-jobs/analytics/` (Hoàng). Mẫu: `spark-jobs/examples/hello_lake.py`.
 3. Gửi lên cụm, **không cần build lại image** (thư mục job được đưa vào qua ConfigMap, mất vài giây):
    ```bash
    bash infra/scripts/submit-job.sh spark-jobs/curate/parse_events.py -- --date 2024-01-01

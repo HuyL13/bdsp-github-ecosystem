@@ -22,7 +22,7 @@ ADD --chmod=644 ${MAVEN}/org/postgresql/postgresql/${PG_JDBC_VERSION}/postgresql
 
 # Shared session helper + jobs
 #   infra/spark/jobs/  -> /opt/bdsp/jobs/        (platform smoke tests, Huy)
-#   spark-jobs/        -> /opt/bdsp/spark-jobs/  (curate jobs of Độ, analytics jobs of Hoàng)
+#   spark-jobs/        -> /opt/bdsp/spark-jobs/  (curate jobs of Hiếu, analytics jobs of Hoàng)
 COPY infra/spark/lib/ /opt/bdsp/lib/
 COPY infra/spark/jobs/ /opt/bdsp/jobs/
 COPY spark-jobs/ /opt/bdsp/spark-jobs/
