@@ -12,7 +12,7 @@ Các issue triển khai độc lập, không tự đóng khi merge PR tài liệ
 | Phụ trách | Issue | Bắt đầu ngay |
 |---|---|---|
 | Huy (`HuyL13`) | [#5 — mạng và k3s L0–L3](https://github.com/HuyL13/bdsp-github-ecosystem/issues/5) | Kiểm kê, version, sửa existing-cluster |
-| Hiếu (`Hepha4438`) | [#6 — Mac/native executor và G6](https://github.com/HuyL13/bdsp-github-ecosystem/issues/6) | Chip/RAM/disk/guest và image native |
+| Hiếu | [#6 — Mac/native executor và G6](https://github.com/HuyL13/bdsp-github-ecosystem/issues/6) | Chip/RAM/disk/guest và image native |
 | Hoàng (`hanog435`) | [#7 — analytics/dashboard/data-scale](https://github.com/HuyL13/bdsp-github-ecosystem/issues/7) | PR #3, workload và analytics local |
 
 ## Thứ tự phối hợp
