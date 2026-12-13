@@ -9,7 +9,7 @@ Nhánh sửa: `hoang-analytics-one-day`; tài khoản đẩy PR: `hanog435`.
 |---|---|
 | 1. Query 04 chủ yếu một actor | Đã thêm ít nhất ba actor_id khác nhau, giữ ngưỡng 20 push. Actor ID tránh đếm hai lần khi đổi login. Chạy lại Trino: 50 kết quả, tối thiểu ba actor. Vẫn có thể có automation. |
 | 2. Gắn cứng ngày và số kỳ vọng | SQL nhận khoảng UTC qua render.sh; run.sh nhận start/end loại trừ, chuyển sang end bao gồm cho ingestion/parser. Verifier lấy ngày từ metadata mới hoặc tham số log cũ; số kỳ vọng lấy CSV tham chiếu. |
-| 3. Tham chiếu độc lập và nhiều tháng | CSV trích báo cáo của Độ tại commit cố định; đối chiếu từng ngày thay vì tự lấy số từ log Hoàng. SQL reconcile đếm nhóm repo/tháng theo GROUP BY, hỗ trợ repo_id NULL. Fixture Trino hai tháng có 2 repo nhưng 3 nhóm, verifier bắt được lỗi dùng 2 thay cho 3. |
+| 3. Tham chiếu độc lập và nhiều tháng | CSV trích báo cáo của Hiếu tại commit cố định; đối chiếu từng ngày thay vì tự lấy số từ log Hoàng. SQL reconcile đếm nhóm repo/tháng theo GROUP BY, hỗ trợ repo_id NULL. Fixture Trino hai tháng có 2 repo nhưng 3 nhóm, verifier bắt được lỗi dùng 2 thay cho 3. |
 | 4. Ba iteration khác ba application | run.sh mới submit ba SparkApplication tên riêng, mỗi application một iteration. Đã kiểm tra lệnh điều phối bằng mock; chưa thực thi lại ba application. Log 02/12 giữ nguyên và ghi rõ là ba iteration cùng application. Thí nghiệm chính thức tiếp tục dùng script của Huy. |
 | 5. Phần việc còn thiếu | Giữ checklist chưa hoàn thành trong PROGRESS-Hoang: Gini/top 1%, growth, issue → PR, dashboard export, data scale, execution plan, báo cáo. Không đánh dấu toàn bộ Hoàng hoàn thành. |
 | 6. Checkbox TASKS.md nhánh Hoang | Chờ Huy merge PR rồi đồng bộ theo yêu cầu review. TASKS.md không được thêm vào main qua PR này. |
@@ -20,7 +20,7 @@ Nhánh sửa: `hoang-analytics-one-day`; tài khoản đẩy PR: `hanog435`.
 [validation.json](../experiments/hoang-one-day/results/review-20261203/validation.json):
 
 - Chạy lại cả năm query và query đối soát trên Trino, dữ liệu UTC 2024-01-10 hiện có.
-- Daily 15 dòng và hourly 360 dòng cùng tổng 5.048.176, khớp tham chiếu của Độ.
+- Daily 15 dòng và hourly 360 dòng cùng tổng 5.048.176, khớp tham chiếu của Hiếu.
 - Reconcile: 883.666 repo/tháng, 883.666 repo, 683.259 actor, ID không trùng.
 - Query 04: 50 repo, mỗi repo ít nhất ba actor, đạt ngưỡng push.
 - Fixture Trino xuyên 31/01–01/02: 3 event, 2 repo, **3 nhóm repo/tháng**.
@@ -42,7 +42,7 @@ Huy review phần sửa (1)/(2) và merge PR khi đạt yêu cầu. Sau merge, H
 nhánh `Hoang`, cập nhật checkbox TASKS.md đúng phần đã hoàn thành; không đánh dấu
 thí nghiệm chính thức hoặc dashboard khi chưa có kết quả.
 
-Độ cung cấp cohort G6 và tham chiếu theo ngày độc lập khi có dữ liệu ngoài tuần G3;
+Hiếu cung cấp cohort G6 và tham chiếu theo ngày độc lập khi có dữ liệu ngoài tuần G3;
 CSV hiện chỉ phủ 10–16/01/2024. Trước thí nghiệm lớn cần thống nhất snapshot,
 bot filter, phạm vi UTC và khử trùng giữa ngày. Huy đã đề xuất nhận benchmark G7;
 việc chạy scale-out/fault chính thức phụ thuộc cụm thí nghiệm và G6.

@@ -1,7 +1,7 @@
 """Gate G2 smoke test: proves the whole storage path works on the cluster.
 
 1. Write a small gzip JSON file to s3a://raw/_smoke/  (same shape as a GH Archive line)
-2. Read it back with spark.read.json                  (S3A path that Độ's parser will use)
+2. Read it back with spark.read.json                  (S3A path that Hiếu's parser will use)
 3. Write it into Iceberg table lake.smoke.events      (JDBC catalog + S3FileIO)
 4. Append again, read the table, list snapshots       (Iceberg commits / time travel work)
 Exits non-zero if any count is wrong.

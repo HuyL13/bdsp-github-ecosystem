@@ -1,4 +1,4 @@
-# Bàn giao G3 (Độ → Hoàng, Huy)
+# Bàn giao G3 (Hiếu → Hoàng, Huy)
 
 ## Tin nhắn cho Hoàng
 

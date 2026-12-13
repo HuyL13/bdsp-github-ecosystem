@@ -3,7 +3,7 @@
 **Big Data Storage and Processing — Capstone Project 3 (2026)**  
 School of ICT, Hanoi University of Science and Technology
 
-Thành viên: **Huy** · **Độ** · **Hoàng**
+Thành viên: **Huy** · **Hiếu** · **Hoàng**
 
 ## Câu hỏi nghiên cứu
 

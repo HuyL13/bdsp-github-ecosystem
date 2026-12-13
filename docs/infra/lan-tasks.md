@@ -12,7 +12,7 @@ Các issue triển khai độc lập, không tự đóng khi merge PR tài liệ
 | Phụ trách | Issue | Bắt đầu ngay |
 |---|---|---|
 | Huy (`HuyL13`) | [#5 — mạng và k3s L0–L3](https://github.com/HuyL13/bdsp-github-ecosystem/issues/5) | Kiểm kê, version, sửa existing-cluster |
-| Độ (`Hepha4438`) | [#6 — Mac/native executor và G6](https://github.com/HuyL13/bdsp-github-ecosystem/issues/6) | Chip/RAM/disk/guest và image native |
+| Hiếu (`Hepha4438`) | [#6 — Mac/native executor và G6](https://github.com/HuyL13/bdsp-github-ecosystem/issues/6) | Chip/RAM/disk/guest và image native |
 | Hoàng (`hanog435`) | [#7 — analytics/dashboard/data-scale](https://github.com/HuyL13/bdsp-github-ecosystem/issues/7) | PR #3, workload và analytics local |
 
 ## Thứ tự phối hợp
@@ -20,10 +20,10 @@ Các issue triển khai độc lập, không tự đóng khi merge PR tài liệ
 ```text
 Cả nhóm: L0 kiểm kê + rubric + lịch chung
   → Huy: L1 mạng + k3s
-  → Huy/Độ: L2 storage + image native + placement
-  → Độ/Hoàng/Huy: L3 một ngày end-to-end
-  → Độ/Hoàng: L4 hai ngày, bảy ngày
-  → Độ G6 + Hoàng G7 → L5 dữ liệu đủ và thí nghiệm của Huy/Hoàng/Độ
+  → Huy/Hiếu: L2 storage + image native + placement
+  → Hiếu/Hoàng/Huy: L3 một ngày end-to-end
+  → Hiếu/Hoàng: L4 hai ngày, bảy ngày
+  → Hiếu G6 + Hoàng G7 → L5 dữ liệu đủ và thí nghiệm của Huy/Hoàng/Hiếu
 ```
 
 Chưa qua gate thì tiếp tục công việc local độc lập bên dưới. PR tài liệu không
@@ -46,9 +46,9 @@ chứng qua PR, giữ tối thiểu một người khác review theo quy ước 
 **Làm trước khi chờ máy:** sửa luồng existing-cluster và manifests trong nhánh Huy,
 thử render/dry-run để bảo toàn kind dev. Chưa tự dựng lại cụm của thành viên khác.
 **Bàn giao:** PR cấu hình/script + log L1/L2/G1/G2 + inventory placement/version.
-**Review:** Độ kiểm tra storage/ARM; Hoàng chạy query/smoke đối soát.
+**Review:** Hiếu kiểm tra storage/ARM; Hoàng chạy query/smoke đối soát.
 
-## Độ — Ingestion, Data Modeling & Mac worker
+## Hiếu — Ingestion, Data Modeling & Mac worker
 
 - [ ] Ghi chip Intel/Apple Silicon, RAM vật lý, disk hiện tại, OS/hypervisor và budget VM.
 - [ ] Chuẩn bị Ubuntu đúng kiến trúc, hỗ trợ Huy kiểm tra mạng guest/Mac và agent join.
@@ -74,7 +74,7 @@ và thiết kế storage-format trên mẫu local; chưa tải full dataset vào
 - [ ] Chốt query benchmark, commit, UTC, bot filter, khoảng ngày, count/checksum và snapshot.
 - [ ] L3/L4: năm query + reconcile trên ngày/tuần, có ca xuyên tháng để kiểm tra nhóm repo/tháng.
 - [ ] Xây Gold và dashboard/export; bật serving riêng với Spark nặng.
-- [ ] Data-scale trên cohort Độ cung cấp, ít nhất ba application độc lập/cấu hình.
+- [ ] Data-scale trên cohort Hiếu cung cấp, ít nhất ba application độc lập/cấu hình.
 - [ ] Thu EXPLAIN/Spark UI/event log, scan/shuffle/spill và đo một tối ưu trước/sau.
 - [ ] Không cộng distinct ngày thành tháng; không suy bốn tuần liên tục từ mẫu ngày thưa.
 - [ ] Kiểm tra count/checksum sau fault cùng Huy; kiểm tra restore vào đích riêng.
@@ -83,7 +83,7 @@ và thiết kế storage-format trên mẫu local; chưa tải full dataset vào
 **Làm trước khi chờ LAN:** tiếp tục analytics/dashboard trên mẫu một ngày đã có;
 chốt workload G7, không chạy lại ingestion đầy đủ trên ba laptop.
 **Bàn giao:** PR analytics/dashboard + kết quả L3/L4/data-scale và phần báo cáo.
-**Review:** Độ metric/schema/cohort; Huy hiệu năng và cấu hình.
+**Review:** Hiếu metric/schema/cohort; Huy hiệu năng và cấu hình.
 
 ## Checklist một buổi chạy chung
 

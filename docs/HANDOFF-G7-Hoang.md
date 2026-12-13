@@ -1,4 +1,4 @@
-# Hoàng → Huy/Độ: query và benchmark để review
+# Hoàng → Huy/Hiếu: query và benchmark để review
 
 ## Gửi Huy: benchmark Spark
 
@@ -52,7 +52,7 @@ Chỉ chạy bốn executor trên cụm đủ RAM. Dùng cùng table, snapshot, 
 cấu hình giữa baseline/fault; bảo đảm fault injection xảy ra khi job đang tính,
 không chỉ giữa hai iteration. Số liệu kind một máy chỉ phục vụ phát triển.
 
-## Gửi Độ: query đại diện
+## Gửi Hiếu: query đại diện
 
 Các query đã chạy thành công qua Trino trên 5.048.176 event của ngày 2024-01-10.
 Theo [schema v1](schema/event-schema.md), lọc `created_at` để pruning:
@@ -80,5 +80,5 @@ Xem [kết quả sửa review](REVIEW-Hoang-2026-12-03.md).
 và mapping raw/curated nhưng giữ cùng ý nghĩa, cửa sổ dữ liệu và lọc bot.
 Xem [analytics-plan](analytics-plan.md) để biết định nghĩa metric và giới hạn mẫu.
 
-Nội dung này được bàn giao qua PR để Huy và Độ review. Chưa tự gửi tin nhắn
+Nội dung này được bàn giao qua PR để Huy và Hiếu review. Chưa tự gửi tin nhắn
 riêng hoặc chạy thí nghiệm trên cụm của thành viên khác.
