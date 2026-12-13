@@ -4,7 +4,8 @@
 **Học phần:** Big Data Storage & Processing · **Mã học phần:** IT4931  
 **Giảng viên hướng dẫn:** PGS. TS. Nguyễn Bình Minh  
 **Chủ đề 3:** *Mining the Global Open-Source Software Ecosystem — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
-**Học kỳ:** 2026.1 · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
+**Học kỳ:** 2026.1 · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)  
+**Mã nguồn:** <https://github.com/HuyL13/bdsp-github-ecosystem>
 
 | STT | Họ và tên | MSSV | Vai trò chính trong dự án |
 |---:|---|---|---|
