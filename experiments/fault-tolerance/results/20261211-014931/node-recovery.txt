@@ -1,0 +1,1 @@
+node back to Ready after 2s (measured after the job ended; GKE recreates the VM)

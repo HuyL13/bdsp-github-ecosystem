@@ -10,7 +10,7 @@ confirm "$@"
 
 log "Scaling node pools up ($STORAGE_NODES storage, $COMPUTE_NODES compute)"
 # compute first: otherwise kube-dns, metrics-server and spark-operator all land on the storage node
-# (~973m of 1930m CPU, measured by Độ 09/12) and a driver pinned there (--driver-node storage, 1 core) stays Pending.
+# (~973m of 1930m CPU, measured by Hiếu 09/12) and a driver pinned there (--driver-node storage, 1 core) stays Pending.
 resize_pool compute "$COMPUTE_NODES"
 resize_pool storage "$STORAGE_NODES"
 get_credentials

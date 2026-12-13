@@ -1,0 +1,47 @@
+                                                                                           Query Plan                                                                                           
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 484                                                                                                                                                                             
+ Queued: 18.83ms, Analysis: 2.99s, Planning: 1.98s, Execution: 15.12s, Finishing: 0.00ns                                                                                                        
+ Fragment 1 [HASH]                                                                                                                                                                              
+     CPU: 365.50ms, Scheduled: 1.05s, Blocked 40.54s (Input: 20.48s, Output: 0.00ns), Input: 456194 rows (10.01MB); per task: avg.: 456194.00 std.dev.: 0.00, Output: 435858 rows (9.56MB)      
+     Peak Memory: 11.60MB, Tasks count: 1; per task: max: 11.60MB                                                                                                                               
+     Output layout: [event_date, repo_id, count]                                                                                                                                                
+     Output partitioning: SINGLE []                                                                                                                                                             
+     Aggregate[type = FINAL, keys = [event_date, repo_id]]                                                                                                                                      
+     │   Layout: [event_date:date, repo_id:bigint, count:bigint]                                                                                                                                
+     │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}                                                                                                                               
+     │   CPU: 301.00ms (2.47%), Scheduled: 850.00ms (1.98%), Blocked: 0.00ns (0.00%), Output: 435858 rows (9.56MB)                                                                              
+     │   Input avg.: 228097.00 rows, Input std.dev.: 0.05%                                                                                                                                      
+     │   count := count(count_0)                                                                                                                                                                
+     └─ LocalExchange[partitioning = HASH, arguments = [event_date::date, repo_id::bigint]]                                                                                                     
+        │   Layout: [event_date:date, repo_id:bigint, count_0:bigint]                                                                                                                           
+        │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                           
+        │   CPU: 53.00ms (0.43%), Scheduled: 167.00ms (0.39%), Blocked: 20.07s (49.49%), Output: 456194 rows (10.01MB)                                                                          
+        │   Input avg.: 228097.00 rows, Input std.dev.: 23.35%                                                                                                                                  
+        └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                                
+               Layout: [event_date:date, repo_id:bigint, count_0:bigint]                                                                                                                        
+               CPU: 7.00ms (0.06%), Scheduled: 16.00ms (0.04%), Blocked: 20.48s (50.51%), Output: 456194 rows (10.01MB)                                                                         
+               Input avg.: 228097.00 rows, Input std.dev.: 23.35%                                                                                                                               
+                                                                                                                                                                                                
+ Fragment 2 [SOURCE]                                                                                                                                                                            
+     CPU: 11.85s, Scheduled: 41.91s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 147033443 rows (4.67GB); per task: avg.: 147033443.00 std.dev.: 0.00, Output: 456194 rows (10.01MB) 
+     Peak Memory: 55.59MB, Tasks count: 1; per task: max: 55.59MB                                                                                                                               
+     Output layout: [event_date, repo_id, count_0]                                                                                                                                              
+     Output partitioning: HASH [event_date, repo_id]                                                                                                                                            
+     Aggregate[type = PARTIAL, keys = [event_date, repo_id]]                                                                                                                                    
+     │   Layout: [event_date:date, repo_id:bigint, count_0:bigint]                                                                                                                              
+     │   CPU: 585.00ms (4.79%), Scheduled: 1.78s (4.14%), Blocked: 0.00ns (0.00%), Output: 456194 rows (10.01MB)                                                                                
+     │   Input avg.: 16274.65 rows, Input std.dev.: 71.88%                                                                                                                                      
+     │   count_0 := count(*)                                                                                                                                                                    
+     └─ ScanFilterProject[table = lake:curated.events$data@5251356623844230468, filterPredicate = (type = varchar 'ReleaseEvent')]                                                              
+            Layout: [event_date:date, repo_id:bigint]                                                                                                                                           
+            Estimates: {rows: 147033443 (1.92GB), cpu: 2.71G, memory: 0B, network: 0B}/{rows: ? (?), cpu: 2.71G, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B}        
+            CPU: 11.26s (92.25%), Scheduled: 40.12s (93.46%), Blocked: 0.00ns (0.00%), Output: 797458 rows (10.65MB)                                                                            
+            Input avg.: 3000682.51 rows, Input std.dev.: 65.12%                                                                                                                                 
+            type := 2:type:varchar                                                                                                                                                              
+            repo_id := 7:repo_id:bigint                                                                                                                                                         
+            event_date := 4:event_date:date                                                                                                                                                     
+            Input: 147033443 rows (4.67GB), Filtered: 99.46%, Physical input: 565.14MB, Physical input time: 11.96s, Splits: 49, Splits generation wait time: 766.60ms                          
+                                                                                                                                                                                                
+                                                                                                                                                                                                
+(1 row)

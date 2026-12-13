@@ -1,0 +1,1 @@
+node gke-bdsp-compute-3180e86a-wtzd: not Ready after 51s, Ready again after 150s (from the kill)

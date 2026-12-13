@@ -1,4 +1,4 @@
-# Phạm vi dữ liệu (W1, Độ)
+# Phạm vi dữ liệu (W1, Hiếu)
 
 Script và số liệu thô: [`experiments/dataset-survey/`](../../experiments/dataset-survey/)
 (`survey.py`, `local-2024-01-10.json`, `local-2025-11-15-h12.json`, `remote-sizes.json`).
@@ -103,4 +103,4 @@ mẫu:   2024-MM-10 và 2024-MM-24, MM = 01..12
 | **Tổng** | **~105 GB** |
 
 **Việc cần Huy:** PVC MinIO hiện là 100 Gi, không đủ (~105 GB, chưa tính snapshot cũ của Iceberg và compaction). Cần ~200 Gi trên cụm thí nghiệm.
-Máy dev của Độ chỉ còn ~36 GB trống, chỉ chứa được tuần G3; toàn bộ phạm vi phải nạp trên cụm k3s/cloud.
+Máy dev của Hiếu chỉ còn ~36 GB trống, chỉ chứa được tuần G3; toàn bộ phạm vi phải nạp trên cụm k3s/cloud.

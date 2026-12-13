@@ -1,0 +1,7 @@
+==> ConfigMap job-ds-100m-r2 from spark-jobs/analytics/*.py
+==> SparkApplication ds-100m-r2 (executors=3 x 1c/2g, driver=1g)
+==> Waiting (Spark UI while running: kubectl -n bdsp port-forward ds-100m-r2-driver 4040:4040)
+==> State: COMPLETED  (92s)
+==> Driver log (stdout of your job + errors):
+BENCH {"iteration": 0, "seconds": 53.394191, "input_rows": 103349972, "rows_per_sec": 1935603, "result_rows": 13094043, "checksum": 6546416194794823}
+BENCH_DONE

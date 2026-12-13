@@ -1,7 +1,7 @@
-# Linux guest cho Mac Apple Silicon làm k3s agent (node bdsp-do), xem docs/infra/lan-plan.md.
+# Linux guest cho Mac Apple Silicon làm k3s agent (node bdsp-hieu), xem docs/infra/lan-plan.md.
 # Cần Lima >= 2.x (arm64) + socket_vmnet ở /opt/socket_vmnet + /etc/sudoers.d/lima.
-#   limactl start --name bdsp-do infra/cluster/lima-bdsp-do.yaml
-#   limactl shell bdsp-do ip -4 addr show lima0      # IP LAN dùng cho --node-ip, NIC = lima0
+#   limactl start --name bdsp-hieu infra/cluster/lima-bdsp-hieu.yaml
+#   limactl shell bdsp-hieu ip -4 addr show lima0      # IP LAN dùng cho --node-ip, NIC = lima0
 base: template:ubuntu-24.04
 vmType: vz
 arch: aarch64

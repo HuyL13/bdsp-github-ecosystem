@@ -1,4 +1,4 @@
-# ingestion/ — tải GH Archive (Độ)
+# ingestion/ — tải GH Archive (Hiếu)
 
 | File | Vai trò |
 |---|---|
@@ -24,4 +24,4 @@ for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
 done
 ```
 
-Lưu ý: data.gharchive.org trả **HTTP 403** cho User-Agent mặc định của Python (`Python-urllib`), nên downloader gửi `User-Agent: bdsp-downloader/1.0`.
+Lưu ý: data.gharchive.org trả **HTTP 403** cho User-Agent mặc định của Python (`Python-urllib`), nên downloader gửi `User-Agent: bdsp-hieuwnloader/1.0`.

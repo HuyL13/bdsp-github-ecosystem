@@ -1,0 +1,12 @@
+NAME                                 READY   STATUS      RESTARTS   AGE     IP           NODE                             NOMINATED NODE   READINESS GATES
+curate-g6-batch1-driver              0/1     Completed   0          3h4m    10.36.3.7    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+curate-g6-batch2-driver              0/1     Completed   0          136m    10.36.3.8    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+curate-g6-batch3-driver              0/1     Completed   0          85m     10.36.3.9    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+download-g6-23days-5hgx6             0/1     Completed   0          3h17m   10.36.3.6    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+dq-g6-30days-driver                  0/1     Completed   0          35m     10.36.3.10   gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+g6-summary-30days-driver             0/1     Completed   0          31m     10.36.3.11   gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+minio-0                              1/1     Running     0          3h19m   10.36.3.5    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+postgres-0                           1/1     Running     0          3h19m   10.36.3.4    gke-bdsp-storage-ab6e53e4-38qr   <none>           <none>
+superset-76d54fc476-cbsg5            1/1     Running     0          2m33s   10.36.2.15   gke-bdsp-compute-3180e86a-7pq1   <none>           <none>
+trino-coordinator-7498b99769-t9j6v   1/1     Running     0          7m29s   10.36.0.13   gke-bdsp-compute-3180e86a-zvxz   <none>           <none>
+trino-worker-f8bb64bc-x87vj          1/1     Running     0          7m29s   10.36.1.10   gke-bdsp-compute-3180e86a-knbp   <none>           <none>

@@ -1,0 +1,7 @@
+# Week 2024-01-10..16 raw JSON.gz sizes
+raw_week1_bytes=1.44685e+10 13798.2 MiB
+# Week 2024-01-10..16 Parquet (zstd, partitioned by event_date) size
+parquet_week1_bytes=912796394 870.5 MiB
+# 1-day 2024-01-10 raw vs parquet ETL size
+raw_1d_bytes=2376351401 2266.3 MiB
+parquet_1d_bytes=119574323 114.0 MiB

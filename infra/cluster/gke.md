@@ -11,7 +11,7 @@ gcloud config set project <PROJECT_ID>
 gcloud components install gke-gcloud-auth-plugin               # kubectl dùng plugin này để đăng nhập GKE
 export GCP_PROJECT=<PROJECT_ID>
 ```
-Quyền (Độ cấp trong IAM): Huy `Kubernetes Engine Admin` + `Compute Instance Admin (v1)`; Hoàng `Kubernetes Engine Developer`.
+Quyền (Hiếu cấp trong IAM): Huy `Kubernetes Engine Admin` + `Compute Instance Admin (v1)`; Hoàng `Kubernetes Engine Developer`.
 Không commit kubeconfig hay key; credential nằm ở `~/.config/gcloud` và `~/.kube`.
 
 ## 1. Tạo cụm (người có quyền, 1 lần)

@@ -1,0 +1,3 @@
+health: OK
+query via Superset -> Trino: [{'n': 20000}]
+G5 CHECK: PASS

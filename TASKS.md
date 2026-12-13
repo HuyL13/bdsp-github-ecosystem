@@ -9,21 +9,21 @@ Trả lời câu hỏi nghiên cứu bằng các query phân tích chạy trên 
 Chịu trách nhiệm thí nghiệm **data scale** và **phân tích execution plan**. Gom báo cáo cuối.
 Gắn với tiêu chí chấm: *Distributed analytics (15%)*, *Dashboard (5%)*, một phần *Report (5%)*.
 
-**Hoàng nằm cuối đường găng**: cần dữ liệu curated của Độ và Trino/Superset của Huy. Bù lại, Hoàng giao **query benchmark** cho Huy.
+**Hoàng nằm cuối đường găng**: cần dữ liệu curated của Hiếu và Trino/Superset của Huy. Bù lại, Hoàng giao **query benchmark** cho Huy.
 
 ## Ai chờ Hoàng / Hoàng chờ ai
 
 | Gate | Hạn | Hoàng chờ | Từ ai | Trong lúc chờ |
 |---|---|---|---|---|
-| G3 | Giữa W5 | Bảng curated + schema v1 | Độ | Viết query bằng Spark/DuckDB local trên Parquet mẫu |
+| G3 | Giữa W5 | Bảng curated + schema v1 | Hiếu | Viết query bằng Spark/DuckDB local trên Parquet mẫu |
 | G4 | Cuối W5 | Trino | Huy | Chạy query bằng Spark SQL |
 | G5 | Cuối W6 | Superset | Huy | Hoàn thiện query |
-| G6 | Cuối W7 | Toàn bộ dữ liệu + tập 10M/50M/100M+ | Độ | Chạy analytics trên dữ liệu đang có |
+| G6 | Cuối W7 | Toàn bộ dữ liệu + tập 10M/50M/100M+ | Hiếu | Chạy analytics trên dữ liệu đang có |
 
 | Gate | Hạn | Hoàng giao | Cho ai |
 |---|---|---|---|
 | G7 | Cuối W8 | 1 query aggregation nặng làm benchmark (script Spark chạy được) | Huy |
-| — | W8 | 3–5 query đại diện cho thí nghiệm storage format | Độ |
+| — | W8 | 3–5 query đại diện cho thí nghiệm storage format | Hiếu |
 
 ## Checklist theo tuần
 
@@ -37,12 +37,12 @@ Gắn với tiêu chí chấm: *Distributed analytics (15%)*, *Dashboard (5%)*, 
 - [ ] Viết **kế hoạch thí nghiệm** chung cho nhóm (các biến, chỉ số đo, số lần lặp).
 
 ### W3–W4: Viết query trên dữ liệu mẫu (chưa cần cụm)
-- [ ] Xin Độ vài file Parquet mẫu, cài Spark local hoặc DuckDB.
+- [ ] Xin Hiếu vài file Parquet mẫu, cài Spark local hoặc DuckDB.
 - [ ] Viết bản nháp các query bắt buộc (xem W6–W7) vào `sql/` và `spark-jobs/analytics/`.
 
 ### W5: Lên cụm (sau **G3**, **G4**)
 - [ ] Chạy lại query trên bảng curated qua Spark và Trino.
-- [ ] Báo Độ nếu schema thiếu field / cần đổi.
+- [ ] Báo Hiếu nếu schema thiếu field / cần đổi.
 
 ### W6–W7: Analytics bắt buộc
 - [ ] Số event theo loại và số repo hoạt động theo thời gian.
@@ -57,7 +57,7 @@ Gắn với tiêu chí chấm: *Distributed analytics (15%)*, *Dashboard (5%)*, 
 ### W8: Serving + giao **G7**
 - [ ] Đưa các query lên Trino, tạo view/bảng Gold nếu cần cho dashboard.
 - [ ] Chọn **query benchmark** nặng (ví dụ: unique contributors theo repo theo tháng) → giao Huy kèm hướng dẫn chạy.
-- [ ] Giao Độ 3–5 query đại diện cho thí nghiệm storage format.
+- [ ] Giao Hiếu 3–5 query đại diện cho thí nghiệm storage format.
 
 ### W9: Dashboard
 - [ ] Superset: tổng quan event, top repo tăng nhanh, contributor concentration, metric cộng đồng, bộ lọc thời gian/loại event.
@@ -76,7 +76,7 @@ Gắn với tiêu chí chấm: *Distributed analytics (15%)*, *Dashboard (5%)*, 
 
 ### W12: Báo cáo (Hoàng gom bản cuối)
 - [ ] Phần **Analytics, metric cộng đồng, data scale, execution plan**.
-- [ ] Gom phần của Huy và Độ thành báo cáo hoàn chỉnh, thống nhất format.
+- [ ] Gom phần của Huy và Hiếu thành báo cáo hoàn chỉnh, thống nhất format.
 - [ ] Gom slide, tập dượt thuyết trình 15–20 phút (mỗi người ~5–6 phút).
 
 ## Sản phẩm của Hoàng
