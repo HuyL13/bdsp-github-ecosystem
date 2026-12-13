@@ -2,15 +2,15 @@
 
 **ĐẠI HỌC BÁCH KHOA HÀ NỘI — TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG (SoICT)**  
 **Học phần:** Big Data Storage & Processing · **Mã học phần:** IT4931  
-**Giảng viên hướng dẫn:** Nguyễn Bình Minh  
+**Giảng viên hướng dẫn:** PGS. TS. Nguyễn Bình Minh  
 **Chủ đề 3:** *Mining the Global Open-Source Software Ecosystem — Kiến trúc Lakehouse Phân tán trên Google Kubernetes Engine (GKE)*  
 **Học kỳ:** 2026.1 · **Phạm vi dữ liệu chốt (G6):** 30 ngày năm 2024 (`147.033.443` event, `60 GiB` raw `.json.gz`, snapshot Iceberg `5251356623844230468`)
 
 | STT | Họ và tên | MSSV | Vai trò chính trong dự án |
 |---:|---|---|---|
-| 1 | Nguyễn Quang Huy | 20230040 | Hạ tầng K8s/GKE, tự động hoá, Scale-out & Fault Tolerance |
-| 2 | Đỗ Trần Trung Hiếu | 20235076 | Ingestion, Data Modeling, Storage/Partitioning, vận hành GKE & Analytics |
-| 3 | Nguyễn Việt Hoàng | 20230031 | Đặc tả Analytics, truy vấn mẫu, benchmark G7 & đối soát kết quả |
+| 1 | Nguyễn Quang Huy | 20230040 | Hạ tầng K8s/GKE, kiến trúc Lakehouse, Scale-out & Fault Tolerance |
+| 2 | Đỗ Trần Trung Hiếu | 20235076 | Ingestion & Data Quality, Event Schema, Storage Format & Partitioning, vận hành GKE |
+| 3 | Nguyễn Việt Hoàng | 20230031 | Analytics A1–A9, benchmark G7 & đối soát, Data-Scale, Dashboard & Demo |
 
 ---
 
@@ -205,6 +205,41 @@ Chi tiết: [`experiments/execution-plan/README.md`](../../experiments/execution
 
 ---
 
+## 12. Phân công công việc
+
+Nhóm chia bài thành ba mảng, mỗi người phụ trách một mảng từ thiết kế, viết code đến viết phần báo cáo và trình bày phần đó trên slide. Ba mảng có khối lượng tương đương nhau; mỗi thành viên đóng góp khoảng **1/3** công việc. Các việc chung (họp chốt phạm vi dữ liệu, review chéo PR, đọc duyệt báo cáo) cả ba cùng làm.
+
+| Thành viên | Mảng phụ trách | Công việc cụ thể | Mục báo cáo / Slide | Bằng chứng | Đóng góp |
+|---|---|---|---|---|---:|
+| **Nguyễn Quang Huy** (20230040) | Hạ tầng & khả năng mở rộng | Thiết kế kiến trúc Lakehouse; dựng cụm K8s (G1–G2: MinIO, Postgres, Spark Operator, Iceberg) và serving (G4: Trino, Superset); kế hoạch chuyển sang GKE và bộ script `infra/gcp/`; thiết kế thí nghiệm Scale-out và Fault Tolerance (thay số node, kill pod, xoá VM, đo thời gian phục hồi); review PR và điều phối tiến độ | Mục 2, 9 · Slide 2–7 | `infra/`, `docs/infra/`, `experiments/scale-out/`, `experiments/fault-tolerance/`; PR #9–#13, #16 | 33% |
+| **Đỗ Trần Trung Hiếu** (20235076) | Dữ liệu & lưu trữ | Ingestion idempotent và báo cáo Data Quality; thiết kế Hybrid Event Schema (11 bảng curated); thí nghiệm Storage Format và Partitioning; phân tích Execution Plan; vận hành cụm GKE (tài khoản GCP của nhóm) và chạy các job, thí nghiệm trên cụm; xuất báo cáo PDF và slides | Mục 3, 4, 5, 7, 10 · Slide 8–13 | `ingestion/`, `spark-jobs/curate/`, `docs/schema/`, `docs/data-quality.md`, `experiments/{storage-format,partitioning,execution-plan}/`; PR #14, #15, #17 | 33% |
+| **Nguyễn Việt Hoàng** (20230031) | Phân tích & trình bày kết quả | Đặc tả các câu hỏi phân tích A1–A9 và viết truy vấn mẫu; benchmark G7 và đối soát kết quả độc lập trên dữ liệu một ngày; thí nghiệm Data-Scale (10M → 147M event); nội dung dashboard Superset; kịch bản demo trực tiếp | Mục 6, 8 · Slide 14–18 | `docs/analytics-plan.md`, `sql/`, `experiments/hoang-one-day/`, `experiments/data-scale/`, `dashboards/`, `docs/report/demo.md`; PR #3 | 33% |
+
+Ghi chú: do tài khoản GCP Free Trial chỉ có một chủ sở hữu, mọi thao tác bật/tắt cụm và submit job trên GKE đều thực hiện qua tài khoản của Hiếu; code và cấu hình thí nghiệm của từng mảng do người phụ trách mảng đó viết và review.
+
+---
+
+## 13. Sử dụng công cụ AI
+
+**Công cụ:** nhóm dùng **Claude Code** (Anthropic), với các mô hình Claude Opus 5.5 và Claude Sonnet 5.5, chạy trong VS Code. Các commit có AI hỗ trợ đều ghi dòng `Co-Authored-By: Claude ...` trong lịch sử Git, nên có thể kiểm tra lại từng thay đổi.
+
+| # | Vị trí sử dụng | Mục đích | Bằng chứng trong repo |
+|---|---|---|---|
+| 1 | Hạ tầng G1–G2 | Viết bản nháp đầu tiên của manifest K8s (cụm 4 node, MinIO, Postgres, Spark Operator), Dockerfile Spark + Iceberg, `deploy.sh`, `submit-job.sh` | `infra/k8s/`, `infra/spark/`, `infra/scripts/` |
+| 2 | Serving G4–G5 | Viết manifest Trino, Superset, Prometheus/Grafana | `infra/k8s/`, `infra/scripts/deploy-serving.sh` |
+| 3 | Chuyển sang GKE | Lập kế hoạch dùng GCP trial (giới hạn 8 vCPU, image amd64, chi phí); viết `infra/gcp/*.sh`, build image bằng Cloud Build; sửa lỗi `create-cluster.sh` và thứ tự bật node pool trong `start.sh` sau khi chạy thử trên cụm thật | `docs/infra/gcp-plan.md`, `infra/gcp/` |
+| 4 | Script thí nghiệm | Viết script Scale-out (thay đổi số node) và Fault Tolerance (kill pod, xoá VM, đo thời gian node phục hồi) | `experiments/scale-out/`, `experiments/fault-tolerance/`, `experiments/common/lib.sh` |
+| 5 | Xử lý dữ liệu | Tìm và sửa lỗi `F.size(NULL) = -1` làm `commit_count`/`asset_count` âm | `spark-jobs/curate/` |
+| 6 | Review & quản lý công việc | Review PR, soạn danh sách việc và tiêu chí nghiệm thu, rà soát tính nhất quán của số liệu trong báo cáo (ví dụ phát hiện hai bộ số Scale-out khác nhau) | PR #3, #8, #15–#17, issue #6 |
+| 7 | Tài liệu | README, `WORKFLOW.md`, hướng dẫn bàn giao, kịch bản quay video demo, định dạng trang bìa | `docs/`, `docs/report/video-script.md` |
+
+**Những việc không giao cho AI:**
+- Mọi số liệu trong báo cáo đều do nhóm đo trên cụm GKE thật; AI không tạo ra hay chỉnh sửa số đo.
+- Vận hành cụm, chạy thí nghiệm, chụp dashboard và lựa chọn câu hỏi phân tích do nhóm tự làm.
+- Code do AI viết đều được nhóm chạy thử trên cụm, đối chiếu checksum (`9913694132953971`) và review qua Pull Request trước khi merge; khi AI viết sai (ví dụ lệnh tạo node pool không hợp lệ, thứ tự bật node pool làm driver bị Pending), nhóm phát hiện khi chạy thật và sửa lại.
+
+---
+
 ## Phụ lục: Đối chiếu Tiêu chí Chấm điểm Topic 3
 
 | Tiêu chí chấm | Trọng số | Mục báo cáo | Bằng chứng trong Repository |
@@ -216,4 +251,4 @@ Chi tiết: [`experiments/execution-plan/README.md`](../../experiments/execution
 | Storage-format experiments | 15% | Mục 7 | `experiments/storage-format/`, `docs/img/storage-format.png` |
 | Scalability and fault tolerance | 15% | Mục 8, 9 | `experiments/data-scale/`, `experiments/scale-out/`, `experiments/fault-tolerance/` |
 | Dashboard | 5% | Mục 6.2 | `dashboards/github-ecosystem-30days-dashboard.zip`, `docs/img/superset-dashboard-30days.png` |
-| Report, reproducibility, presentation | 5% | Mục 1–11 | `docs/report/report.pdf`, `docs/report/slides.pdf`, `docs/report/demo.md`, `docs/SETUP.md` |
+| Report, reproducibility, presentation | 5% | Mục 1–13 | `docs/report/report.pdf`, `docs/report/slides.pdf`, `docs/report/demo.md`, `docs/SETUP.md` |

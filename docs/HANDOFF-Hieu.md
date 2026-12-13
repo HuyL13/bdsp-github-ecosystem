@@ -1,7 +1,7 @@
-# Bàn giao G1 + G2 cho Độ
+# Bàn giao G1 + G2 cho Hiếu
 
 Hạ tầng đã chạy được và đã kiểm tra (`check-g1.sh`, `check-g2.sh` đều PASS trên máy Huy).
-Độ **tự dựng cụm trên máy mình** bằng đúng code này, rồi bắt đầu phần ingestion và parse.
+Hiếu **tự dựng cụm trên máy mình** bằng đúng code này, rồi bắt đầu phần ingestion và parse.
 
 ## 1. Chuẩn bị máy (làm một lần, khoảng 20–30 phút)
 
@@ -40,7 +40,7 @@ bash infra/scripts/check-g2.sh    # phải in: G2 CHECK: PASS
 
 Nếu `deploy.sh` báo `MISSING: kind` thì mở lại Git Bash (PATH chưa cập nhật sau winget).
 
-## 3. Chạy job của Độ
+## 3. Chạy job của Hiếu
 
 Viết job trong `spark-jobs/curate/`, bắt đầu từ mẫu `spark-jobs/examples/hello_lake.py`:
 
@@ -101,6 +101,6 @@ Rồi dùng `boto3` / `mc` / console web với endpoint `http://localhost:9000`.
 - Cụm kind trên một máy chỉ dùng để **phát triển**. Thí nghiệm hiệu năng sẽ chạy trên cụm nhiều máy sau (Huy lo).
 - Lỗi hạ tầng (cụm không lên, job không submit được): báo Huy kèm output của lệnh bị lỗi.
 
-## Việc tiếp theo của Độ
+## Việc tiếp theo của Hiếu
 
 Xem `TASKS.md` trên branch `Do`: W1 (đo dung lượng GH Archive, chốt phạm vi) → W3 (downloader) → W4 (parser) → **G3** giao bảng curated cho Hoàng.

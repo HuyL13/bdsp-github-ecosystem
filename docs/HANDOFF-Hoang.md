@@ -1,11 +1,11 @@
 # Bàn giao G4 + G5 cho Hoàng
 
 **Trino (G4) và Superset (G5) đã chạy được** và nối cùng catalog Iceberg `lake` mà Spark ghi vào.
-G3 (bảng `lake.curated.*`) của Độ cũng đã mở, nên bạn bắt đầu phần analytics được ngay.
+G3 (bảng `lake.curated.*`) của Hiếu cũng đã mở, nên bạn bắt đầu phần analytics được ngay.
 
 ## 1. Dựng trên máy bạn
 
-Cài đặt Docker Desktop, kind, Helm như mục 1 của [HANDOFF-Do.md](HANDOFF-Do.md) (checkout branch `Hoang` thay vì `Do`). Cần máy ≥ 16 GB RAM.
+Cài đặt Docker Desktop, kind, Helm như mục 1 của [HANDOFF-Hieu.md](HANDOFF-Hieu.md) (checkout branch `Hoang` thay vì `Do`). Cần máy ≥ 16 GB RAM.
 
 ```bash
 git checkout Hoang && git pull origin Hoang
@@ -44,4 +44,4 @@ Query nặng viết bằng Spark: đặt trong `spark-jobs/analytics/`, chạy b
 | Gate / việc | Hạn | Nội dung |
 |---|---|---|
 | **G7** | Cuối W8 | 1 query aggregation nặng bằng Spark. Phải nhận `--iterations` và in dòng `BENCH {json}` như [`experiments/common/benchmark_job.py`](../experiments/common/benchmark_job.py) (chỉ cần thay phần tính `result`) |
-| Cho Độ | W8 | 3–5 query đại diện cho thí nghiệm storage format |
+| Cho Hiếu | W8 | 3–5 query đại diện cho thí nghiệm storage format |

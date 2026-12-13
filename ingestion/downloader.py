@@ -29,7 +29,7 @@ from datetime import datetime, timedelta, timezone
 
 BASE_URL = "https://data.gharchive.org"
 CHUNK = 1 << 20
-UA = {"User-Agent": "bdsp-downloader/1.0"}  # default Python-urllib UA gets HTTP 403
+UA = {"User-Agent": "bdsp-hieuwnloader/1.0"}  # default Python-urllib UA gets HTTP 403
 
 
 def parse_hour(s: str, end: bool) -> datetime:

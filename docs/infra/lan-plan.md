@@ -1,6 +1,6 @@
 # Cụm LAN ba máy — kế hoạch triển khai tiết kiệm
 
-Ngày rà soát: **03/12/2026**. Chủ hạ tầng: **Huy**; dữ liệu và Mac: **Độ**;
+Ngày rà soát: **03/12/2026**. Chủ hạ tầng: **Huy**; dữ liệu và Mac: **Hiếu**;
 analytics/đối soát: **Hoàng**. [Bảng việc và nghiệm thu](lan-tasks.md).
 
 ## 1. Quyết định và mức độ kiểm chứng
@@ -18,7 +18,7 @@ Tài liệu này không phải cấu hình đã triển khai hoặc kết quả 
 | Hạ tầng hiện có | k3s + MinIO + JDBC catalog + Spark + Trino phù hợp; không cần thêm HDFS/Kafka/NoSQL |
 | Máy Huy | [Kiểm kê trước đây](decisions.md): ~32 GB RAM, D còn ~298 GB; cần đo lại |
 | Máy Hoàng | [PR #3](https://github.com/HuyL13/bdsp-github-ecosystem/pull/3) có báo cáo một ngày 5.048.176 event, hai executor 2 GB; chưa merge tại lúc rà soát |
-| Mac của Độ | Đã chạy tuần G3 local theo [bàn giao](../HANDOFF-G3.md); chip/RAM/đĩa hiện tại chưa được xác nhận; Docker cấp 12 GB không phải tổng RAM vật lý |
+| Mac của Hiếu | Đã chạy tuần G3 local theo [bàn giao](../HANDOFF-G3.md); chip/RAM/đĩa hiện tại chưa được xác nhận; Docker cấp 12 GB không phải tổng RAM vật lý |
 | Image nền Spark | Registry Docker Hub ngày rà soát trả `linux/amd64` và `linux/arm64` cho `apache/spark:3.5.7-scala2.12-java17-python3-ubuntu` |
 | MinIO và client | Registry trả cả hai kiến trúc cho `bitnamilegacy/minio:2025.7.23` và `bitnamilegacy/minio-client:2025.7.21` |
 | Image dự án | Chưa build/chạy thử bản ARM64 của image custom; hỗ trợ của base image chưa đủ chứng minh custom image chạy được |
@@ -34,7 +34,7 @@ và [workflow](../WORKFLOW.md).
 flowchart LR
     H["Huy: Linux VM x86-64\nk3s server + MinIO + Postgres"]
     O["Hoàng: Linux VM x86-64\nk3s agent + Spark driver/executor"]
-    D["Độ: Linux VM native architecture\nk3s agent + Spark executor"]
+    D["Hiếu: Linux VM native architecture\nk3s agent + Spark executor"]
     H <-->|LAN / Wi-Fi| O
     H <-->|LAN / Wi-Fi| D
     O <-->|Spark shuffle / RPC| D
@@ -44,12 +44,12 @@ flowchart LR
 |---|---|---|---|
 | `bdsp-huy` | Ubuntu x86-64 | `bdsp/role=storage` | 4 vCPU, RAM 8–12 GiB, storage thực trống ~250 GiB |
 | `bdsp-hoang` | Ubuntu x86-64 | `bdsp/role=compute` | 4 vCPU, RAM 10–12 GiB, đĩa trống 40–60 GiB cho image/spill |
-| `bdsp-do` | Ubuntu x86-64 nếu Intel; ARM64 nếu Apple Silicon | `bdsp/role=compute` | 2–4 vCPU, RAM ưu tiên 6–8 GiB, đĩa trống 20–30 GiB cho image/spill |
+| `bdsp-hieu` | Ubuntu x86-64 nếu Intel; ARM64 nếu Apple Silicon | `bdsp/role=compute` | 2–4 vCPU, RAM ưu tiên 6–8 GiB, đĩa trống 20–30 GiB cho image/spill |
 
 Chừa RAM cho host; không bật thêm cụm kind/Docker Desktop dev song song với VM
 nếu gây tranh RAM. Không thay đổi/xóa cụm dev/PVC hiện có để dựng LAN.
 Nếu Mac chỉ cấp được VM 4 GiB, chỉ pilot một executor nhỏ và đo; không cam kết
-parse/full benchmark 2 GiB executor sẽ ổn. Độ xác nhận quota guest và disk thực.
+parse/full benchmark 2 GiB executor sẽ ổn. Hiếu xác nhận quota guest và disk thực.
 
 Baseline: **2 executor, mỗi máy compute 1 executor**, mỗi executor 1 core/2 GiB
 heap. Huy đặt rõ overhead, gợi ý executor **1 GiB** và driver **512 MiB** rồi
@@ -97,7 +97,7 @@ Kiểm tra LAN/VPN không chồng CIDR pod/service (k3s mặc định
 | Join/API | Agent → server TCP 6443; client quản trị được phép |
 | Flannel mặc định | UDP 8472 hai chiều giữa IP Linux node; không mở ra Internet |
 | Metrics/kubelet | TCP 10250 giữa các node theo nhu cầu |
-| Pod overlay | Pod ở Hoàng ↔ pod ở Độ và pod storage; DNS và ClusterIP Service |
+| Pod overlay | Pod ở Hoàng ↔ pod ở Hiếu và pod storage; DNS và ClusterIP Service |
 
 TCP port-forward/SSH tunnel tới API không thay thế UDP overlay và kết nối pod.
 Không mở mọi cổng ra Internet, không tắt toàn bộ firewall để vượt kiểm tra.
@@ -176,17 +176,17 @@ Các thay đổi này là **backlog triển khai**, tài liệu này chưa áp d
 | Gate LAN | Nội dung | Bằng chứng / người giao |
 |---|---|---|
 | L0 | Kiểm kê đủ, lịch chung, phiên bản, đối chiếu đề gốc | Issue ba người; Huy tổng hợp |
-| L1 | Guest network, 3 node Ready, overlay/DNS/MinIO qua hai worker | Huy, Độ/Hoàng cùng kiểm tra |
-| L2 | PV đúng đĩa, image native, pin/spread, RAM overhead | Huy; Độ xác nhận executor native trên Mac |
-| L3 | 1 ngày UTC 2024-01-10, G1/G2/G4/G5 trên LAN, đối soát analytics | Độ ingestion/DQ, Hoàng query, Huy hạ tầng |
-| L4 | 2 ngày rồi tuần 10–16/01; chạy lại ngày không tăng dòng ngoài dự kiến | Độ/Hoàng; log tài nguyên và placement của Huy |
+| L1 | Guest network, 3 node Ready, overlay/DNS/MinIO qua hai worker | Huy, Hiếu/Hoàng cùng kiểm tra |
+| L2 | PV đúng đĩa, image native, pin/spread, RAM overhead | Huy; Hiếu xác nhận executor native trên Mac |
+| L3 | 1 ngày UTC 2024-01-10, G1/G2/G4/G5 trên LAN, đối soát analytics | Hiếu ingestion/DQ, Hoàng query, Huy hạ tầng |
+| L4 | 2 ngày rồi tuần 10–16/01; chạy lại ngày không tăng dòng ngoài dự kiến | Hiếu/Hoàng; log tài nguyên và placement của Huy |
 | L5 | 30 ngày mẫu, cohort G6, snapshot chung, backup/restore, thí nghiệm | Cả nhóm theo phân công |
 
 Ngày 10/01 tham chiếu 5.048.176 event; tuần G3 ~33,7M, phải đối soát kết quả thực.
 30 ngày là hợp 7 ngày 10–16/01 với ngày 10/24 mỗi tháng 2024, loại trùng 10/01;
 không tải 30 ngày liên tiếp hoặc tải lại mọi ngày cho mỗi cohort.
 
-Độ giữ raw nén, xử lý từng ngày bằng parser có schema tường minh; ghi manifest,
+Hiếu giữ raw nén, xử lý từng ngày bằng parser có schema tường minh; ghi manifest,
 reject/duplicate, uniqueness theo phạm vi, số dòng từng ngày và byte từng lớp.
 Idempotence parser theo ngày không tự chứng minh uniqueness toàn bộ cohort.
 Mốc 10M/50M/100M+ dùng số dòng thực, có thể chọn ngày/view thay vì nhân bản toàn
@@ -213,7 +213,7 @@ Mẫu ngày thưa cả năm không đủ tính tăng trưởng so bốn tuần l
   sau khi thấy một dòng BENCH; phải xác nhận stage/task đang chạy tại lúc kill,
   tránh kill giữa iteration hoặc sau job đã xong. Thu log recovery và đối soát.
 - Thử mất compute node là thí nghiệm riêng, chỉ sau khi pin driver ở Hoàng:
-  tạm ngắt agent/VM Độ, giữ cả máy Huy và Hoàng. Ghi thời gian phát hiện/recovery,
+  tạm ngắt agent/VM Hiếu, giữ cả máy Huy và Hoàng. Ghi thời gian phát hiện/recovery,
   khả năng reschedule do còn RAM và pod/PVC behavior; không hứa phục hồi tức thời.
 - MinIO/Postgres/control-plane trên Huy là **single point of failure**. Không
   tuyên bố HA storage hoặc mất máy nào cũng chịu được; không kill Huy trong
@@ -230,7 +230,7 @@ Chốt từng buổi chạy, không yêu cầu laptop phục vụ 24/7. Tắt sl
 job/serving và shutdown guest đúng cách khi kết thúc; không dùng teardown dev
 để dọn cụm LAN. Dừng ghi khi backup catalog + warehouse để có bản nhất quán.
 
-Độ/Huy tạo inventory backup gồm raw manifest/checksum và URL nguồn, warehouse
+Hiếu/Huy tạo inventory backup gồm raw manifest/checksum và URL nguồn, warehouse
 Iceberg đầy đủ metadata/data, dump PostgreSQL/catalog/Superset nếu dùng, image
 digest, config và phiên bản. Bí mật/kubeconfig chuyển riêng, không đưa vào Git,
 log hoặc issue. Hoàng kiểm tra khôi phục một bảng và query trong đích thử riêng;

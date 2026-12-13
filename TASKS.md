@@ -1,11 +1,11 @@
-# TASKS — Độ: Ingestion & Data Modeling
+# TASKS — Hiếu: Ingestion & Data Modeling
 
 > Branch: `Do` · Thư mục chính: `ingestion/`, `spark-jobs/curate/`, `docs/schema/`, `experiments/storage-format/`, `experiments/partitioning/`
 > Xem thứ tự phụ thuộc chung: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-## 👉 NHIỆM VỤ CUỐI — Độ làm xong danh sách này là cả nhóm xong bài tập lớn (cập nhật 11/12/2026)
+## 👉 NHIỆM VỤ CUỐI — Hiếu làm xong danh sách này là cả nhóm xong bài tập lớn (cập nhật 11/12/2026)
 
-**Quyết định của nhóm:** từ giờ **Độ tự viết code và tự chạy** mọi phần còn lại, kể cả phần analytics/dashboard trước đây của Hoàng và phần báo cáo. Code mặc định chạy trên Mac của Độ. Độ **tự merge PR của mình vào `main`** (không cần chờ review). Huy/Hoàng chỉ đọc và góp ý nếu cần; không ai khác chạy lệnh trên cụm.
+**Quyết định của nhóm:** từ giờ **Hiếu tự viết code và tự chạy** mọi phần còn lại, kể cả phần analytics/dashboard trước đây của Hoàng và phần báo cáo. Code mặc định chạy trên Mac của Hiếu. Hiếu **tự merge PR của mình vào `main`** (không cần chờ review). Huy/Hoàng chỉ đọc và góp ý nếu cần; không ai khác chạy lệnh trên cụm.
 
 **Hạn chót cả bài: 28/12/2026.** Đề: Topic 3 trong `BDSP_6_Project_Topics_2026.pdf` (tiêu chí chấm ở cuối file này).
 
@@ -23,7 +23,7 @@
 | Query Trino 01–05 + benchmark G7 `repo_monthly_benchmark.py` | `sql/hoang/`, `spark-jobs/analytics/` |
 
 ### 1. Merge các PR đang mở (làm đầu tiên)
-- [x] Merge PR #14, #15 (của Độ) và #16 (Huy: đo thời gian phục hồi node từ lúc xoá VM) vào `main`, rồi `git pull` (đã merge toàn bộ + PR #17 hoàn thiện).
+- [x] Merge PR #14, #15 (của Hiếu) và #16 (Huy: đo thời gian phục hồi node từ lúc xoá VM) vào `main`, rồi `git pull` (đã merge toàn bộ + PR #17 hoàn thiện).
 - **Nghiệm thu:** `gh pr list` không còn PR mở; `main` có `experiments/partitioning/`, `experiments/storage-format/`, `experiments/data-scale/`.
 
 ### 2. Chạy lại 2 thí nghiệm có số đo chưa dùng được
@@ -65,7 +65,7 @@
 - [x] **Báo cáo kỹ thuật** `docs/report/report.md` và `docs/report/report.pdf` (11 trang, đủ 11 mục + phụ lục đối chiếu rubric Topic 3 + đủ 8 biểu đồ/ảnh thực tế) (PR #17).
 - [x] **Sơ đồ kiến trúc** dạng ảnh `docs/architecture.png` (từ `docs/architecture.md`, cập nhật sang GKE) (PR #17).
 - [x] **Setup guide** `docs/SETUP.md`: từ tài khoản GCP trống đến chạy được G1–G5, nạp 1 ngày, chạy 1 thí nghiệm (PR #17).
-- [x] **Slide 15–20 phút** `docs/report/slides.pdf` (18 slides, chia đều 3 phần cho Huy, Độ, Hoàng) (PR #17).
+- [x] **Slide 15–20 phút** `docs/report/slides.pdf` (18 slides, chia đều 3 phần cho Huy, Hiếu, Hoàng) (PR #17).
 - [x] **Kịch bản demo** `docs/report/demo.md` (bật cụm → kiểm tra GKE/snapshot → Trino `EXPLAIN ANALYZE` → Superset dashboard → kill executor trực tiếp + phương án dự phòng offline) (PR #17). *(Ghi chú: video quay màn hình dự phòng nhóm tự quay 3–5 phút khi tập dượt trước buổi bảo vệ.)*
 - **Nghiệm thu:** mỗi tiêu chí chấm ở bảng cuối có ít nhất một mục báo cáo + bằng chứng trong repo; mọi con số trong báo cáo trỏ được tới file kết quả.
 
@@ -95,7 +95,7 @@
 | Dashboard | 5% | 4 |
 | Report, reproducibility, presentation | 5% | 7, 8 |
 
-**Độ đánh dấu `[x]` từng mục kèm link PR/commit. Khi tất cả mục 1–8 đã `[x]` thì bài tập lớn hoàn thành.**
+**Hiếu đánh dấu `[x]` từng mục kèm link PR/commit. Khi tất cả mục 1–8 đã `[x]` thì bài tập lớn hoàn thành.**
 
 ## Vai trò
 
@@ -103,16 +103,16 @@
 Chịu trách nhiệm thí nghiệm **storage format** và **partitioning**.
 Gắn với tiêu chí chấm: *Semi-structured data handling (15%)*, *Storage and schema design (15%)*, *Storage-format experiments (15%)*.
 
-**Độ nằm giữa đường găng**: chờ cụm của Huy, đầu ra là đầu vào của Hoàng.
+**Hiếu nằm giữa đường găng**: chờ cụm của Huy, đầu ra là đầu vào của Hoàng.
 
-## Ai chờ Độ / Độ chờ ai
+## Ai chờ Hiếu / Hiếu chờ ai
 
-| Gate | Hạn | Độ chờ | Từ ai | Trong lúc chờ |
+| Gate | Hạn | Hiếu chờ | Từ ai | Trong lúc chờ |
 |---|---|---|---|---|
 | G1 | Cuối W3 | K8s + MinIO | Huy | Viết downloader, test ghi ra ổ local |
 | G2 | Cuối W4 | Spark on K8s + Iceberg catalog | Huy | Viết parser bằng Spark local trên vài file mẫu |
 
-| Gate | Hạn | Độ giao | Cho ai |
+| Gate | Hạn | Hiếu giao | Cho ai |
 |---|---|---|---|
 | G3 | Giữa W5 | Bảng curated (~1 tuần dữ liệu) + schema v1 | Hoàng |
 | G6 | Cuối W7 | Toàn bộ dữ liệu, 2 layout partition, các mốc 10M/50M/100M+ event | Hoàng |
@@ -177,9 +177,9 @@ Gắn với tiêu chí chấm: *Semi-structured data handling (15%)*, *Storage a
 
 ### W12: Báo cáo
 - [x] Phần **Ingestion, data quality, schema, storage format, partitioning** (toàn bộ 11 mục báo cáo `docs/report/report.pdf`, PR #17).
-- [x] Slide 5–6 phút cho phần của mình (trọn bộ 18 slides `docs/report/slides.pdf` chia 3 phần Huy/Độ/Hoàng, PR #17).
+- [x] Slide 5–6 phút cho phần của mình (trọn bộ 18 slides `docs/report/slides.pdf` chia 3 phần Huy/Hiếu/Hoàng, PR #17).
 
-## Sản phẩm của Độ
+## Sản phẩm của Hiếu
 - `ingestion/`, `spark-jobs/curate/`
 - `docs/schema/dataset-scope.md`, `docs/schema/event-schema.md`, `docs/schema/raw-to-curated.md`, `docs/data-quality.md`
 - `experiments/storage-format/`, `experiments/partitioning/`

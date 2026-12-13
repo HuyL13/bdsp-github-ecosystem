@@ -4,8 +4,8 @@
 
 Theo [phân công Hoàng](https://github.com/HuyL13/bdsp-github-ecosystem/blob/f3bc4fc72bf7abf8a5e9789b700c74388abdd5bf/TASKS.md), [HANDOFF-Hoang](HANDOFF-Hoang.md) và
 [HANDOFF-G3](HANDOFF-G3.md): nạp đủ ngày UTC **2024-01-10**, chạy query trên
-`lake.curated.*` qua Trino. Không thay phạm vi/schema do Độ bàn giao.
-Ngày này có số tham chiếu 5.048.176 event trong [báo cáo của Độ](data-quality.md).
+`lake.curated.*` qua Trino. Không thay phạm vi/schema do Hiếu bàn giao.
+Ngày này có số tham chiếu 5.048.176 event trong [báo cáo của Hiếu](data-quality.md).
 
 ## Câu hỏi và metric
 
@@ -51,12 +51,12 @@ data scale/scale-out để kết luận hiệu năng phân tán.
 - G7: [job Spark](../spark-jobs/analytics/repo_monthly_benchmark.py) đã chạy ba
   iteration với count/checksum nhất quán trên một ngày; xem [bàn giao](HANDOFF-G7-Hoang.md).
   Cần Huy review và nhận query trước khi đánh dấu gate đã bàn giao.
-- G6: cần Độ cung cấp dữ liệu và tập 10M/50M/100M+ trước thí nghiệm data scale.
+- G6: cần Hiếu cung cấp dữ liệu và tập 10M/50M/100M+ trước thí nghiệm data scale.
 - Data scale: cùng query/cấu hình, mỗi mốc ít nhất ba lần; lưu số dòng thực tế,
   runtime, throughput, phiên bản và điều kiện cache.
 - Execution plan: lấy EXPLAIN, Spark UI; xác định scan/shuffle/skew và đo trước/sau
   một thay đổi có căn cứ, không thay query exact bằng approximate mà bỏ qua sai số.
 - Một ngày chưa đủ cho newcomer dài hạn hoặc tăng trưởng so với bốn tuần trước.
 - Schema hiện chưa có liên kết trực tiếp issue → PR; không ghép số PR và issue
-  để suy diễn conversion. Cần bàn với Độ nếu triển khai câu hỏi này.
+  để suy diễn conversion. Cần bàn với Hiếu nếu triển khai câu hỏi này.
 - Dashboard export và báo cáo cuối sau khi query/metric được kiểm chứng.
